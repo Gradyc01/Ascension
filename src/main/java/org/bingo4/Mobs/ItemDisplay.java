@@ -6,6 +6,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import org.bingo4.Bingo4;
+import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Player.Data.PlayerUtil;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
@@ -19,10 +21,10 @@ import java.util.UUID;
 public class ItemDisplay extends Display.ItemDisplay {
     protected final Set<UUID> playerUUIDs;
     public ItemDisplay(Location location, ItemStack itemStack) {
-        this(location, itemStack, location.getWorld().getPlayers());
+        this(location, itemStack, PlayerUtil.getAllPlayingPlayers());
     }
 
-    public ItemDisplay(Location location, ItemStack itemStack, List<org.bukkit.entity.Player> players) {
+    public ItemDisplay(Location location, ItemStack itemStack, List<PlayerData> players) {
         super(EntityTypes.ITEM_DISPLAY, ((CraftWorld) location.getWorld()).getHandle());
         this.setPosRaw(location.getX(), location.getY(), location.getZ());
         ((CraftWorld) location.getWorld()).getHandle().addFreshEntity(this);
@@ -36,9 +38,9 @@ public class ItemDisplay extends Display.ItemDisplay {
         location.getWorld().getPlayers().forEach(player ->
         {player.hideEntity(Bingo4.getInstance(), this.getBukkitEntity());});
         playerUUIDs = new HashSet<>();
-        for (org.bukkit.entity.Player player : players) {
-            playerUUIDs.add(player.getUniqueId());
-            player.showEntity(Bingo4.getInstance(), this.getBukkitEntity());
+        for (PlayerData player : players) {
+            playerUUIDs.add(player.getPlayer().getUniqueId());
+            player.getPlayer().showEntity(Bingo4.getInstance(), this.getBukkitEntity());
         }
         this.setViewRange(196);
     }

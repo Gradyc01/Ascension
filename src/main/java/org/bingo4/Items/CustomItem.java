@@ -4,6 +4,7 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.UseCooldown;
 import org.bingo4.Bingo4;
 import net.kyori.adventure.key.Key;
+import org.bingo4.Player.Data.PlayerData;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
@@ -78,5 +79,9 @@ public abstract class CustomItem {
         ItemStack item = result.clone();
         item.setAmount(amount);
         return item;
+    }
+
+    public ItemStack getResult(PlayerData playerData) {
+        return getResult();
     }
 }

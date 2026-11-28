@@ -32,17 +32,19 @@ public class TeamBackpack {
     * Returns True if it was opened successfully or False otherwise*/
     public boolean openInventory(PlayerData playerData) {
         Player p = playerData.getPlayer();
-        if (Bingo4.getInstance().getGameState().checkState(GameStates.GAME_BEFORE_GRACE)) {
-            if (CombatTimer.getInstance().isOnCooldown(p)) return false;
+//        if (Bingo4.getInstance().getGameState().checkState(GameStates.GAME_BEFORE_GRACE)) {
+            if (CombatTimer.getInstance().isOnCooldown(p)) {
+                return false;
+            }
             p.openInventory(inventory);
-            p.playSound(p.getLocation(), Sound.BLOCK_CHEST_OPEN, 10f, 1f);
+            p.playSound(p.getLocation(), Sound.BLOCK_CHEST_OPEN, 1f, 1f);
             TextUtil.broadcastMessage(
                     TextUtil.makeText(p.getName() + " opened the team backpack", TextUtil.AQUA),
                     team.getOtherTeamMembers(p));
             return true;
-        }
-        TextUtil.errorMessage(p, "You can not use the team backpack at this moment");
-        return false;
+//        }
+//        TextUtil.errorMessage(p, "You can not use the team backpack at this moment");
+//        return false;
     }
 
     /*Closes the backpack permanently giving all items to the team Leader*/

@@ -16,7 +16,7 @@ import java.util.*;
 
 public class HadesBookGUI extends AscensionMenuGUI {
 
-    private static final int REQUIRED_SELECTIONS = 3;
+//    private static final int REQUIRED_SELECTIONS = 3;
     private static final int CONFIRM_SLOT = 53;
 
     private static final Material INVALID_MATERIAL = Material.BLACK_STAINED_GLASS_PANE;
@@ -37,10 +37,13 @@ public class HadesBookGUI extends AscensionMenuGUI {
     // Inventory slots that cannot currently be selected
     private final Set<Integer> invalidSlots = new HashSet<>();
 
-    public HadesBookGUI(PlayerData playerData) {
-        super(playerData, 6, TextUtil.makeText("Select 3 Slots", TextUtil.AQUA), true);
+    private final int REQUIRED_SELECTIONS;
+
+    public HadesBookGUI(PlayerData playerData, int amount) {
+        super(playerData, 6, TextUtil.makeText(String.format("Select %s Slots", amount), TextUtil.AQUA), true);
 
         bingoSlots = plugin.getBingoData().getBingoSlots();
+        REQUIRED_SELECTIONS = amount;
 
         loadBingoBoard();
         updateBoard();
@@ -112,6 +115,9 @@ public class HadesBookGUI extends AscensionMenuGUI {
                 inventory.setItem(inventorySlot,
                         createIndicator(SELECTED_MATERIAL, "Selected"));
             } else if (invalidSlots.contains(inventorySlot) || entry.getValue().isLocked()) {
+                if (entry.getValue().isLocked()) {
+                    invalidSlots.add(inventorySlot);
+                }
                 inventory.setItem(inventorySlot,
                         createIndicator(INVALID_MATERIAL, "Unavailable"));
             } else {
@@ -249,7 +255,11 @@ public class HadesBookGUI extends AscensionMenuGUI {
 
         for (int slot : selectedSlots) {
             BingoSlot bingoSlot = board.get(slot);
-            plugin.getBingoData().completeClaimItem(playerData, bingoSlot, true);
+            if (bingoSlot.getClaimer() != null && bingoSlot.getClaimer().getPlayerTeam().getTeam().getTeamMembersData().contains(playerData)) {
+                plugin.getBingoData().completeClaimItem(playerData, bingoSlot, true);
+            } else {
+                plugin.getBingoData().completeClaimItem(playerData, bingoSlot, false);
+            }
             selectedBingoSlots.add(bingoSlot);
         }
 

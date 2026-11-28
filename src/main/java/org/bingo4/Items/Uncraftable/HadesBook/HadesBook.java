@@ -6,16 +6,20 @@ import org.bingo4.Items.CustomItem;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class HadesBook extends CustomItem implements ItemClick {
+    private static final NamespacedKey HADES_BOOK_AMOUNT = new NamespacedKey(Bingo4.getInstance(), "hades_book_amount");
     private static HadesBook instance;
     private HadesBook() {
         super("Book of the Gatekeeper", "hades_book");
@@ -25,8 +29,12 @@ public class HadesBook extends CustomItem implements ItemClick {
     @Override
     public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
         Player p = pD.getPlayer();
+        ItemStack item = e.getItem();
+        if (item == null) return false;
         if (!p.hasCooldown(getResult())) {
-            new HadesBookGUI(pD);
+            int amount = item.getItemMeta().getPersistentDataContainer().getOrDefault(HADES_BOOK_AMOUNT, PersistentDataType.INTEGER, 2);
+            new HadesBookGUI(pD, amount);
+
             p.setCooldown(getResult(), 3 * 20);
             return true;
         }
@@ -60,6 +68,16 @@ public class HadesBook extends CustomItem implements ItemClick {
     @Override
     public ItemStack getItem() {
         return getResult();
+    }
+
+    @Override
+    public ItemStack getResult(PlayerData playerData) {
+        ItemStack item = super.getResult(playerData);
+        ItemMeta meta = item.getItemMeta();
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(HADES_BOOK_AMOUNT, PersistentDataType.INTEGER, playerData.getPlayerTeam().getTeam().getTeamComeback().calculateHadesBookItemAmount());
+        item.setItemMeta(meta);
+        return item;
     }
 
     @Override

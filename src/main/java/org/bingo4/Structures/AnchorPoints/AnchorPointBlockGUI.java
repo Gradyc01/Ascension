@@ -27,7 +27,8 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
     private final ItemStack openItem;
     private final ItemStack enterItem;
     private final ItemStack breakItem;
-    private final ItemStack specifcEntryItem;
+    private final ItemStack backpackItem;
+    private final ItemStack specificEntryItem;
     private PlayerData currentUser = null;
     public AnchorPointBlockGUI(PlayerData pD, Block block, AnchorPoint anchorPoint) {
         super(pD, block, 3, TextUtil.makeText(pD.getPlayer().getName() + "'s Void Box", TextUtil.DARK_PURPLE), true);
@@ -37,7 +38,8 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
         openItem = createOpenItem();
         enterItem = createEnterItem();
         breakItem = createBreakItem();
-        specifcEntryItem = createSpecificEntryItem();
+        backpackItem = createBackpackItem();
+        specificEntryItem = createSpecificEntryItem();
         AscensionBlockGUI.registerGUI(this);
     }
 
@@ -52,8 +54,10 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
             AscensionBlockGUI.removeGUI(this);
         } else if (item.equals(enterItem)) {
             anchorPoint.enterPortal(currentUser);
-        } else if (item.equals(specifcEntryItem)) {
+        } else if (item.equals(specificEntryItem)) {
             new AnchorPointSpecificEntryGUI(currentUser, anchorPoint);
+        } else if (item.equals(backpackItem)) {
+            currentUser.getPlayerTeam().getTeam().getTeamBackpack().openInventory(currentUser);
         }
     }
 
@@ -94,8 +98,9 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
         if (opener.getPlayerTeam().getTeam().equals(team)) {
             if (anchorPoint.isState(AnchorPoint.OPEN)) {
                 inventory.setItem(12, enterItem);
-                inventory.setItem(14, specifcEntryItem);
+                inventory.setItem(14, specificEntryItem);
                 inventory.setItem(26, breakItem);
+                inventory.setItem(18, backpackItem);
             } else if (anchorPoint.isState(AnchorPoint.CLOSED)) {
                 inventory.setItem(11, openItem);
                 inventory.setItem(15, breakItem);
@@ -127,5 +132,11 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
         return initExplainerItem(Material.RED_STAINED_GLASS,
                 List.of(),
                 TextUtil.makeText("Break Void Box", TextUtil.DARK_PURPLE));
+    }
+
+    private ItemStack createBackpackItem() {
+        return initExplainerItem(Material.COPPER_CHEST,
+                List.of(),
+                TextUtil.makeText("Open Storage", TextUtil.DARK_PURPLE));
     }
 }

@@ -1,49 +1,51 @@
 package org.bingo4.testingCommands;
 
+import io.papermc.paper.command.brigadier.BasicCommand;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bingo4.Bingo4;
 import org.bingo4.MainMenuUI.BingoBoard.BingoData;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
-import org.bukkit.command.CommandSender;
+import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Player.Data.PlayerUtil;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-public class changeBingoScore implements CommandExecutor {
+public class changeBingoScore implements BasicCommand {
+
     private final Bingo4 ab;
+
     public changeBingoScore() {
         this.ab = Bingo4.getInstance();
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String[] strings) {
-        if (!(commandSender instanceof Player)) {
-            return false;
-        }
-        if (strings.length != 2) return false;
+    public void execute(@NotNull CommandSourceStack commandSourceStack,
+                        @NotNull String[] args) {
 
-        Player p = ((Player) commandSender).getPlayer();
-        assert p != null;
-        if (p.hasPermission("ascensionbingo.command.changeBingoScore")) {
+        if (!(commandSourceStack.getSender() instanceof Player p)) {
+            return;
+        }
+
+        if (!p.hasPermission("ascensionbingo.command.changeBingoScore")) {
             p.sendMessage("You do not have permission to use this command!");
-            return false;
-        }
-        int index = findIndex(strings[1]);
-        String operation = findOperation(strings[0]);
-        if (index == -1 || operation == null) {
-            return false;
-        }
-        BingoData bingoData = ab.getBingoData();
-
-        if (operation.equals("give")) {
-//            bingoData.addScore(index, p);
-        } else {
-//            bingoData.removeScore(index, p);
+            return;
         }
 
+        if (args.length != 1) {
+            p.sendMessage("Usage: /changeBingoScore <num>");
+            return;
+        }
 
+        int num = Integer.parseInt(args[0]);
 
+//        if (operation == null) {
+//            p.sendMessage("Invalid arguments! Usage: /changeBingoScore <give|take> <index>");
+//            return;
+//        }
 
-        return false;
+        PlayerData playerData = PlayerUtil.getPlayerData(p);
+        if (playerData == null) return;
+
+        playerData.getPlayerTeam().getTeam().getTeamStats().addGameScore(num);
     }
 
     private int findIndex(String str) {
@@ -59,8 +61,19 @@ public class changeBingoScore implements CommandExecutor {
             return "give";
         } else if (str.equalsIgnoreCase("take")) {
             return "take";
-        } else {
-            return null;
         }
+        return null;
+    }
+
+
+    @Override
+    public @NotNull java.util.Collection<String> suggest(
+            @NotNull CommandSourceStack commandSourceStack,
+            @NotNull String[] args
+    ) {
+        if (args.length == 1) {
+//            return java.util.List.of("give", "take");
+        }
+        return java.util.List.of();
     }
 }

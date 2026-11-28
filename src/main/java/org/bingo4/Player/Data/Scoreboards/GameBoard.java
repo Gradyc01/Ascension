@@ -13,6 +13,7 @@ import net.kyori.adventure.text.Component;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.scoreboard.Objective;
 
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import java.util.List;
 public class GameBoard extends Boards {
     private final Bingo4 plugin;
     private final Timeline timeline;
+    private BukkitTask addPointsTask;
     public GameBoard(Objective board, PlayerData playerData) {
         super(board, playerData);
         this.plugin = Bingo4.getInstance();
@@ -72,7 +74,7 @@ public class GameBoard extends Boards {
             int scoreDifferential = teamStats.getGameScoreDifferential();
             String sign = scoreDifferential > 0 ? "+" : "";
             TextColor differentialColor = scoreDifferential >= 0 ? TextUtil.GREEN : TextUtil.RED;
-            editLine(board, 2, TextUtil.makeText("  Score Status: ", TextUtil.WHITE)
+            editLine(board, 2, TextUtil.makeText("  Score: ", TextUtil.WHITE)
                     .append(TextUtil.makeText(teamStats.getGameScore() + " ", TextUtil.GREEN))
                     .append(TextUtil.makeText("(" + sign + scoreDifferential + ")", differentialColor)));
         }

@@ -37,12 +37,12 @@ public class StandardTimeline extends Timeline {
 
     @Override
     public void generateLocationsForCamps() {
-        bingoTurnInLocations = getCampManager().generateLocations(
-                20,
-                Bingo4.getSpawn(),
-                plugin.getSettingsUI().getSettings().getWorldBorderSize(),
-                getCampManager().getCampType(BINGO_TURN_IN.getId()));
-
+//        bingoTurnInLocations = getCampManager().generateLocations(
+//                20,
+//                Bingo4.getSpawn(),
+//                plugin.getSettingsUI().getSettings().getWorldBorderSize(),
+//                getCampManager().getCampType(BINGO_TURN_IN.getId()));
+        getCampManager().generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 8), getCampManager().getCampType(BINGO_TURN_IN));
         campTimeCheckMap.put(BINGO_TURN_IN, new CampTimeCheck(1, -5, 4));
         campTimeCheckMap.put(MINING_CAMP_1, new CampTimeCheck(3, -5, 5));
         campTimeCheckMap.put(MINING_CAMP_2, new CampTimeCheck(5, -5, 3));
@@ -81,19 +81,16 @@ public class StandardTimeline extends Timeline {
             }
             case 1 -> {
                 new GracePeriodEnds();
-                campManager.generateCamps(bingoTurnInLocations, campManager.getCampType(BINGO_TURN_IN.getId()), 8);
-            }
-            case 2 -> {
-                campManager.generateCamps(bingoTurnInLocations, campManager.getCampType(BINGO_TURN_IN.getId()), 4);
+                campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 12), campManager.getCampType(MINING_CAMP_1));
             }
-            case 3, 4 -> {
-                campManager.generateCamps(bingoTurnInLocations, campManager.getCampType(BINGO_TURN_IN.getId()), 4);
+            case 2, 3 -> {
+                campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2, 3), campManager.getCampType(MINING_CAMP_2));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_TRIAL_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_TRIAL_VARIANT));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_GEODE_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_GEODE_VARIANT));
             }
-            case 5, 6, 7 -> {
+            case 4, 5, 6 -> {
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 1), campManager.getCampType(MINING_CAMP_1));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_TRIAL_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_TRIAL_VARIANT));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_GEODE_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_GEODE_VARIANT));
@@ -101,10 +98,10 @@ public class StandardTimeline extends Timeline {
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_LUSH_VARIANT, 1), campManager.getCampType(MINING_CAMP_3_LUSH_VARIANT));
                 campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_SULFUR_VARIANT, 1), campManager.getCampType(MINING_CAMP_3_SULFUR_VARIANT));
             }
-            case 15, 45 -> {
+            case 15, 28, 41, 54 -> {
                 getNetherManager().start();
             }
-            case 30 -> {
+            case 30, 50 -> {
                 getNetherManager().start();
                 getMidbossInstance().spawn();
             }
@@ -116,8 +113,11 @@ public class StandardTimeline extends Timeline {
         return new ArrayList<>(List.of(
                 new MutablePair<>("Grace Period Ends", 1),
                 new MutablePair<>("Nether Opens", 15),
+                new MutablePair<>("Nether Opens", 28),
                 new MutablePair<>("Gatekeeper Spawns", 30),
-                new MutablePair<>("Nether Opens", 45),
+                new MutablePair<>("Nether Opens", 41),
+                new MutablePair<>("Gatekeeper Spawns", 50),
+                new MutablePair<>("Nether Opens", 54),
                 new MutablePair<>("Game Ends", getStartingMinutes())
         ));
     }

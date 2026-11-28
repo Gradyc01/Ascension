@@ -26,6 +26,7 @@ public class Team {
     private final TeamComeback teamComeback;
     private final TeamBingoLockdown teamBingoLockdown;
     private final TeamAnchors teamAnchors;
+    private final TeamBackpack teamBackpack;
     private int STATE;
     /*Initializes a team with PlayerData playerData as the leader*/
     public Team(PlayerData playerData) {
@@ -42,6 +43,7 @@ public class Team {
         teamAnchors = new TeamAnchors(this);
         teamBingoLockdown = new TeamBingoLockdown(this);
         teamComeback = new TeamComeback(this);
+        teamBackpack = new TeamBackpack(this);
     }
 
     /*Adds PlayerData pD to this Team*/
@@ -62,8 +64,6 @@ public class Team {
     public void removePlayer(PlayerData pD) {
         if (teamMembers.size() == 1 || leader.equals(pD)) {
             for (PlayerData i: teamMembers) {
-//                PlayerData playerData = PlayerUtil.getPlayerData(i);
-//                assert playerData != null;
                 i.getPlayerTeam().setTeam(null);
             }
             TeamUtil.disbandTeam(leader.getPlayer());
@@ -75,7 +75,6 @@ public class Team {
             }
             updateTeamScoreboards();
         } else {
-//            Objects.requireNonNull(PlayerUtil.getPlayerData(p)).getPlayerTeam().setTeam(null);
             pD.getPlayerTeam().setTeam(null);
             teamMembers.remove(pD);
             Player p = pD.getPlayer();
@@ -172,6 +171,10 @@ public class Team {
 
     public TeamComeback getTeamComeback() {
         return teamComeback;
+    }
+
+    public TeamBackpack getTeamBackpack() {
+        return teamBackpack;
     }
 
     public boolean checkSTATE(int state) {

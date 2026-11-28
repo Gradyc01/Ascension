@@ -57,6 +57,17 @@ public class TeamComeback {
         return (int) scoreAmount;
     }
 
+    public int calculateHadesBookItemAmount() {
+        int num = 2;
+        if (comebackStrength <= -0.3) {
+            num = 1;
+        } else if (comebackStrength > 0.3) {
+            num = 3;
+        }
+        TextUtil.debugText(String.format("[Team %s's Comeback] From this Hades Book earns %s items", team.getLeader().getName(), num));
+        return num;
+    }
+
     private void reconcileArmorAttribute(PlayerData playerData, double levels) {
         Player player = playerData.getPlayer();
 

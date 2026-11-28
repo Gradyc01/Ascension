@@ -32,7 +32,7 @@ public class Bingo4Breeze extends Breeze implements RealmNMSMob {
         super(EntityTypes.BREEZE, ((CraftWorld) world).getHandle());
         name = getMobName();
         this.random = random;
-        this.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(Mob.RANDOM_SPAWN_BONUS_ID, 18, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(18.0F);
     }
 
     @Override

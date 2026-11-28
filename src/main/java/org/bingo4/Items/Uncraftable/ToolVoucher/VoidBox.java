@@ -27,7 +27,7 @@ public class VoidBox extends CustomItem implements ItemClick {
     public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
         Player p = pD.getPlayer();
         if (!p.hasCooldown(getResult())) {
-            new HadesBookGUI(pD);
+//            new HadesBookGUI(pD);
             p.setCooldown(getResult(), 3 * 20);
             return true;
         }

@@ -102,7 +102,7 @@ public final class Bingo4 extends JavaPlugin {
     private void registerCommands() {
         registerCommand(new OpenMainMenuCommand(), "open-main-menu");
         registerCommand(new GameCommand(), "game");
-//        registerCommand(new changeBingoScore(), "changeBingoScore");
+        registerCommand(new changeBingoScore(), "changeBingoScore");
         registerCommand(new mainMenuCommands(), "openmenu");
         registerCommand(new Who(), "who");
         registerCommand(new Info(), "info");
