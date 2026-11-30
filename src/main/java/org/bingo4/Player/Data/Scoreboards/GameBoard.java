@@ -1,16 +1,15 @@
 package org.bingo4.Player.Data.Scoreboards;
 
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.Bingo4;
-import org.bingo4.General.Game.GameStates;
 import org.bingo4.MainMenuUI.BingoBoard.BingoSlot;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Teams.Team;
 import org.bingo4.Teams.TeamStats;
 import org.bingo4.Timeline.Timeline;
 import org.bingo4.Utility.TextUtil;
-import net.kyori.adventure.text.Component;
-import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
@@ -70,7 +69,8 @@ public class GameBoard extends Boards {
             TextColor teamTextColor = bingoLockdownTeam.getTeamMembersData().contains(getPlayerData()) ? TextUtil.GREEN : TextUtil.RED;
             editLine(board, 2, TextUtil.makeText("  " + teamText + ": ", teamTextColor).append(TextUtil.makeText(TextUtil.formatTime(time), TextUtil.GOLD)));
         } else {
-            TeamStats teamStats = getPlayerData().getPlayerTeam().getTeam().getTeamStats();
+            Team team = getPlayerData().getPlayerTeam().getTeam();
+            TeamStats teamStats = team.getTeamStats();
             int scoreDifferential = teamStats.getGameScoreDifferential();
             String sign = scoreDifferential > 0 ? "+" : "";
             TextColor differentialColor = scoreDifferential >= 0 ? TextUtil.GREEN : TextUtil.RED;
@@ -78,7 +78,6 @@ public class GameBoard extends Boards {
                     .append(TextUtil.makeText(teamStats.getGameScore() + " ", TextUtil.GREEN))
                     .append(TextUtil.makeText("(" + sign + scoreDifferential + ")", differentialColor)));
         }
-
     }
 
     public void updateTime() {

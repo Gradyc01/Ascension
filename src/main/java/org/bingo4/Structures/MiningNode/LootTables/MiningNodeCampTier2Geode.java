@@ -30,6 +30,12 @@ public class MiningNodeCampTier2Geode extends MiningNodeCampTier2 {
     }
 
     @Override
+    protected void addLoot(Random r) {
+        super.addLoot(r);
+        loot.addAll(generateItems(r, Material.AMETHYST_SHARD, 4, 4, 1));
+    }
+
+    @Override
     protected Collection<ItemStack> addRareLoot(Random random) {
         CustomChestLootPool pool = new CustomChestLootPool();
         pool.generateItems(Material.DIAMOND, 2, 2, 2, 4);

@@ -4,6 +4,7 @@ package org.bingo4.Items.Uncraftable.HadesBook;
 import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.MainMenuUI.BingoBoard.BingoSlot;
 import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Utility.ItemComparison;
 import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 
@@ -198,11 +199,9 @@ public class HadesBookGUI extends AscensionMenuGUI {
 
         // Confirmation button.
         if (clickedSlot == CONFIRM_SLOT) {
-
             if (selectedSlots.size() == REQUIRED_SELECTIONS) {
                 claimSelection(event);
             }
-
             return;
         }
 
@@ -241,8 +240,7 @@ public class HadesBookGUI extends AscensionMenuGUI {
         // Make sure the player still has the Hades Book.
         ItemStack heldItem = player.getInventory().getItemInMainHand();
 
-        if (heldItem == null ||
-                !heldItem.isSimilar(HadesBook.getInstance().getItem())) {
+        if (!ItemComparison.equalItems(heldItem, HadesBook.getInstance().getResult())) {
             return;
         }
 

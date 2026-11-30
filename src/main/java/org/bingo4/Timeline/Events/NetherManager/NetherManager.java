@@ -100,7 +100,7 @@ public class NetherManager {
                     }
                 }
 
-                if (timePassed++ >= TOTAL_SECONDS) {
+                if (timePassed++ >= TOTAL_SECONDS || !plugin.getGameState().inGame()) {
                     cancel();
                     stop();
                 }

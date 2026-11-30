@@ -15,6 +15,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Entity;
 
 import java.util.Set;
 
@@ -25,7 +26,6 @@ public class MidbossInstance extends CampInstance {
     private Location witherSpawnLocation;
     public MidbossInstance(AbstractCampType type, Location origin, Location center) {
         super(type, origin, center);
-        witherBoss = new WitherBoss(this, 300, 150);
     }
 
     /**
@@ -44,6 +44,8 @@ public class MidbossInstance extends CampInstance {
     }
 
     public void spawn() {
+        deletePreviousWitherBoss();
+        witherBoss = new WitherBoss(this, 300, 150);
         witherBoss.spawn(witherSpawnLocation);
         TextUtil.broadcastMessage(TextUtil.makeText("The Gatekeeper has arrived", TextUtil.DARK_PURPLE, true, false));
         SoundUtil.broadcastSound(Sound.ENTITY_WITHER_SPAWN, 2.0F, 0.65F);
@@ -70,6 +72,7 @@ public class MidbossInstance extends CampInstance {
     public void bossKilled() {
         TextUtil.broadcastMessage(TextUtil.makeText("The Gatekeeper has fallen", TextUtil.DARK_GRAY));
         new HadesBookItemDetection(witherSpawnLocation);
+        deletePreviousWitherBoss();
     }
 
     /**
@@ -77,5 +80,12 @@ public class MidbossInstance extends CampInstance {
      */
     public void poweredExplosion() {
         SoundUtil.broadcastSound(Sound.ENTITY_RAVAGER_ROAR, 2.0F, 0.7F);
+    }
+
+    private void deletePreviousWitherBoss() {
+        if (witherBoss == null) return;
+        Entity e = plugin.getWorld().getEntity(witherBoss.getBukkitEntity().getUniqueId());
+        if (e != null) e.remove();
+        witherBoss = null;
     }
 }

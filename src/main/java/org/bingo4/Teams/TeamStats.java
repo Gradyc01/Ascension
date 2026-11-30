@@ -2,11 +2,20 @@ package org.bingo4.Teams;
 
 
 import org.bingo4.Bingo4;
+import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Timeline.Events.BingoLockdown.BingoLockdown;
+import org.bingo4.Timeline.History.HistoryEventMetadata;
+import org.bingo4.Timeline.History.HistoryEventType;
+import org.bingo4.Timeline.History.HistoryKeeper;
 import org.bingo4.Utility.TextUtil;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import static org.bingo4.Timeline.History.HistoryEventMetadata.*;
+import static org.bingo4.Timeline.History.HistoryEventType.TEAM_SCORE_CHANGED;
 
 public class TeamStats {
     private final Team team;
@@ -70,18 +79,31 @@ public class TeamStats {
     }
 
     public void addGameScore(int num) {
-        TextUtil.debugText("Added " + num + " game score to " + team.getLeader().getName() + "'s Team");
-        TextUtil.debugText(team.getLeader().getName() + "'s Team previous score : " + gameScore);
+        addGameScore(num, null);
+    }
+
+    public void addGameScore(int num, PlayerData playerData) {
+        String playerName = playerData == null ? "Global" : playerData.getPlayer().getName();
+        TextUtil.debugText("Added " + num + " game score to " + team.getName());
+        TextUtil.debugText(team.getName() + " previous score : " + gameScore);
         gameScore += num;
-        if (!team.canRespawn()) {
-            team.showNoRespawnLeftsMessage();
-        }
+
+//        if (!team.canRespawn()) {
+//            team.showNoRespawnLeftsMessage();
+//        }
         team.attemptToRespawnTeamMembers();
+
+        TextUtil.debugText(team.getName() + " current score : " + gameScore);
+        HistoryKeeper keeper = plugin.getSettingsUI().getSettings().getTimeline().getHistoryKeeper();
+        keeper.log(TEAM_SCORE_CHANGED,
+                String.format("%s earned %s points for Team: %s", playerName, num, team.getName()),
+                Map.of(PLAYER, playerName,
+                        SCORE, num,
+                        TEAM, team.getTeamKey()));
+
         for (Team team : TeamUtil.getEveryTeam()) {
             team.getTeamStats().recalculateScoreDifferential();
         }
-
-        TextUtil.debugText(team.getLeader().getName() + "'s Team current score : " + gameScore);
     }
 
     public void recalculateScoreDifferential() {

@@ -7,13 +7,17 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TeamUtil {
-    public static void createTeam(Player p) {
+    private static final Map<String, Team> teams = new HashMap<>();
+
+    public static void createTeam(Player p, Team team) {
         String teamName = p.getName();
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "team add " + teamName);
-
+        teams.put(team.getTeamKey(), team);
     }
 
     public static void joinTeam(Player team, Player p) {
@@ -25,8 +29,13 @@ public class TeamUtil {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "team leave " + p.getName());
     }
 
-    public static void disbandTeam(Player team) {
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "team remove " + team.getName());
+    public static void disbandTeam(Player teamLeader, Team team) {
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "team remove " + teamLeader.getName());
+        teams.remove(team.getTeamKey());
+    }
+
+    public static void clearAllTeams() {
+        teams.clear();
     }
 
     public static void createTeamsForEveryone() {
@@ -40,7 +49,11 @@ public class TeamUtil {
     }
 
     public static List<Team> getEveryTeam() {
-        return getEveryTeam(false);
+        return new ArrayList<>(teams.values().stream().toList());
+    }
+
+    public static Team getTeam(String teamKey) {
+        return teams.get(teamKey);
     }
 
     public static List<Team> getEveryTeam(boolean activeOnly) {

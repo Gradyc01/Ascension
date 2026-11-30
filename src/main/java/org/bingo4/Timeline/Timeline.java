@@ -25,6 +25,7 @@ import org.bingo4.Teams.TeamUtil;
 import org.bingo4.Timeline.Events.BingoLockdown.BingoLockdown;
 import org.bingo4.Timeline.Events.NetherManager.NetherManager;
 import org.bingo4.Timeline.Events.Winner.Winner;
+import org.bingo4.Timeline.History.HistoryKeeper;
 import org.bingo4.Utility.SchematicPlacer;
 import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
@@ -47,21 +48,30 @@ import static org.bingo4.Structures.Structures.MINING_CAMP_1;
 
 public abstract class Timeline {
     protected final Bingo4 plugin;
+
+    private final BingoLockdown bingoLockdown;
+    private final CampManager campManager;
+    private final NetherManager netherManager;
+    private final PeriodicChecks periodicChecks;
+    private final HistoryKeeper historyKeeper;
+
+    private final int STARTING_MINUTES;
+
+    private BukkitTask timeline;
+    private List<Pair<String, Integer>> nextBigEvent;
+    private MapItems mapItems;
+    private MidbossInstance midbossInstance;
+
     private int MINUTES;
     private int SECONDS;
+    private int gameScoreThreshold;
     private boolean keepRunning;
-    private final BingoLockdown bingoLockdown;
-//    private Scavenger scavenger;
-//    private final SoulShops soulShops;
-    private BukkitTask timeline;
-    private final PeriodicChecks periodicChecks;
-    private final int STARTING_MINUTES;
-    private MapItems mapItems;
-    private CampManager campManager;
-    private final NetherManager netherManager;
-    private List<Pair<String, Integer>> nextBigEvent;
-    private int gameScoreThreshold; // The bottom standard
-    private MidbossInstance midbossInstance;
+
+    private int displayMinutes;
+    private boolean secondsMode;
+
+    // private final SoulShops soulShops;
+// private Scavenger scavenger;
     public Timeline(int startingMinutes) {
         this.plugin = Bingo4.getInstance();
         STARTING_MINUTES = startingMinutes;
@@ -69,6 +79,7 @@ public abstract class Timeline {
         mapItems = new MapItems();
         periodicChecks = new PeriodicChecks();
         netherManager = new NetherManager();
+        historyKeeper = new HistoryKeeper();
 //        vaporizationChecks = new VaporizationChecks(this);
 //        soulShops = new SoulShops();
         bingoLockdown = new BingoLockdown();
@@ -94,13 +105,12 @@ public abstract class Timeline {
         keepRunning = false;
         MINUTES = STARTING_MINUTES;
         nextBigEvent = initNextBigEvents();
-//        scavenger = null;
         mapItems = new MapItems();
-//        mapItems.addMapItem(new MapItem("Spawn", Bingo4.getSpawn(), MapItem.SPAWN));
         periodicChecks.stop();
-//        vaporizationChecks.reset();
+        historyKeeper.clear();
         gameScoreThreshold = 0;
         getCampManager().clearCamps();
+        secondsMode = false;
     }
 
     public void startTimeline() {
@@ -166,7 +176,6 @@ public abstract class Timeline {
 
                 checkForMidGameEvents();
                 checkForCampSpawnNeeds();
-                updatePlayers();
 //                vaporizationChecks.sendWarningMessage();
                 if (getTimeTillNextBigEvent() == 1) {
                     mainTimelineSeconds();
@@ -192,20 +201,22 @@ public abstract class Timeline {
 //                    new FinalAscension(getFinalAscensionBorderShrinkSize());
                     return;
                 }
+                updatePlayers();
                 TextUtil.debugText("Timeline Ran (" + MINUTES + ")");
-
             }
         }.runTaskTimer(plugin, 0, 60 * 20);
     }
 
     private void mainTimelineSeconds() {
         SECONDS = 60;
+        secondsMode = true;
         new BukkitRunnable() {
             @Override
             public void run() {
                 if (!keepRunning) {
                     cancel();
                     MINUTES++;
+                    secondsMode = false;
                     TextUtil.debugText("Seconds Visual Timeline Forcefully Stopped");
                     return;
                 }
@@ -220,18 +231,23 @@ public abstract class Timeline {
                 } else {
                     cancel();
                     nextBigEvent.removeFirst();
+                    secondsMode = false;
                     TextUtil.debugText("Seconds Timeline Ended");
                     return;
                 }
                 TextUtil.debugText("Seconds Timeline Ran (" + SECONDS + ")");
-
             }
         }.runTaskTimer(plugin, 0, 20);
     }
 
     public Component getTime(PlayerData playerData) {
-        if (getTimeTillNextBigEvent() > 1) {
-            return TextUtil.makeText("    " + (getTimeTillNextBigEvent()) + " Minutes", TextUtil.WHITE);
+//        if (getTimeTillNextBigEvent() > 1) {
+//            return TextUtil.makeText("    " + (getTimeTillNextBigEvent()) + " Minutes", TextUtil.WHITE);
+//        } else {
+//            return TextUtil.makeText("    " + SECONDS + " Seconds", TextUtil.WHITE);
+//        }
+        if (!secondsMode) {
+            return TextUtil.makeText("    " + (getTimeTillNextBigEvent() + 1) + " Minutes", TextUtil.WHITE);
         } else {
             return TextUtil.makeText("    " + SECONDS + " Seconds", TextUtil.WHITE);
         }
@@ -305,6 +321,10 @@ public abstract class Timeline {
 
     public MidbossInstance getMidbossInstance() {
         return midbossInstance;
+    }
+
+    public HistoryKeeper getHistoryKeeper() {
+        return historyKeeper;
     }
 
     public void setMidbossInstance(List<CampInstance> midbossInstances) {

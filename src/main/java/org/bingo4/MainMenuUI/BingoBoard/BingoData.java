@@ -109,9 +109,9 @@ public class BingoData {
     }
 
     public void completeClaimItem(PlayerData pD, BingoSlot bingoSlot, boolean forceLockSlot) {
-        pD.getPlayerTeam().getTeam().getTeamStats().addGameScore(3);
+        pD.getPlayerTeam().getTeam().getTeamStats().addGameScore(3, pD);
         pD.getPlayerTeam().getTeam().getTeamStats().addItemObtained();
-        if (bingoSlot.getClaimer() != null) bingoSlot.getClaimer().getPlayerTeam().getTeam().getTeamStats().addGameScore(-2);
+        if (bingoSlot.getClaimer() != null) bingoSlot.getClaimer().getPlayerTeam().getTeam().getTeamStats().addGameScore(-2, pD);
         pD.getPlayerStats().addItemsObtained();
         sendItemObtainedMessage(pD, bingoSlot);
 

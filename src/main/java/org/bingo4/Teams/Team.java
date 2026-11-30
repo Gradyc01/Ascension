@@ -36,7 +36,7 @@ public class Team {
         teamMembers.add(playerData);
         leader = playerData;
         Player p = playerData.getPlayer();
-        TeamUtil.createTeam(p);
+        TeamUtil.createTeam(p, this);
         TeamUtil.joinTeam(p, p);
         STATE = STATE_ACTIVE;
         teamStats = new TeamStats(this);
@@ -66,7 +66,7 @@ public class Team {
             for (PlayerData i: teamMembers) {
                 i.getPlayerTeam().setTeam(null);
             }
-            TeamUtil.disbandTeam(leader.getPlayer());
+            TeamUtil.disbandTeam(leader.getPlayer(), this);
             for (PlayerData pl : teamMembers) {
                 Player p = pl.getPlayer();
                 p.sendMessage(TextUtil.topBorder(TextUtil.BLUE));
@@ -242,5 +242,9 @@ public class Team {
         Audience teamMembers = Audience.audience(getTeamMembers());
         teamMembers.sendMessage(text);
         teamMembers.showTitle(title);
+    }
+
+    public String getName() {
+        return getLeader().getName() + "'s Team";
     }
 }
