@@ -29,7 +29,7 @@ public class TeamComeback {
 
     public void recalculateComebackAdvantages(int gameScoreDifferential) {
         comebackStrength = getComebackStrength(gameScoreDifferential);
-        int comebackTier = (int) Math.clamp(Math.ceil(comebackStrength * 10), 0, 5);
+        int comebackTier = (int) Math.clamp(Math.ceil(comebackStrength * 5), 0, 5);
         TextUtil.debugText(String.format("[Team %s's Comeback] comeback strength is calculated to be %s. Comeback Tier: '%s'", team.getLeader().getName(), comebackStrength, comebackTier));
 
         for (PlayerData playerData : team.getTeamMembersData()) {

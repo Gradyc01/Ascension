@@ -2,6 +2,7 @@ package org.bingo4.Items.Uncraftable;
 
 import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Items.CustomItem;
+import org.bingo4.Items.CustomItemTags;
 import org.bingo4.MainMenuUI.MainMenuGUI;
 import org.bingo4.Player.Cooldowns.CombatTimer;
 import org.bingo4.Player.Data.PlayerData;
@@ -13,6 +14,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
+
+import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
+import static org.bingo4.Items.CustomItemTags.LOCKED_SLOT;
 
 public class MainMenu extends CustomItem implements ItemClick {
     private static MainMenu instance;
@@ -43,6 +47,7 @@ public class MainMenu extends CustomItem implements ItemClick {
         item.setItemMeta(itemMeta);
         addCooldownGroup(item);
         generateUniqueModelNumber(item);
+        CustomItemTags.apply(item, LOCKED_SLOT);
         return item;
     }
 

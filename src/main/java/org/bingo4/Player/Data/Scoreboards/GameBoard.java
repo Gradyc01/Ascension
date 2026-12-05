@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.Bingo4;
+import org.bingo4.Items.ItemLists.BingoItem;
 import org.bingo4.MainMenuUI.BingoBoard.BingoSlot;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Teams.Team;
@@ -96,7 +97,7 @@ public class GameBoard extends Boards {
             Component text = TextUtil.makeText("     ");
             Component box = TextUtil.makeText("█", TextUtil.WHITE, true, false);
             for (int j = 0; j < 5; j++) {
-                BingoSlot slot = slots.size() == 25 ? slots.get(index++) : new BingoSlot(new ItemStack(Material.AIR));
+                BingoSlot slot = slots.size() == 25 ? slots.get(index++) : new BingoSlot(new BingoItem(new ItemStack(Material.AIR)));
                 if (!slot.isClaimed()) {
                     box = box.color(TextUtil.WHITE);
                 } else if (teamData.contains(slot.getClaimer())) {

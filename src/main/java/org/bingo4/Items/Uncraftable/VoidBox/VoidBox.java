@@ -1,5 +1,6 @@
 package org.bingo4.Items.Uncraftable.VoidBox;
 
+import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Items.CustomItem;
 import org.bingo4.Structures.AnchorPoints.AnchorPointGUI;
@@ -14,6 +15,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class VoidBox extends CustomItem implements ItemClick {
     private static VoidBox instance;
+    private final Bingo4 plugin = Bingo4.getInstance();
     private VoidBox() {
         super("Void Box", "voidbox");
         registerItem();
@@ -44,7 +46,7 @@ public class VoidBox extends CustomItem implements ItemClick {
     @Override
     public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
         Block b = e.getClickedBlock();
-        if (!e.getAction().isRightClick()) return false;
+        if (!e.getAction().isRightClick() || !plugin.getGameState().inGame() || !e.getPlayer().getWorld().equals(plugin.getWorld())) return false;
         e.setCancelled(true);
         if (b == null) return false;
         Block placedPosition = b.getRelative(e.getBlockFace());

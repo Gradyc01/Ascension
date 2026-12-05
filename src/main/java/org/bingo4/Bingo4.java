@@ -147,6 +147,8 @@ public final class Bingo4 extends JavaPlugin {
         manager.registerEvents(new onElytraFlight(), this);
         manager.registerEvents(new RecipeCrafted(), this);
         manager.registerEvents(new PlayerInteractListener(), this);
+        manager.registerEvents(new ItemTagsListener(), this);
+        manager.registerEvents(new onEquipmentChange(), this);
         manager.registerEvents(new LootTableGeneration(), this);
         manager.registerEvents(new ChestLootModifier(), this);
         manager.registerEvents(new PlayerChatting(), this);

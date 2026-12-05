@@ -33,7 +33,7 @@ import java.util.logging.Logger;
 public final class BingoItemManager {
 
     private static final String GITHUB_URL =
-            "https://raw.githubusercontent.com/Gradyc01/AscensionWorlds/main/bingo_lists/default.json";
+            "https://raw.githubusercontent.com/Gradyc01/AscensionWorlds/main/bingo_lists/default-2026-11-30.json";
 
     private static final Gson GSON = new Gson();
 
@@ -63,6 +63,9 @@ public final class BingoItemManager {
 
         @SerializedName("choosing")
         public int choosing = 1;
+
+        @SerializedName("description")
+        public String description = "";
     }
 
     /** One item. It has found_in_biomes OR found_in_structures. */
@@ -76,6 +79,9 @@ public final class BingoItemManager {
 
         @SerializedName("found_in_structures")
         public List<String> foundInStructures;
+
+        @SerializedName("description")
+        public String description = "";
     }
 
     // ------------------------------------------------------------
@@ -177,34 +183,7 @@ public final class BingoItemManager {
     // PARSED MODEL
     // ------------------------------------------------------------
 
-    public record ParsedItem(
-            Material material,
-            Set<Biome> biomes,
-            Set<Structure> structures
-    ) {
 
-        public boolean isBiomeBased() {
-            return !biomes.isEmpty();
-        }
-
-        public boolean isStructureBased() {
-            return !structures.isEmpty();
-        }
-
-        /** True if this world has a biome or structure that can give this item. */
-        public boolean isObtainable(WorldScan scan) {
-            if (scan == null) return true;
-            for (Biome b : biomes) if (scan.hasBiome(b)) return true;
-            for (Structure s : structures) if (scan.hasStructure(s)) return true;
-            return false;
-        }
-
-        public boolean isAt(Location location) {
-            return isBiomeBased()
-                    ? isInBiome(location, biomes)
-                    : isInStructure(location, structures);
-        }
-    }
 
     public record ParsedEntry(
             List<ParsedItem> items,
@@ -284,8 +263,8 @@ public final class BingoItemManager {
     // ------------------------------------------------------------
 
     /** Parses without a world scan (nothing is filtered). */
-    public static BingoItemManager parse(String json, Logger log) {
-        return parse(json, null, log);
+    public static BingoItemManager parse(String json) {
+        return parse(json, null);
     }
 
     /**
@@ -296,7 +275,7 @@ public final class BingoItemManager {
      *
      * @param scan result of loadScan(...), or null to skip world filtering
      */
-    public static BingoItemManager parse(String json, WorldScan scan, Logger log) {
+    public static BingoItemManager parse(String json, WorldScan scan) {
 
         Map<String, Category> raw = GSON.fromJson(
                 json,
@@ -317,12 +296,12 @@ public final class BingoItemManager {
             List<ParsedEntry> parsedEntries = new ArrayList<>();
 
             if (category.items == null) {
-                log.warning("[" + categoryName + "] Category has no items.");
+                TextUtil.debugText("[" + categoryName + "] Category has no items.", Level.WARNING);
                 continue;
             }
 
             for (Entry entry : category.items) {
-                ParsedEntry parsed = parseEntry(entry, categoryName, log);
+                ParsedEntry parsed = parseEntry(entry, categoryName);
                 if (parsed != null) {
                     parsedEntries.add(parsed);
                 }
@@ -333,7 +312,7 @@ public final class BingoItemManager {
                     new ParsedCategory(categoryName, category.desc, List.copyOf(parsedEntries))
             );
 
-            log.info("Loaded " + parsedEntries.size() + " entries from category " + categoryName);
+            TextUtil.debugText("Loaded " + parsedEntries.size() + " entries from category " + categoryName, Level.INFO);
         }
 
         BingoItemManager manager = new BingoItemManager(result, scan);
@@ -342,8 +321,8 @@ public final class BingoItemManager {
             for (ParsedCategory category : manager.categories.values()) {
                 for (ParsedEntry entry : category.entries()) {
                     if (entry.obtainable(scan).isEmpty()) {
-                        log.warning("[" + category.name() + "] Nothing in this entry is obtainable in this world: "
-                                + entry.materials());
+                        TextUtil.debugText("[" + category.name() + "] Nothing in this entry is obtainable in this world: "
+                                + entry.materials(), Level.WARNING);
                     }
                 }
             }
@@ -352,11 +331,16 @@ public final class BingoItemManager {
         return manager;
     }
 
-    private static ParsedEntry parseEntry(Entry entry, String category, Logger log) {
+    private static ParsedEntry parseEntry(Entry entry, String category) {
 
         if (entry.itemNames == null || entry.itemNames.isEmpty()) {
-            log.warning("[" + category + "] Entry has no item_names.");
+            TextUtil.debugText("[" + category + "] Entry has no item_names.", Level.SEVERE);
             return null;
+        }
+
+        String customEntryDescription = "";
+        if (entry.description != null && !entry.description.isEmpty()) {
+            customEntryDescription = entry.description;
         }
 
         List<ParsedItem> items = new ArrayList<>();
@@ -397,18 +381,24 @@ public final class BingoItemManager {
                 }
             }
 
-            if (biomes.isEmpty() && structures.isEmpty()) {
-                throw new RuntimeException(String.format("[%s] %s has no biomes or structures", category, def.name));
+            String itemSpecificDescription = customEntryDescription;
+            if (def.description != null && !def.description.isEmpty()) {
+                itemSpecificDescription = def.description;
+            }
+
+            if (biomes.isEmpty() && structures.isEmpty() && itemSpecificDescription.isEmpty()) {
+                TextUtil.debugText(String.format("[%s] %s has no biomes or structures or custom description: Not a bug but needs to be noted", category, def.name), Level.WARNING);
             }
 
             items.add(new ParsedItem(
-                    material,
+                    new ItemStack(material),
                     Collections.unmodifiableSet(biomes),
-                    Collections.unmodifiableSet(structures)
+                    Collections.unmodifiableSet(structures),
+                    itemSpecificDescription
             ));
         }
 
-        int choosing = Math.max(1, Math.min(entry.choosing, items.size()));
+        int choosing = Math.clamp(entry.choosing, 1, items.size());
 
         return new ParsedEntry(List.copyOf(items), choosing);
     }
@@ -464,7 +454,7 @@ public final class BingoItemManager {
      * @param category Category name, e.g. "Common"
      * @param amount Number of materials to retrieve
      */
-    public List<Material> getMaterials(String category, int amount) {
+    public List<BingoItem> getItems(String category, int amount) {
 
         if (amount <= 0) {
             return Collections.emptyList();
@@ -481,7 +471,7 @@ public final class BingoItemManager {
         List<ParsedEntry> entries = new ArrayList<>(parsedCategory.entries());
         Collections.shuffle(entries);
 
-        Set<Material> selected = new LinkedHashSet<>();
+        Set<BingoItem> selected = new LinkedHashSet<>();
 
         for (ParsedEntry entry : entries) {
 
@@ -497,7 +487,7 @@ public final class BingoItemManager {
 
             for (int i = 0; i < choosing; i++) {
 
-                selected.add(candidates.get(i).material());
+                selected.add(new BingoItem(candidates.get(i), currentScan));
 
                 if (selected.size() >= amount) {
                     return new ArrayList<>(selected);
@@ -510,14 +500,6 @@ public final class BingoItemManager {
                         + ", but only " + selected.size()
                         + " obtainable unique materials exist in this world."
         );
-    }
-
-    public List<ItemStack> getItems(String category, int amount) {
-        List<ItemStack> items = new ArrayList<>();
-        for (Material material : getMaterials(category, amount)) {
-            items.add(new ItemStack(material, 1));
-        }
-        return items;
     }
 
     // ------------------------------------------------------------

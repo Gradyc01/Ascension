@@ -60,10 +60,10 @@ public class onDamage extends PlayerCombat{
             attacker.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION,  5 * 20, 0));
         }
 
-        if (isAnAxe(attacker.getInventory().getItemInMainHand())) {
-            calculateKnockback(event, attacker, victim, damageData.getRight());
-        }
-        addFinalAscensionTimer(PlayerUtil.getPlayerData(attacker), (int) event.getFinalDamage() * 2 + 1 );
+//        if (isAnAxe(attacker.getInventory().getItemInMainHand())) {
+//            calculateKnockback(event, attacker, victim, damageData.getRight());
+//        }
+//        addFinalAscensionTimer(PlayerUtil.getPlayerData(attacker), (int) event.getFinalDamage() * 2 + 1 );
     }
 
     //====================================================================================

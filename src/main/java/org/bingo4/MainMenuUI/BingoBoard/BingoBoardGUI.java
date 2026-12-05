@@ -80,7 +80,8 @@ public class BingoBoardGUI extends AscensionMenuGUI {
     private ItemStack makeClaimedItem(ItemStack item) {
         ItemStack CLAIMED = new ItemStack(Material.GREEN_STAINED_GLASS_PANE);
         ItemMeta meta = CLAIMED.getItemMeta();
-        meta.displayName(item.displayName().color(TextUtil.AQUA).decoration(TextDecoration.ITALIC, false));
+        meta.displayName(TextUtil.makeText("UNKNOWN", TextUtil.GREEN, false, true));
+//        meta.displayName(item.displayName().color(TextUtil.AQUA).decoration(TextDecoration.ITALIC, false));
         CLAIMED.setItemMeta(meta);
         return CLAIMED;
     }

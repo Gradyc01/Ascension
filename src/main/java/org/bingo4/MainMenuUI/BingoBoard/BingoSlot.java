@@ -1,23 +1,33 @@
 package org.bingo4.MainMenuUI.BingoBoard;
 
+import org.bingo4.Items.ItemLists.BingoItem;
 import org.bingo4.Items.UnlockRecommender;
 import org.bingo4.Player.Data.PlayerData;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 public class BingoSlot {
-    private ItemStack item;
+    private BingoItem item;
     private PlayerData claimer;
     private boolean locked;
 
-    public BingoSlot(ItemStack item) {
+    public BingoSlot(BingoItem item) {
         this.item = item;
         this.claimer = null;
         locked = false;
-        UnlockRecommender.getInstance().addRecipes(item);
+        UnlockRecommender.getInstance().addRecipes(item.getItem());
     }
     
     public ItemStack getItem() {
+        return item.getItem();
+    }
+
+    public ItemStack getDisplayItem() {
+        ItemStack item = getItem();
+        ItemMeta meta = item.getItemMeta();
+        meta.lore(this.item.getDescription());
+        item.setItemMeta(meta);
         return item;
     }
 
@@ -29,15 +39,15 @@ public class BingoSlot {
         this.claimer = claimer;
     }
 
-    public void setItem(ItemStack item) {
-        UnlockRecommender.getInstance().removeRecipes(this.item);
+    public void setItem(BingoItem item) {
+        UnlockRecommender.getInstance().removeRecipes(this.item.getItem());
         this.item = item;
-        UnlockRecommender.getInstance().addRecipes(this.item);
+        UnlockRecommender.getInstance().addRecipes(this.item.getItem());
     }
 
     public void setLocked() {
         locked = true;
-        setItem(new ItemStack(Material.BEDROCK));
+        this.item = new BingoItem(new ItemStack(Material.BEDROCK));
     }
 
     public boolean isClaimed() {

@@ -117,9 +117,10 @@ public class PlayerData {
         PlayerUtil.giveItem(player,
                 playerItems.registerPlayerWeapon(DefaultSword.getInstance().getResult(), MELEE),
                 playerItems.registerPlayerWeapon(DefaultBow.getInstance().getResult(), PROJECTILE),
-                DefaultHatchet.getInstance().getResult(),
-                DefaultPickaxe.getInstance().getResult(),
-                DefaultShovel.getInstance().getResult(),
+//                DefaultHatchet.getInstance().getResult(),
+//                DefaultPickaxe.getInstance().getResult(),
+//                DefaultShovel.getInstance().getResult(),
+                DefaultTool.getInstance().getResult(),
                 new ItemStack(Material.ARROW),
                 VoidBox.getInstance().getResult());
         player.setExperienceLevelAndProgress(0);

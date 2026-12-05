@@ -96,6 +96,7 @@ public class Minimap extends CustomItem implements ItemClick {
 
     @Override
     public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
+        if (e.getClickedBlock() != null && !e.getClickedBlock().getType().isAir()) return false;
         Player player = pD.getPlayer();
 
         boolean offhandRightClick =

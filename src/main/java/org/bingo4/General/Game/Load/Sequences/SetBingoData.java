@@ -27,8 +27,7 @@ public class SetBingoData extends GameSequences {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 plugin.setManager(BingoItemManager.parse(
                         json,
-                        BingoItemManager.loadScan(plugin.getWorld().getWorldPath().toAbsolutePath() + "/scan.json"),
-                        plugin.getLogger()
+                        BingoItemManager.loadScan(plugin.getWorld().getWorldPath().toAbsolutePath() + "/scan.json")
                 ));
                 game.callback();
                 TextUtil.debugText("Bingo items loaded!");

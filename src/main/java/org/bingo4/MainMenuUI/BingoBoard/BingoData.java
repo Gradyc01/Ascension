@@ -4,6 +4,7 @@ import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
 import org.bingo4.Bingo4;
+import org.bingo4.Items.ItemLists.BingoItem;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Teams.Team;
@@ -19,7 +20,7 @@ import java.util.*;
 public class BingoData {
 
     private final Bingo4 plugin;
-    private List<ItemStack> itemList;
+    private List<BingoItem> itemList;
     private final List<BingoSlot> bingoSlots;
     private final Map<PlayerData, List<BingoSlot>> playerSlotMap;
 
@@ -96,14 +97,6 @@ public class BingoData {
         if (removeItem) {
             invItemStack.setAmount(invItemStack.getAmount() - 1);
         }
-//        pD.getPlayerTeam().getTeam().getTeamStats().addGameScore(1);
-//        pD.getPlayerTeam().getTeam().getTeamStats().addItemObtained();
-//        pD.getPlayerStats().addItemsObtained();
-//        sendItemObtainedMessage(pD, slot);
-//
-//        changeBoardItemAfterClaim(pD, slot);
-//        checkForLineCompletion(pD); //Also adds an item obtained (idk where else to put it)
-//        updateScoreboard();
         completeClaimItem(pD, slot, false);
         if (openGui) new BingoBoardGUI(pD);
     }
@@ -292,85 +285,6 @@ public class BingoData {
         checkForLineCompletion(oldClaimer);
     }
 
-    /*
-    Bingo Board Index Array
-     00 01 02 03 04
-     05 06 07 08 09
-     10 11 12 13 14
-     15 16 17 18 19
-     20 21 22 23 24
-
-
-     1 2 4 8 16
-     32 64 128 256 512
-     1024 2048 4096 8192 16384
-     32768 65536 131072 262144 524288
-     1048576 2097152 4194304 8388608 16777216
-     */
-//    public void removeScore(int index, Player player) {
-//        Score score = Objects.requireNonNull(bingoScoreboard.getObjective("bingo")).getScore(player.getName());
-//        ArrayList<Boolean> bingoArray = setArray(score);
-////        printArray(bingoArray, player);
-//        if (doesHaveThisItem(index, bingoArray)) {
-//            int ans = (int)Math.pow(2, index);
-//            score.setScore(score.getScore() - ans);
-//        }
-//    }
-//
-//    public void addScore(int index, Player player) {
-//        Score score = Objects.requireNonNull(bingoScoreboard.getObjective("bingo")).getScore(player.getName());
-//        ArrayList<Boolean> bingoArray = setArray(score);
-////        printArray(bingoArray, player);
-//        if (!doesHaveThisItem(index, bingoArray)) {
-//            int ans = score.getScore() + (int)Math.pow(2, index);
-//            score.setScore(ans);
-//            changeTeamScore(player, ans);
-//        }
-//    }
-//
-//    private void changeTeamScore(Player player, int newScore) {
-//        PlayerData playerData = Bingo4.playerDataMap.get(player.getUniqueId());
-//        if (playerData != null) {
-//            for (Player teamMember : playerData.getPlayerTeam().getTeam().getTeamMembers()) {
-//                Score score = Objects.requireNonNull(bingoScoreboard.getObjective("bingo")).getScore(teamMember.getName());
-//                score.setScore(newScore);
-//            }
-//        }
-//    }
-
-//    private ArrayList<Boolean> setArray(Score score) {
-//        int num = score.getScore();
-//        int check = 16777216;
-//        ArrayList<Boolean> arr = new ArrayList<>();
-//        for (int i = 24; i >= 0; i--) {
-//            Boolean isCompleted = setArrayChecker(num, check);
-//            arr.add(isCompleted);
-//            if (isCompleted) num -= check;
-//            check /= 2;
-//        }
-//        return arr;
-//    }
-//
-//    public void printArray(List<Boolean> arr, Player player) {
-//        int index = 0;
-//        for (int i = 0; i < 5; i++) {
-//            String str = "";
-//            for (int j = 0; j < 5; j++) {
-//                str = str.concat(arr.get(index).toString() + " ");
-//                index++;
-//            }
-//            player.sendMessage(str);
-//        }
-//    }
-
-//    private Boolean setArrayChecker(int num, int check) {
-//        return num / check == 1;
-//    }
-//
-//    public Boolean doesHaveThisItem(int index, List<Boolean> arr) {
-//        return arr.get(24 - index);
-//    }
-
     private Boolean playerTeamHasSlot(BingoSlot slot, PlayerData pD) {
         Team team = pD.getPlayerTeam().getTeam();
         if (team == null) {
@@ -391,21 +305,23 @@ public class BingoData {
 
     /**
      * Sets a list of items that dictate the sequence of which items are placed onto the Bingo Board
-     * @param items
+     * @param initialItems - starting initial item list
+     * @param counterClaimItems - starting counter-claim item list
      */
-    public void setItemList(List<ItemStack> items) {
-        this.itemList = items;
-        setInitialItems(items);
+    public void setItemList(List<BingoItem> initialItems, List<BingoItem> counterClaimItems) {
+        this.itemList = counterClaimItems;
+        Collections.shuffle(itemList);
+        setInitialItems(initialItems);
     }
 
-    private void setInitialItems(List<ItemStack> items) {
+    private void setInitialItems(List<BingoItem> items) {
         bingoSlots.clear();
         playerSlotMap.clear();
         if (items.size() < 25) {
             throw new RuntimeException("Item List is not long enough");
         }
         for (int i = 0; i < 25; i++) {
-            ItemStack item = items.removeFirst();
+            BingoItem item = items.removeFirst();
             bingoSlots.add(new BingoSlot(item));
         }
     }
