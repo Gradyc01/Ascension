@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import static org.bingo4.Items.ItemList.*;
+import static org.bingo4.Items.ItemList.COPPER_BOOTS;
 import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_1;
 import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_2;
 
@@ -37,6 +39,17 @@ public class MiningNodeCampTier2 extends MiningNodeCampLoot {
         loot.addAll(generateItems(r, Material.GOLD_INGOT, 4, 5, 2));
         loot.addAll(generateItems(r, Material.REDSTONE, 8, 4, 4));
         loot.addAll(generateItems(r, Material.LAPIS_LAZULI, 8, 4, 4));
+    }
+
+    @Override
+    protected CustomChestLootPool getArmorPool(Random random) {
+        CustomChestLootPool pool = new CustomChestLootPool();
+        pool.addLootPoolItem(
+                new LootPoolItem(GOLD_HELMET.item().getResult(), 5),
+                new LootPoolItem(GOLD_CHESTPLATE.item().getResult(), 6),
+                new LootPoolItem(GOLD_LEGGINGS.item().getResult(), 6),
+                new LootPoolItem(GOLD_BOOTS.item().getResult(), 5));
+        return pool;
     }
 
     @Override

@@ -66,10 +66,6 @@ public abstract class Craft extends CustomItem {
     protected abstract Recipe initRecipe();
     protected abstract ItemStack initResult();
 
-    private void removeVanillaRecipe() {
-        plugin.getServer().removeRecipe(NamespacedKey.minecraft(KEY));
-    }
-
     public int getCraftCost() {
         return COST;
     }

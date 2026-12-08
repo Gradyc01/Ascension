@@ -7,6 +7,7 @@ import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerInventoryTracker;
 import org.bingo4.Player.Data.PlayerStats;
 import org.bingo4.Player.Data.PlayerUtil;
+import org.bingo4.Utility.ItemComparison;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
@@ -16,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.*;
 
 import java.util.*;
+import java.util.logging.Level;
 
 /**
  * Recommends VANILLA crafting recipes to players as soon as they gather everything needed to craft them.
@@ -100,11 +102,15 @@ public class UnlockRecommender {
     public boolean removeRecipe(NamespacedKey key) {
         CraftingRecipe removed = recipes.remove(key);
         if (removed == null) return false;
-        Iterator<Map.Entry<Material, List<CraftingRecipe>>> it = ingredients.entrySet().iterator();
-        while (it.hasNext()) {
-            List<CraftingRecipe> list = it.next().getValue();
-            list.removeIf(r -> r.getKey().equals(key));
-            if (list.isEmpty()) it.remove();
+        for (Map.Entry<Material, List<CraftingRecipe>> entry : new HashSet<>(ingredients.entrySet())) {
+            List<CraftingRecipe> newRecipeList = new ArrayList<>(entry.getValue());
+            for (CraftingRecipe recipe : entry.getValue()) {
+                if (recipe.getKey().equals(key)) {
+                    TextUtil.debugText(String.format("Removing recipe '%s' from Material %s", key, entry.getKey()), Level.FINE);
+                    newRecipeList.remove(recipe);
+                }
+            }
+            ingredients.put(entry.getKey(), newRecipeList);
         }
         craftCodeMap.values().removeIf(r -> r.getKey().equals(key));
         return true;
@@ -113,9 +119,10 @@ public class UnlockRecommender {
     /*Removes every recipe that has result (ignoring the amount) as its result
      * Returns how many recipes were removed*/
     public int removeRecipes(ItemStack result) {
+        TextUtil.debugText(String.format("Attempting to remove all recipes for result: %s", TextUtil.getItemNameString(result)), Level.FINE);
         List<NamespacedKey> toRemove = new ArrayList<>();
         for (CraftingRecipe recipe : recipes.values()) {
-            if (recipe.getResult().isSimilar(result)) toRemove.add(recipe.getKey());
+            if (ItemComparison.equalItems(recipe.getResult(), result)) toRemove.add(recipe.getKey());
         }
         for (NamespacedKey key : toRemove) removeRecipe(key);
         return toRemove.size();

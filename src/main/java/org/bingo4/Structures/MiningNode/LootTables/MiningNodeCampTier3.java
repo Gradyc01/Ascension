@@ -4,9 +4,7 @@ import org.bingo4.Interfaces.CustomChestLootPool;
 import org.bingo4.Interfaces.LootPoolItem;
 import org.bingo4.Interfaces.RealmNMSMob;
 import org.bingo4.Mobs.Bingo4Creeper;
-import org.bingo4.Mobs.Skeletons.WitherRealmBog;
-import org.bingo4.Mobs.Skeletons.WitherRealmSkeleton;
-import org.bingo4.Mobs.Skeletons.WitherRealmSkeletonKnight;
+import org.bingo4.Mobs.Skeletons.*;
 import org.bingo4.Mobs.Spiders.WitherRealmCaveSpider;
 import org.bingo4.Mobs.Zombies.WitherRealmDrowned;
 import org.bingo4.Mobs.Zombies.WitherRealmHusk;
@@ -21,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import static org.bingo4.Items.ItemList.*;
 import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_3;
 
 public class MiningNodeCampTier3 extends MiningNodeCampLoot {
@@ -39,6 +38,17 @@ public class MiningNodeCampTier3 extends MiningNodeCampLoot {
         loot.addAll(generateItems(r, Material.EMERALD, 1, 2, 1));
         loot.addAll(generateItems(r, Material.IRON_INGOT, 10, 4, 2));
         loot.addAll(generateItems(r, Material.GOLD_INGOT, 10, 4, 2));
+    }
+
+    @Override
+    protected CustomChestLootPool getArmorPool(Random random) {
+        CustomChestLootPool pool = new CustomChestLootPool();
+        pool.addLootPoolItem(
+                new LootPoolItem(IRON_HELMET.item().getResult(), 5),
+                new LootPoolItem(IRON_CHESTPLATE.item().getResult(), 6),
+                new LootPoolItem(IRON_LEGGINGS.item().getResult(), 6),
+                new LootPoolItem(IRON_BOOTS.item().getResult(), 5));
+        return pool;
     }
 
     @Override
@@ -61,6 +71,10 @@ public class MiningNodeCampTier3 extends MiningNodeCampLoot {
                         new WitherRealmCaveSpider(world, random),
                         new WitherRealmSkeleton(world, random),
                         new WitherRealmHusk(world, random)),
+                List.of(new WitherRealmHusk(world, random),
+                        new SkeletonSoldier(world, random),
+                        new WitherRealmParched(world, random),
+                        new WitherRealmParched(world, random)),
                 List.of(new WitherRealmDrowned(world),
                         new WitherRealmSkeletonKnight(world))
         );

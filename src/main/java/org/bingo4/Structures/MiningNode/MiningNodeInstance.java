@@ -407,7 +407,7 @@ public class MiningNodeInstance extends CampInstance {
         // TODO Implement mining/digging animation.
         // waveNumber can be used for animation variations.
         new BukkitRunnable() {
-            int times = 3;
+            int times = Math.clamp(9 / getTotalWaves(), 2, 5);
             @Override
             public void run() {
                 if (times-- <= 0) {

@@ -1,5 +1,7 @@
 package org.bingo4.Interfaces;
 
+import org.bingo4.Items.CustomItem;
+import org.bingo4.Items.ItemList;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -21,6 +23,14 @@ public class LootPoolItem {
 
     public LootPoolItem(Material material) {
         this(new ItemStack(material), 1);
+    }
+
+    public LootPoolItem(CustomItem customItem, int weight) {
+        this(customItem.getResult(), weight);
+    }
+
+    public LootPoolItem(ItemList customItem, int weight) {
+        this(customItem.item(), weight);
     }
 
     public ItemStack getItem() {

@@ -9,6 +9,8 @@ import org.bingo4.Utility.TextUtil;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
@@ -33,15 +35,29 @@ public class onEquipmentChange implements Listener {
                     !ItemComparison.equalItems(change.newItem(), change.oldItem())) {
 
 //                checkForWeaponChange = true;
-            } else if (!ItemComparison.equalItems(change.newItem(), change.oldItem())) {
+            } else {
+                // PlayerArmor decides if this was a sanctioned change, a break, or something to correct
+                if (plugin.getGameState().inGame()) {
+                    pD.getPlayerArmor().onEquipmentChange(slot, change.oldItem(), change.newItem());
+                }
+                if (!ItemComparison.equalItems(change.newItem(), change.oldItem())) {
 //                checkForArmorChange = true;
-                checkForArmorChange(pD, change.oldItem(), change.newItem());
-//                player.getInventory().setItem(slot, change.oldItem());
+                    checkForArmorChange(pD, change.oldItem(), change.newItem());
+                }
             }
         }
 
 //        if (checkForWeaponChange) checkForWeaponChange(pD);
 //        if (checkForArmorChange) checkForArmorChange(pD);
+    }
+
+    /*Armor slots are managed by PlayerArmor, players can't change them by hand*/
+    @EventHandler(ignoreCancelled = true)
+    public void onArmorSlotClick(InventoryClickEvent event) {
+        if (!plugin.getGameState().inGame()) return;
+        if (event.getSlotType() == InventoryType.SlotType.ARMOR) {
+            event.setCancelled(true);
+        }
     }
 
     private void checkForWeaponChange(PlayerData playerData) {

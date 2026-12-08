@@ -34,7 +34,7 @@ public class EntityInteractionCooldown extends Cooldowns {
     @Override
     /*Checks if Player p is on Cooldown for EntityInteraction and also sets a new cooldown*/
     public boolean isOnCooldown(Player p) {
-        return super.isOnCooldown(p, true);
+        return super.isOnCooldown(p, false);
 //        setCooldownTimer(p);
 //         isOnCooldown;
     }

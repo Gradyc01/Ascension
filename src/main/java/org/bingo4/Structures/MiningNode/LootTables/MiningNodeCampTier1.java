@@ -3,6 +3,7 @@ package org.bingo4.Structures.MiningNode.LootTables;
 import org.bingo4.Interfaces.CustomChestLootPool;
 import org.bingo4.Interfaces.LootPoolItem;
 import org.bingo4.Interfaces.RealmNMSMob;
+import org.bingo4.Items.ItemList;
 import org.bingo4.Mobs.Bingo4Creeper;
 import org.bingo4.Mobs.Skeletons.WitherRealmSkeleton;
 import org.bingo4.Mobs.Spiders.WitherRealmSpider;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import static org.bingo4.Items.ItemList.*;
 import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_1;
 
 public class MiningNodeCampTier1 extends MiningNodeCampLoot {
@@ -32,6 +34,17 @@ public class MiningNodeCampTier1 extends MiningNodeCampLoot {
     }
 
     @Override
+    protected CustomChestLootPool getArmorPool(Random random) {
+        CustomChestLootPool pool = new CustomChestLootPool();
+        pool.addLootPoolItem(
+                new LootPoolItem(COPPER_HELMET.item().getResult(), 5),
+                new LootPoolItem(COPPER_CHESTPLATE.item().getResult(), 6),
+                new LootPoolItem(COPPER_LEGGINGS.item().getResult(), 6),
+                new LootPoolItem(COPPER_BOOTS.item().getResult(), 5));
+        return pool;
+    }
+
+    @Override
     protected Collection<ItemStack> addRareLoot(Random r) {
         CustomChestLootPool pool = new CustomChestLootPool();
         pool.generateItems(Material.GOLD_INGOT, 2, 2, 2, 8);
@@ -45,8 +58,8 @@ public class MiningNodeCampTier1 extends MiningNodeCampLoot {
     public List<List<RealmNMSMob>> getSpawnWaves(World world, Random random) {
         return List.of(
                 List.of(new WitherRealmZombie(world, random), new WitherRealmZombie(world, random), new WitherRealmSpider(world, random)),
-                List.of(new Bingo4Creeper(world, random), new WitherRealmSkeleton(world, random)),
-                List.of(new WitherRealmZombie(world, random), new WitherRealmSkeleton(world, random), new WitherRealmSpider(world, random), new WitherRealmZombie(world, random))
+                List.of(new Bingo4Creeper(world, random), new WitherRealmSkeleton(world, random))
+//                List.of(new WitherRealmZombie(world, random), new WitherRealmSkeleton(world, random), new WitherRealmSpider(world, random), new WitherRealmZombie(world, random))
         );
     }
 

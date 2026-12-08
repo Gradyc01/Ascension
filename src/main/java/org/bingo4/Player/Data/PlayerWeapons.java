@@ -20,7 +20,7 @@ import static org.bingo4.Player.Interfaces.WeaponInfo.MELEE;
 import static org.bingo4.Player.Interfaces.WeaponInfo.PROJECTILE;
 import static org.bingo4.Teams.TeamComeback.COMEBACK_TIER;
 
-public class PlayerItems implements PlayerDataObservers{
+public class PlayerWeapons implements PlayerDataObservers{
 
     private static final NamespacedKey WEAPON_WIELDER_KEY = new NamespacedKey(Bingo4.getInstance(), "weapon_wielder");
 
@@ -29,7 +29,7 @@ public class PlayerItems implements PlayerDataObservers{
     private WeaponInfo meleeWeapon;
     private WeaponInfo projectileWeapon;
 
-    public PlayerItems(PlayerData playerData) {
+    public PlayerWeapons(PlayerData playerData) {
         this.playerData = playerData;
     }
 

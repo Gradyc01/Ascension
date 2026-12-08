@@ -5,6 +5,7 @@ import io.papermc.paper.datacomponent.item.UseCooldown;
 import org.bingo4.Bingo4;
 import net.kyori.adventure.key.Key;
 import org.bingo4.Player.Data.PlayerData;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
@@ -17,14 +18,22 @@ public abstract class CustomItem {
     protected final String KEY;
     protected ItemStack result;
     public CustomItem(String displayName, String key) {
+        this(displayName, key, false, false);
+    }
+
+    public CustomItem(String displayName, String key, boolean dontGenerateResult, boolean removeVanillaRecipe) {
         this.DISPLAY_NAME = displayName;
         this.KEY = key;
-        result = initResult();
+        if (!dontGenerateResult) {
+            result = initResult();
+        }
+        if (removeVanillaRecipe) {
+            removeVanillaRecipe();
+        }
     }
 
     public CustomItem(String displayName, String key, boolean dontGenerateResult) {
-        this.DISPLAY_NAME = displayName;
-        this.KEY = key;
+        this(displayName, key, dontGenerateResult, false);
     }
 
     /*Initialize the Custom Item Result and Returns the ItemStack*/
@@ -61,6 +70,10 @@ public abstract class CustomItem {
         component.setFloats(new ArrayList<>(List.of((float) modelNumber)));
         meta.setCustomModelDataComponent(component);
         item.setItemMeta(meta);
+    }
+
+    protected void removeVanillaRecipe() {
+        Bingo4.getInstance().getServer().removeRecipe(NamespacedKey.minecraft(KEY));
     }
 
     public String getDisplayName() {

@@ -6,6 +6,7 @@ import org.bingo4.Interfaces.RealmNMSMob;
 import org.bingo4.Mobs.Bingo4Creeper;
 import org.bingo4.Mobs.Skeletons.SkeletonSoldier;
 import org.bingo4.Mobs.Skeletons.WitherRealmBog;
+import org.bingo4.Mobs.Skeletons.WitherRealmParched;
 import org.bingo4.Mobs.Skeletons.WitherRealmRangerSkeleton;
 import org.bingo4.Mobs.Spiders.WitherRealmCaveSpider;
 import org.bingo4.Mobs.Zombies.WitherRealmHusk;
@@ -50,6 +51,10 @@ public class MiningNodeCampTier3Lush extends MiningNodeCampTier3 {
                 List.of(new WitherRealmZombie(world, random),
                         new WitherRealmCaveSpider(world, random),
                         new WitherRealmZombieKnight(world)),
+                List.of(new WitherRealmCaveSpider(world, random),
+                        new WitherRealmCaveSpider(world, random),
+                        new WitherRealmParched(world, random),
+                        new WitherRealmBog(world, random)),
                 List.of(new WitherRealmRangerSkeleton(world),
                         new SkeletonSoldier(world, random),
                         new SkeletonSoldier(world, random))

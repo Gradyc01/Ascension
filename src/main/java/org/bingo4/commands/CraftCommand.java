@@ -71,6 +71,7 @@ public class CraftCommand implements CommandExecutor, BasicCommand {
                 if (item == null) continue;
 
                 for (Map.Entry<Character, RecipeChoice> entry : shapedRecipe.getChoiceMap().entrySet()) {
+                    if (entry.getValue() == null) continue;
                     if (entry.getValue().test(item)) {
                         placeShapedItemsIntoMatrix(
                                 matrix,

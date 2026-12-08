@@ -48,12 +48,12 @@ public class UnlocksData {
         unlocksMap = new HashMap<>();
         allUnlocks = new ArrayList<>();
 //
-        Tier1Unlocks();
-        Tier2Unlocks();
-        Tier3Unlocks();
-        Tier4Unlocks();
-        Tier5Unlocks();
-        Uncraftable();
+//        Tier1Unlocks();
+//        Tier2Unlocks();
+//        Tier3Unlocks();
+//        Tier4Unlocks();
+//        Tier5Unlocks();
+//        Uncraftable();
         Vanilla();
 ////        new RecipeBookModifier(); //TODO: Is Null
 //        addToUnlockRecommender();
@@ -173,18 +173,18 @@ public class UnlocksData {
     }
 
     private void Vanilla() {
-        WoodenSword.getInstance();
-        StoneSword.getInstance();
-        IronSword.getInstance();
-        DiamondSword.getInstance();
-        NetheriteSword.getInstance();
-        WoodenAxe.getInstance();
-        StoneAxe.getInstance();
-        IronAxe.getInstance();
-        DiamondAxe.getInstance();
-        NetheriteAxe.getInstance();
+//        WoodenSword.getInstance();
+//        StoneSword.getInstance();
+//        IronSword.getInstance();
+//        DiamondSword.getInstance();
+//        NetheriteSword.getInstance();
+//        WoodenAxe.getInstance();
+//        StoneAxe.getInstance();
+//        IronAxe.getInstance();
+//        DiamondAxe.getInstance();
+//        NetheriteAxe.getInstance();
         Shield.getInstance();
-        Mace.getInstance();
+//        Mace.getInstance();
     }
 
     /*Returns the Craft and the Tier it is in for Unlock with displayName 'displayName'*/

@@ -5,7 +5,9 @@ import org.bingo4.Items.UnlockRecommender;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
@@ -85,6 +87,10 @@ public class PlayerUtil {
                 emptySlots.add(i);
             } else {
                 for (ItemStack item : new ArrayList<>(itemsLeft)) {;
+                    if (pD.getPlayerArmor().addArmorPiece(item)) {
+                        itemsLeft.remove(item);
+                        continue;
+                    }
                     if (compareItems(item, invItem)) {
                         int maxSize = invItem.getMaxStackSize();
                         int itemAmount = item.getAmount();
@@ -119,8 +125,7 @@ public class PlayerUtil {
                 emptySlots.removeFirst();
                 //Adds to tracker and recommender
                 tracker.addItems(item);
-//                recommender.checkMaterial(item, p);
-
+                recommender.checkMaterial(item, p);
             } catch (NoSuchElementException ignored) {
                 dropped = true;
                 p.getWorld().dropItem(p.getLocation(), item);

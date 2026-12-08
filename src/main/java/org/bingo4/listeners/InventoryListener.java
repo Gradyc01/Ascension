@@ -12,6 +12,7 @@ import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.TextUtil;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -21,6 +22,7 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 
 
 public class InventoryListener implements Listener {
@@ -77,8 +79,17 @@ public class InventoryListener implements Listener {
         Player player = (Player) e.getEntity();
         PlayerData playerData = PlayerUtil.getPlayerData(player);
         if (playerData == null) return;
-        playerData.getPlayerInventoryTracker().addItems(e.getItem().getItemStack());
-        UnlockRecommender.getInstance().checkMaterial(e.getItem().getItemStack(), player);
+        ItemStack picked = e.getItem().getItemStack();
+        // Armor never enters the inventory: it goes straight into the wardrobe and is equipped if it's the best
+        if (playerData.getPlayerArmor().addArmorPiece(picked)) {
+            e.setCancelled(true);
+            e.getItem().remove();
+            player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.5f, 2);
+            UnlockRecommender.getInstance().checkMaterial(picked, player);
+            return;
+        }
+        playerData.getPlayerInventoryTracker().addItems(picked);
+        UnlockRecommender.getInstance().checkMaterial(picked, player);
     }
 
     @EventHandler

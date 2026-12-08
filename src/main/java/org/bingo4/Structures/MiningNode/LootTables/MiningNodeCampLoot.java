@@ -32,11 +32,13 @@ public abstract class MiningNodeCampLoot extends CustomChestLoot implements Floo
         for (ItemStack item : addRareLoot(r)) {
             if (!item.getType().equals(Material.AIR)) loot.add(item);
         }
+        loot.addAll(getArmorPool(r).getRandomItemFromList(r, 1));
         if (inv != null) placeInInventory(inv, r, loot);
         return loot;
     }
 
     protected abstract void addLoot(Random r);
+    protected abstract CustomChestLootPool getArmorPool(Random random);
     protected abstract Collection<ItemStack> addRareLoot(Random random);
 
     public abstract List<List<RealmNMSMob>> getSpawnWaves(World world, Random random);

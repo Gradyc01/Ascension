@@ -92,7 +92,7 @@ public class DefaultTool extends CustomItem implements ItemClick {
         if (rightClick && isDoubleRightClick(player)) {
             EquipmentSlot slot = e.getHand();
             player.getInventory().setItem(slot, item.withType(nextMaterial(item.getType())));
-            return false;
+            return true;
         }
 
         return false;

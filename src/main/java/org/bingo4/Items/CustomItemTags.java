@@ -26,6 +26,9 @@ public enum CustomItemTags {
     /** Can be rearranged inside the player's own inventory, but can never leave it. */
     LOCKED_INVENTORY("locked_inventory", PersistentDataType.BOOLEAN),
 
+    ARMOR_ID("armor_id", PersistentDataType.STRING),
+    SANCTION_ARMOR_CHANGE("armor_change", PersistentDataType.BOOLEAN),
+
     /** No restrictions. */
     GLOBAL("global", PersistentDataType.BOOLEAN);
 
@@ -43,6 +46,22 @@ public enum CustomItemTags {
         return key;
     }
 
+    /** True for the armor system tags. They are independent of the lock group and live beside it on an item. */
+    public boolean isArmorTag() {
+        return this == ARMOR_ID || this == SANCTION_ARMOR_CHANGE;
+    }
+
+    /** Removes the tags that {@code type} replaces: an armor tag only replaces itself, a lock tag replaces the lock group. */
+    private static void clearReplaced(PersistentDataContainer pdc, CustomItemTags type) {
+        if (type.isArmorTag()) {
+            pdc.remove(type.key);
+            return;
+        }
+        for (CustomItemTags tag : values()) {
+            if (!tag.isArmorTag()) pdc.remove(tag.key);
+        }
+    }
+
     /** True for every type that restricts movement in some way. */
     public boolean isRestricted() {
         return this == LOCKED_SLOT || this == LOCKED_INVENTORY;
@@ -55,9 +74,7 @@ public enum CustomItemTags {
         }
         item.editMeta(meta -> {
             PersistentDataContainer pdc = meta.getPersistentDataContainer();
-            for (CustomItemTags lock : values()) {
-                pdc.remove(lock.key);
-            }
+            clearReplaced(pdc, type);
             pdc.set(type.key, PersistentDataType.BOOLEAN, true);
         });
         return item;
@@ -70,9 +87,7 @@ public enum CustomItemTags {
         }
         item.editMeta(meta -> {
             PersistentDataContainer pdc = meta.getPersistentDataContainer();
-            for (CustomItemTags lock : values()) {
-                pdc.remove(lock.key);
-            }
+            clearReplaced(pdc, type);
             pdc.set(type.key, PersistentDataType.STRING, value);
         });
         return item;
@@ -82,7 +97,7 @@ public enum CustomItemTags {
     public static @NotNull ItemStack clear(@NotNull ItemStack item) {
         item.editMeta(meta -> {
             for (CustomItemTags lock : values()) {
-                meta.getPersistentDataContainer().remove(lock.key);
+                if (!lock.isArmorTag()) meta.getPersistentDataContainer().remove(lock.key);
             }
         });
         return item;

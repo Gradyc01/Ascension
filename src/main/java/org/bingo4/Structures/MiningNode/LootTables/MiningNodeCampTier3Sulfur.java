@@ -2,9 +2,13 @@ package org.bingo4.Structures.MiningNode.LootTables;
 
 import org.bingo4.Interfaces.RealmNMSMob;
 import org.bingo4.Mobs.Bingo4Creeper;
+import org.bingo4.Mobs.Skeletons.WitherRealmBog;
+import org.bingo4.Mobs.Skeletons.WitherRealmParched;
 import org.bingo4.Mobs.Skeletons.WitherRealmSkeleton;
 import org.bingo4.Mobs.Slimes.Bingo4Slime;
 import org.bingo4.Mobs.Slimes.Bingo4SulfurCube;
+import org.bingo4.Mobs.Spiders.WitherRealmCaveSpider;
+import org.bingo4.Mobs.Spiders.WitherRealmSpider;
 import org.bingo4.Mobs.Zombies.*;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -40,6 +44,9 @@ public class MiningNodeCampTier3Sulfur extends MiningNodeCampTier3 {
                 List.of(new WitherRealmZombie(world, random),
                         new WitherRealmHusk(world, random),
                         new Bingo4Creeper(world, random)),
+                List.of(new WitherRealmSpider(world, random),
+                        new WitherRealmParched(world, random),
+                        new WitherRealmParched(world, random)),
                 List.of(new WitherRealmZombieKnight(world),
                         new WitherRealmSkeleton(world, random),
                         new WitherRealmHusk(world, random)),

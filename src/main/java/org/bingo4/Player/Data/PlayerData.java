@@ -1,23 +1,21 @@
 package org.bingo4.Player.Data;
 
 import org.bingo4.Bingo4;
+import org.bingo4.Items.ItemList;
 import org.bingo4.Items.Uncraftable.Default.*;
 import org.bingo4.Items.Uncraftable.MainMenu;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox.VoidBox;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
-import org.bingo4.Player.Interfaces.WeaponInfo;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -42,7 +40,8 @@ public class PlayerData {
     private final PlayerStats playerStats;
     private final PlayerInventoryTracker playerInventoryTracker;
     private final PlayerMapData playerMapData;
-    private final PlayerItems playerItems;
+    private final PlayerWeapons playerItems;
+    private final PlayerArmor playerArmor;
 
     private final List<PlayerDataObservers> observers;
 
@@ -57,7 +56,8 @@ public class PlayerData {
         playerScoreboard = new PlayerScoreboard(this);
         playerInventoryTracker = new PlayerInventoryTracker(this);
         playerMapData = new PlayerMapData(this);
-        playerItems = new PlayerItems(this);
+        playerItems = new PlayerWeapons(this);
+        playerArmor = new PlayerArmor(this);
 
         initPlayerState();
 
@@ -66,7 +66,8 @@ public class PlayerData {
                 playerStats,
                 playerScoreboard,
                 playerInventoryTracker,
-                playerMapData
+                playerMapData,
+                playerArmor
         ));
     }
 
@@ -111,15 +112,17 @@ public class PlayerData {
     /*Resets the Player so that it can begin a new Game*/
     public void resetBeforeStartGame() {
         PlayerInventory inv = player.getInventory();
+        playerArmor.clear();
         inv.clear();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
         getMainMenuItem();
         PlayerUtil.giveItem(player,
                 playerItems.registerPlayerWeapon(DefaultSword.getInstance().getResult(), MELEE),
                 playerItems.registerPlayerWeapon(DefaultBow.getInstance().getResult(), PROJECTILE),
-//                DefaultHatchet.getInstance().getResult(),
-//                DefaultPickaxe.getInstance().getResult(),
-//                DefaultShovel.getInstance().getResult(),
+                ItemList.LEATHER_BOOTS.item().getResult(),
+                ItemList.LEATHER_CHESTPLATE.item().getResult(),
+                ItemList.LEATHER_HELMET.item().getResult(),
+                ItemList.LEATHER_LEGGINGS.item().getResult(),
                 DefaultTool.getInstance().getResult(),
                 new ItemStack(Material.ARROW),
                 VoidBox.getInstance().getResult());
@@ -131,7 +134,7 @@ public class PlayerData {
     }
 
     /*Gives the player the effects and movement it should have after the game countdown
-    * Takes in gracePeriodDuration as input depending on how long Grace Period is*/
+     * Takes in gracePeriodDuration as input depending on how long Grace Period is*/
     public void resetAfterStartGame(int gracePeriodDuration) {
         PlayerUtil.clearEffects(this);
         addPlayerPotionEffect(PotionEffectType.SPEED, Math.min(gracePeriodDuration, 3), 1);
@@ -141,7 +144,7 @@ public class PlayerData {
         addPlayerPotionEffect(PotionEffectType.RESISTANCE, Math.min(gracePeriodDuration + 0.25, 1), 4);
         addPlayerPotionEffect(PotionEffectType.REGENERATION, 0.05, 9);
         player.getAttribute(Attribute.MAX_HEALTH).setBaseValue(32);
-        player.getAttribute(Attribute.ARMOR).setBaseValue(10);
+//        player.getAttribute(Attribute.ARMOR).setBaseValue(10);
 //        Objects.requireNonNull(player.getAttribute(Attribute.JUMP_STRENGTH)).setBaseValue(0.41999998688697815);
     }
 
@@ -173,6 +176,7 @@ public class PlayerData {
         player.getInventory().addItem(DefaultSteak.getInstance().getResult(64));
     }
     private void clearInventoryAndEffects() {
+        playerArmor.clear();
         player.getInventory().clear();
         PlayerUtil.clearEffects(this);
         Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(20);
@@ -213,7 +217,11 @@ public class PlayerData {
         return playerMapData;
     }
 
-    public PlayerItems getPlayerItems() {
+    public PlayerArmor getPlayerArmor() {
+        return playerArmor;
+    }
+
+    public PlayerWeapons getPlayerItems() {
         return playerItems;
     }
 
