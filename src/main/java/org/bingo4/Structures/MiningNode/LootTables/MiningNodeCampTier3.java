@@ -25,11 +25,11 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_3;
 public class MiningNodeCampTier3 extends MiningNodeCampLoot {
 
     public MiningNodeCampTier3() {
-        this("3", MINING_CAMP_3);
+        this("3", MINING_CAMP_3, "Deep Dark");
     }
 
-    public MiningNodeCampTier3(String id, int mapId) {
-        super(id, mapId);
+    public MiningNodeCampTier3(String id, int mapId, String displayName) {
+        super(id, mapId, displayName);
     }
 
     @Override

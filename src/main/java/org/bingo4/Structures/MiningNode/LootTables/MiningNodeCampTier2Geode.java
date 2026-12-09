@@ -26,7 +26,7 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_2;
 public class MiningNodeCampTier2Geode extends MiningNodeCampTier2 {
 
     public MiningNodeCampTier2Geode() {
-        super("2_geode", MINING_CAMP_2);
+        super("2_geode", MINING_CAMP_2, "Geode");
     }
 
     @Override

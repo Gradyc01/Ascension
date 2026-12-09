@@ -1,19 +1,18 @@
 package org.bingo4.Structures.NetherKoth;
 
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
 import org.bingo4.MainMenuUI.Map.MapItem;
 import org.bingo4.MainMenuUI.Map.MapItems;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
+import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Structures.CampInstance;
 import org.bingo4.Structures.Interfaces.AbstractCampType;
 import org.bingo4.Utility.DisplayUtil;
 import org.bingo4.Utility.FloodBuild.FloodBlocks;
 import org.bingo4.Utility.FloodBuild.Floodable;
 import org.bingo4.Utility.TextUtil;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
@@ -36,10 +35,12 @@ public class NetherKothInstance extends CampInstance implements Floodable {
     private Set<UUID> portalTimeDisplay;
     private BukkitTask portalLoop;
     private final List<Block> portalBlocks;
+    private static final String SCOREBOARD_TAG = "nether_koth_text_display";
 
     public NetherKothInstance(AbstractCampType type, Location origin, Location center) {
         super(type, origin, center);
         portalBlocks = new ArrayList<>();
+        portalTimeDisplay = new HashSet<>();
     }
 
     public void buildFinished(Set<Block> blocks) {
@@ -62,18 +63,17 @@ public class NetherKothInstance extends CampInstance implements Floodable {
     public void start() {
         Location instanceLoc = getCenter();
         checkAndBuildPortal();
-        instanceLoc.getWorld().setChunkForceLoaded(instanceLoc.getBlockX(), instanceLoc.getBlockZ(), true);
+        instanceLoc.getChunk().addPluginChunkTicket(plugin);
         instanceLoc.getWorld().playSound(instanceLoc, Sound.BLOCK_END_PORTAL_SPAWN, 4F, 1.5F);
-        portalTimeDisplay = new HashSet<>();
-//        portalTimeDisplay = initTextDisplay();
+        rebuildPortalTextDisplay();
     }
 
     public void stop() {
         Location instanceLoc = getCenter();
         destroyBuild();
         if (portalLoop != null) portalLoop.cancel();
-        instanceLoc.getWorld().setChunkForceLoaded(instanceLoc.getBlockX(), instanceLoc.getBlockZ(), false);
         removePortalTextDisplays();
+        instanceLoc.getChunk().removePluginChunkTicket(plugin);
     }
 
     private void checkAndBuildPortal() {
@@ -93,23 +93,27 @@ public class NetherKothInstance extends CampInstance implements Floodable {
     }
 
     public void portalLoop(int timePassed, int seconds) {
-        removePortalTextDisplays();
-        for (TextDisplay textDisplay : initTextDisplay()) {
+        for (UUID uuid : portalTimeDisplay) {
+            TextDisplay textDisplay = (TextDisplay) getCenter().getWorld().getEntity(uuid);
+            if (textDisplay == null) {
+                rebuildPortalTextDisplay();
+            }
             textDisplay.text(
                     TextUtil.makeText("Portal closes in ", TextUtil.GOLD)
                             .append(TextUtil.makeText(TextUtil.formatTime(seconds - timePassed), TextUtil.AQUA)));
-            portalTimeDisplay.add(textDisplay.getUniqueId());
         }
-
         checkAndBuildPortal();
     }
 
     private void removePortalTextDisplays() {
         for (UUID textDisplayUUID : new HashSet<>(portalTimeDisplay)) {
             Entity textDisplay = getCenter().getWorld().getEntity(textDisplayUUID);
+            TextUtil.debugText(String.format("Attempting to delete portal text display %s", textDisplayUUID));
+
             if (textDisplay != null) {
                 textDisplay.remove();
                 portalTimeDisplay.remove(textDisplayUUID);
+                TextUtil.debugText(String.format("Deleting portal text display %s", textDisplayUUID));
             }
         }
     }
@@ -127,9 +131,21 @@ public class NetherKothInstance extends CampInstance implements Floodable {
                     0, 0, 200);
             textDisplay.setBillboard(Display.Billboard.CENTER);
             textDisplay.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
+            textDisplay.addScoreboardTag(SCOREBOARD_TAG);
             textDisplays.add(textDisplay);
         }
         return textDisplays;
+    }
+
+    private void rebuildPortalTextDisplay() {
+        TextUtil.debugText(String.format("Rebuilding portal text display's at location %s", TextUtil.formatLocation(getCenter())));
+        removePortalTextDisplays();
+        for (Entity e : getCenter().getWorld().getNearbyEntities(getCenter(), 10, 10, 10)) {
+            if (e instanceof TextDisplay textDisplay && textDisplay.getScoreboardTags().contains(SCOREBOARD_TAG)) {
+                e.remove();
+            }
+        }
+        portalTimeDisplay.addAll(initTextDisplay().stream().map(Entity::getUniqueId).toList());
     }
 
     private void destroyBuild() {

@@ -190,9 +190,15 @@ public class UnlockRecommender {
         PlayerData playerData = PlayerUtil.getPlayerData(player);
         PlayerInventoryTracker tracker = playerData.getPlayerInventoryTracker();
         if (recipe instanceof ShapedRecipe shapedRecipe) {
+            Map<RecipeChoice, Integer> choiceCount = new HashMap<>();
             for (Map.Entry<Character, RecipeChoice> entry : shapedRecipe.getChoiceMap().entrySet()) {
-                if (entry.getValue() == null) continue;
-                if (!tracker.canSatisfyRecipeChoice(entry.getValue(), getChoiceCount(shapedRecipe.getShape(), entry.getKey()), newItem)) {
+                int count = choiceCount.getOrDefault(entry.getValue(), 0);
+                choiceCount.put(entry.getValue(), ++count);
+            }
+            for (Map.Entry<RecipeChoice, Integer> choices : choiceCount.entrySet()) {
+//                TextUtil.debugText(String.format("required count: %s, Recipe choice key: \n %s ", choices.getValue(), choices.getKey()));
+                if (choices.getValue() == 0) continue;
+                if (!tracker.canSatisfyRecipeChoice(choices.getKey(), choices.getValue(), newItem)) {
                     return false;
                 }
             }
@@ -218,6 +224,7 @@ public class UnlockRecommender {
     private int getChoiceCount(String[] input, char target) {
         String combined = String.join("", input);
         long count = combined.chars().filter(ch -> ch == target).count();
+        TextUtil.debugText(String.format("Choice string: %s, Count: %s", combined, count));
         return (int) count;
     }
 

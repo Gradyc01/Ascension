@@ -9,6 +9,7 @@ import org.bingo4.Items.UnlockRecommender;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerInventoryTracker;
 import org.bingo4.Player.Data.PlayerUtil;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
@@ -34,6 +35,8 @@ public class InventoryListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent e) {
         Player player = (Player) e.getWhoClicked();
+        PlayerData playerData = PlayerUtil.getPlayerData(player);
+        if (playerData == null) return;
         Inventory inventory = e.getInventory();
         Pair<Inventory, AscensionGUI> playerGUI = Bingo4.getInstance().findInventory(player);
         if (playerGUI == null) {
@@ -44,8 +47,12 @@ public class InventoryListener implements Listener {
         }
         if (playerGUI == null && e.getCurrentItem() != null
                 && e.getCurrentItem().getType() != Material.AIR && e.getInventory().getType() == InventoryType.CHEST) {
-            PlayerInventoryTracker tracker = PlayerUtil.getPlayerData(player).getPlayerInventoryTracker();
+            PlayerInventoryTracker tracker = playerData.getPlayerInventoryTracker();
             tracker.needsUpdate();
+            if (playerData.getPlayerArmor().addArmorPiece(e.getCurrentItem())) {
+                e.getCurrentItem().setAmount(Math.max(0, e.getCurrentItem().getAmount() - 1));
+                SoundUtil.playHighPitchPling(player);
+            }
         }
         if (playerGUI != null && inventory == playerGUI.getLeft()) {
             if (playerGUI.getRight() instanceof AscensionMenuGUI && e.getCurrentItem() == null) return;
@@ -75,8 +82,7 @@ public class InventoryListener implements Listener {
     @EventHandler
     public void onItemPickup(EntityPickupItemEvent e) {
         if (!Bingo4.getInstance().getGameState().inGame()) return;
-        if (!(e.getEntity() instanceof Player)) return;
-        Player player = (Player) e.getEntity();
+        if (!(e.getEntity() instanceof Player player)) return;
         PlayerData playerData = PlayerUtil.getPlayerData(player);
         if (playerData == null) return;
         ItemStack picked = e.getItem().getItemStack();

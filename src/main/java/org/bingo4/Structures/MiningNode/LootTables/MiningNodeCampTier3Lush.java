@@ -27,7 +27,7 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_3;
 public class MiningNodeCampTier3Lush extends MiningNodeCampTier3 {
 
     public MiningNodeCampTier3Lush() {
-        super("3_lush", MINING_CAMP_3);
+        super("3_lush", MINING_CAMP_3, "Lush");
     }
 
 

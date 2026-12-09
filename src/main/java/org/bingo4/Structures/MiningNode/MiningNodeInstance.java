@@ -1,5 +1,6 @@
 package org.bingo4.Structures.MiningNode;
 
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.AscensionBlockGUI;
 import org.bingo4.Interfaces.RealmNMSMob;
@@ -15,7 +16,6 @@ import org.bingo4.Utility.FloodBuild.FloodBlocks;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.*;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.Stairs;
 import org.bukkit.entity.LivingEntity;
@@ -27,8 +27,6 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
 
-import static org.bingo4.MainMenuUI.Map.MapItem.BINGO_TURN_IN;
-
 public class MiningNodeInstance extends CampInstance {
 
     private static final int MIN_SPAWN_DISTANCE = 3;
@@ -38,6 +36,7 @@ public class MiningNodeInstance extends CampInstance {
     private static final long MINING_ANIMATION_TICKS = 60L;
     private static final long BETWEEN_WAVES_TICKS = 30L;
     private static final long REWARD_ANIMATION_TICKS = 120L;
+    private static final long MAX_RUN_TIME_SECONDS = 120L;
 
     private static final int SPAWN_LOCATION_ATTEMPTS = 40;
 
@@ -57,6 +56,7 @@ public class MiningNodeInstance extends CampInstance {
 
     private boolean running;
     private boolean completed;
+    private int runTime;
 
     private int currentWaveIndex;
     private AscensionBlockGUI gui;
@@ -175,14 +175,14 @@ public class MiningNodeInstance extends CampInstance {
      * Starts the current wave's animation and then spawns its mobs.
      */
     private void beginWave() {
-
         if (!running) {
             return;
         }
+        runTime = 0;
 
         // All waves have been completed.
         if (currentWaveIndex >= waves.size()) {
-            finishMiningNode();
+            finishMiningNode(true);
 
             return;
         }
@@ -259,9 +259,15 @@ public class MiningNodeInstance extends CampInstance {
     private void startMobMonitor() {
 
         mobCheckTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-
             if (!running) {
                 cancelMobCheckTask();
+                return;
+            }
+
+            if (runTime++ > MAX_RUN_TIME_SECONDS * 20 / 10) {
+                stop();
+                Audience audience = Audience.audience(getCenter().getWorld().getNearbyPlayers(getCenter(), 20));
+                audience.sendMessage(TextUtil.makeText("The Mining Probe has been destroyed by monsters", TextUtil.GRAY));
                 return;
             }
 
@@ -374,13 +380,13 @@ public class MiningNodeInstance extends CampInstance {
     /*
      * Called once every wave has been defeated.
      */
-    private void finishMiningNode() {
+    private void finishMiningNode(boolean giveReward) {
 
         if (!running) {
             return;
         }
 
-        playRewardAnimation();
+        playBreakdownAnimation();
 
         animationTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
 
@@ -391,7 +397,9 @@ public class MiningNodeInstance extends CampInstance {
             }
 
             // Give the player/team their reward.
-            giveReward();
+            if (giveReward) {
+                giveReward();
+            }
             stop();
 
             running = false;
@@ -424,7 +432,8 @@ public class MiningNodeInstance extends CampInstance {
     /*
      * Plays the reward animation after the final wave.
      */
-    private void playRewardAnimation() {
+    private void playBreakdownAnimation() {
+        if (blocks.isEmpty()) return;
         getCenter().getWorld().playSound(getCenter(), Sound.ENTITY_PLAYER_LEVELUP, 10f, 1f);
 
         new BukkitRunnable() {
@@ -491,6 +500,7 @@ public class MiningNodeInstance extends CampInstance {
     public void stop() {
 
         running = false;
+        playBreakdownAnimation();
 
         if (animationTask != null) {
             animationTask.cancel();
@@ -511,7 +521,6 @@ public class MiningNodeInstance extends CampInstance {
         plugin.getSettingsUI().getSettings().getTimeline().getMapItems().removeMapItem(mapItem);
         plugin.getSettingsUI().getSettings().getTimeline().getCampManager().removeCamp(this);
 
-        // TODO Decide whether stopping should also reset wave progress.
     }
 
     private void cancelMobCheckTask() {
@@ -540,5 +549,9 @@ public class MiningNodeInstance extends CampInstance {
 
     public int getTotalWaves() {
         return waves.size();
+    }
+
+    public String getNodeName() {
+        return loot.getDisplayName();
     }
 }

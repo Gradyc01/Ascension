@@ -28,7 +28,8 @@ public class MiningNodeBlockGUI extends AscensionBlockGUI {
     @Override
     public boolean interactWithBlock(PlayerData playerData, Block block, PlayerInteractEvent event) {
         block.getLocation().getWorld().playSound(block.getLocation(), Sound.AMBIENT_CAVE, 5f, 2f);
-        playerData.getPlayer().sendMessage(TextUtil.makeText("You've activated a Mining Probe. Watch out as it may draw unwanted attention!", TextUtil.DARK_GREEN));
+        playerData.getPlayer().sendMessage(TextUtil.makeText("You've activated a Mining Probe: " + instance.getNodeName() + ". ", TextUtil.DARK_GREEN)
+                .append(TextUtil.makeText("Defend it from unwanted attention!", TextUtil.RED)));
         block.setType(Material.IRON_BARS);
         instance.start();
         removeGUI(this);

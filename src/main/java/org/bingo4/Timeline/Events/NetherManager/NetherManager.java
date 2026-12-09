@@ -26,7 +26,7 @@ public class NetherManager {
     private final Set<PlayerData> playerDataSet;
     private BukkitTask netherLoop;
     private int timePassed;
-    private static final int TOTAL_SECONDS = 300;
+    private static final int TOTAL_SECONDS = 30;
 
     public NetherManager() {
         this.netherInstances = new ArrayList<>();
@@ -77,6 +77,7 @@ public class NetherManager {
 
     public void start() {
         plugin.getGameState().setCurrentState(GameStates.GAME_NETHER_OPEN);
+        TextUtil.broadcastMessage(TextUtil.makeText("The Nether is Open", TextUtil.DARK_PURPLE));
 
         for (NetherKothInstance instance : netherInstances) {
             instance.start();
@@ -110,6 +111,7 @@ public class NetherManager {
 
     public void stop() {
         plugin.getGameState().setCurrentState(GameStates.GAME_AFTER_GRACE);
+        TextUtil.broadcastMessage(TextUtil.makeText("The Nether has Closed", TextUtil.DARK_PURPLE));
         for (NetherKothInstance instance : netherInstances) {
             instance.stop();
         }

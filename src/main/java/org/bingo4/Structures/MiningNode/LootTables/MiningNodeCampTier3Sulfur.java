@@ -23,7 +23,7 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_3;
 public class MiningNodeCampTier3Sulfur extends MiningNodeCampTier3 {
 
     public MiningNodeCampTier3Sulfur() {
-        super("3_sulfur", MINING_CAMP_3);
+        super("3_sulfur", MINING_CAMP_3, "Sulfur");
     }
 
 

@@ -23,7 +23,7 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_1;
 public class MiningNodeCampTier1 extends MiningNodeCampLoot {
 
     public MiningNodeCampTier1() {
-        super("1", MINING_CAMP_1);
+        super("1", MINING_CAMP_1, "Cave");
     }
 
     @Override

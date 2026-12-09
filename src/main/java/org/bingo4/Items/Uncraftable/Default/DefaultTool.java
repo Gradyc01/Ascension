@@ -7,6 +7,7 @@ import org.bingo4.Items.CustomItemTags;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -45,7 +46,7 @@ public class DefaultTool extends CustomItem implements ItemClick {
         meta.addEnchant(Enchantment.EFFICIENCY, 3, true);
         meta.addEnchant(Enchantment.UNBREAKING, 1, true);
         meta.displayName(TextUtil.makeText(getDisplayName(), TextUtil.WHITE));
-        meta.lore(List.of(TextUtil.makeText("Double Right-Click to cycle between tools", TextUtil.DARK_PURPLE)));
+        meta.lore(List.of(TextUtil.makeText("Sneak + Double Right-Click to cycle between tools", TextUtil.DARK_PURPLE)));
         item.setItemMeta(meta);
         setModelNumber(item, CUSTOM_MODEL_NUMBER);
         CustomItemTags.apply(item, CustomItemTags.LOCKED_INVENTORY);
@@ -82,16 +83,16 @@ public class DefaultTool extends CustomItem implements ItemClick {
 
     @Override
     public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
-        if (e.getClickedBlock() != null && !e.getClickedBlock().getType().isAir()) return false;
         Player player = pD.getPlayer();
         ItemStack item = e.getItem();
 
         boolean rightClick = e.getHand() == EquipmentSlot.HAND
                 && e.getAction().isRightClick();
 
-        if (rightClick && isDoubleRightClick(player)) {
+        if (rightClick && isDoubleRightClick(player) && player.isSneaking()) {
             EquipmentSlot slot = e.getHand();
             player.getInventory().setItem(slot, item.withType(nextMaterial(item.getType())));
+            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 1F, 1F);
             return true;
         }
 

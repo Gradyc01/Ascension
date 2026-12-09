@@ -19,10 +19,12 @@ public abstract class MiningNodeCampLoot extends CustomChestLoot implements Floo
     protected List<ItemStack> loot = new ArrayList<>();
     private final String id;
     private final int mapId;
+    private final String displayName;
 
-    public MiningNodeCampLoot(String id, int mapId) {
+    public MiningNodeCampLoot(String id, int mapId, String displayName) {
         this.id = "mining_camp_" + id;
         this.mapId = mapId;
+        this.displayName = displayName;
     }
 
     @Override
@@ -77,5 +79,9 @@ public abstract class MiningNodeCampLoot extends CustomChestLoot implements Floo
 
     public MiningNodeColorScheme getMaterialScheme() {
         return new MiningNodeColorScheme(Material.YELLOW_CONCRETE, Material.YELLOW_CONCRETE_STAIRS, Material.ORANGE_CONCRETE, Material.ORANGE_CONCRETE_STAIRS, Material.COPPER_BLOCK, Color.WHITE);
+    }
+
+    public String getDisplayName() {
+        return displayName;
     }
 }

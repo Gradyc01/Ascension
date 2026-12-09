@@ -37,11 +37,6 @@ public class StandardTimeline extends Timeline {
 
     @Override
     public void generateLocationsForCamps() {
-//        bingoTurnInLocations = getCampManager().generateLocations(
-//                20,
-//                Bingo4.getSpawn(),
-//                plugin.getSettingsUI().getSettings().getWorldBorderSize(),
-//                getCampManager().getCampType(BINGO_TURN_IN.getId()));
         getCampManager().generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 8), getCampManager().getCampType(BINGO_TURN_IN));
         campTimeCheckMap.put(BINGO_TURN_IN, new CampTimeCheck(1, -5, 4));
         campTimeCheckMap.put(MINING_CAMP_1, new CampTimeCheck(3, -5, 5));

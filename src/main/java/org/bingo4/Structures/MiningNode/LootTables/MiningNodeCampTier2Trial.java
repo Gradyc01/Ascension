@@ -29,7 +29,7 @@ import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_2;
 public class MiningNodeCampTier2Trial extends MiningNodeCampTier2 {
 
     public MiningNodeCampTier2Trial() {
-        super("2_trial", MINING_CAMP_2);
+        super("2_trial", MINING_CAMP_2, "Trial");
     }
 
     @Override
