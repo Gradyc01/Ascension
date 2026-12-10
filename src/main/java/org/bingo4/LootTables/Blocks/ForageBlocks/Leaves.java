@@ -48,11 +48,18 @@ public class Leaves implements LootTableChanger, BlockLootTable, ForageBlocks {
     public void registerItem() {
         addBlock(Material.OAK_LEAVES, this);
         addBlock(Material.SPRUCE_LEAVES, this);
-        addBlock(Material.CHERRY_LEAVES, this);
         addBlock(Material.BIRCH_LEAVES, this);
-        addBlock(Material.DARK_OAK_LEAVES, this);
         addBlock(Material.JUNGLE_LEAVES, this);
         addBlock(Material.ACACIA_LEAVES, this);
+        addBlock(Material.DARK_OAK_LEAVES, this);
+        addBlock(Material.CHERRY_LEAVES, this);
+        addBlock(Material.MANGROVE_LEAVES, this);
+        addBlock(Material.AZALEA_LEAVES, this);
+        addBlock(Material.FLOWERING_AZALEA_LEAVES, this);
+        addBlock(Material.PALE_OAK_LEAVES, this);
+        addBlock(Material.RED_POPLAR_LEAVES, this);
+        addBlock(Material.ORANGE_POPLAR_LEAVES, this);
+        addBlock(Material.YELLOW_POPLAR_LEAVES, this);
     }
 
     @Override

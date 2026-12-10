@@ -37,7 +37,11 @@ public class StandardTimeline extends Timeline {
 
     @Override
     public void generateLocationsForCamps() {
-        getCampManager().generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 8), getCampManager().getCampType(BINGO_TURN_IN));
+        CampManager campManager = getCampManager();
+        setMidbossInstance(campManager.generateCamps(generateLocationsForCamp(MIDBOSS, 1, 100), campManager.getCampType(MIDBOSS)));
+        getNetherManager().setNetherInstances(campManager.generateCamps(generateLocationsForCamp(NETHER_KOTH, 2), campManager.getCampType(NETHER_KOTH)));
+        campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 8), campManager.getCampType(BINGO_TURN_IN));
+        campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 12), campManager.getCampType(MINING_CAMP_1));
         campTimeCheckMap.put(BINGO_TURN_IN, new CampTimeCheck(1, -5, 4));
         campTimeCheckMap.put(MINING_CAMP_1, new CampTimeCheck(3, -5, 5));
         campTimeCheckMap.put(MINING_CAMP_2, new CampTimeCheck(5, -5, 3));
@@ -70,14 +74,9 @@ public class StandardTimeline extends Timeline {
     protected void checkForMidGameEvents() {
         CampManager campManager = getCampManager();
         switch (getTimePassed()) {
-            case 0 -> {
-                getNetherManager().setNetherInstances(campManager.generateCamps(generateLocationsForCamp(NETHER_KOTH, 2), campManager.getCampType(NETHER_KOTH)));
-                setMidbossInstance(campManager.generateCamps(generateLocationsForCamp(MIDBOSS, 1, 100), campManager.getCampType(MIDBOSS)));
-            }
             case 1 -> {
                 new GracePeriodEnds();
                 campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 12), campManager.getCampType(MINING_CAMP_1));
             }
             case 2, 3 -> {
                 campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));

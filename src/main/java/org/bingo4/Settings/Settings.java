@@ -89,6 +89,8 @@ public abstract class Settings {
                 new SetWorldBorder(worldBorderSize),
                 new SpreadPlayers(worldBorderSize),
                 new InitBingoBoard(itemDistribution),
+                new TimelineConfigurations(),
+                new MapConfigurations(),
                 new TextSequence(),
                 new ResetWorld(),
                 new LaunchSequence()

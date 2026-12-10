@@ -73,10 +73,11 @@ public class PlayerMapData implements PlayerDataObservers {
         if (player == null || !player.isOnline()) {
             return;
         }
+        updateMapCenter(player.getLocation());
+    }
 
+    public void updateMapCenter(Location location) {
         int blocksPerPixel = getBlocksPerPixel();
-
-        Location location = player.getLocation();
 
         int centerX = Math.floorDiv(
                 location.getBlockX(),

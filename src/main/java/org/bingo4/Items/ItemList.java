@@ -23,7 +23,8 @@ public enum ItemList {
     DIAMOND_HELMET(new DiamondHelmet()),
     DIAMOND_CHESTPLATE(new DiamondChestplate()),
     DIAMOND_LEGGINGS(new DiamondLeggings()),
-    DIAMOND_BOOTS(new DiamondBoots());
+    DIAMOND_BOOTS(new DiamondBoots()),
+    STARTING_ELYTRA(new StartingElytra());
 
 
     private final CustomItem customItem;

@@ -33,7 +33,6 @@ public class OverworldMobs implements LootTableChanger, EntityLootTable {
         addEntity(EntityType.DROWNED.translationKey(),this);
         addEntity(EntityType.GUARDIAN.translationKey(),this);
         addEntity(EntityType.PILLAGER.translationKey(),this);
-        addEntity(EntityType.SLIME.translationKey(),this);
         addEntity(EntityType.STRAY.translationKey(),this);
         addEntity(EntityType.WITCH.translationKey(),this);
         addEntity(EntityType.ZOMBIE_VILLAGER.translationKey(),this);

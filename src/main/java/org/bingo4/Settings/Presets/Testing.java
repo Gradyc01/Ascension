@@ -21,6 +21,8 @@ public class Testing extends Settings {
                 new SpreadPlayers(getWorldBorderSize()),
                 new InitBingoBoard(getItemDistribution()),
                 new AdjustStartingGameScore(1),
+                new TimelineConfigurations(),
+                new MapConfigurations(),
                 new TextSequence(1),
                 new ResetWorld(),
                 new LaunchSequence()

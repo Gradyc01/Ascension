@@ -123,6 +123,7 @@ public class PlayerData {
                 ItemList.LEATHER_CHESTPLATE.item().getResult(),
                 ItemList.LEATHER_HELMET.item().getResult(),
                 ItemList.LEATHER_LEGGINGS.item().getResult(),
+                ItemList.STARTING_ELYTRA.item().getResult(),
                 DefaultTool.getInstance().getResult(),
                 new ItemStack(Material.ARROW),
                 VoidBox.getInstance().getResult());

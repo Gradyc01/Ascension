@@ -49,7 +49,7 @@ public class InitBingoBoard extends GameSequences {
             StartGame startGame = (StartGame) game;
             startGame.setCageItemDisplay(displayBoardForEveryone(startGame.getSpawnCages(), Bingo4.getInstance().getWorld()));
         }
-        plugin.getSettingsUI().getSettings().getTimeline().generateLocationsForCamps();
+//        plugin.getSettingsUI().getSettings().getTimeline().generateLocationsForCamps();
 
         game.callback();
     }

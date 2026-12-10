@@ -35,5 +35,6 @@ public class EntityUtil {
         new Ghast();
         new Blaze();
         new MagmaCube();
+        new Slime();
     }
 }

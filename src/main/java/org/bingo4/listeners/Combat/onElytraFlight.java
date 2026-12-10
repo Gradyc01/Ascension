@@ -9,14 +9,14 @@ import org.bukkit.event.entity.EntityToggleGlideEvent;
 public class onElytraFlight extends PlayerCombat {
     @EventHandler
     public void onPlayerElytra(EntityToggleGlideEvent event) {
-        if (event.getEntity() instanceof Player && plugin.getGameState().inGame()) {
-            Player p = (Player) event.getEntity();
-//            PlayerData pD = PlayerUtil.getPlayerData(p);
-            if (CombatTimer.getInstance().isOnCooldown(p)) {
-                TextUtil.debugText("Set Gliding false and cancelled");
-                p.setGliding(false);
-                event.setCancelled(true);
-            }
-        }
+//        if (event.getEntity() instanceof Player && plugin.getGameState().inGame()) {
+//            Player p = (Player) event.getEntity();
+////            PlayerData pD = PlayerUtil.getPlayerData(p);
+//            if (CombatTimer.getInstance().isOnCooldown(p)) {
+//                TextUtil.debugText("Set Gliding false and cancelled");
+//                p.setGliding(false);
+//                event.setCancelled(true);
+//            }
+//        }
     }
 }

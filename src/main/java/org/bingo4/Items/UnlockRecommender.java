@@ -176,7 +176,8 @@ public class UnlockRecommender {
         if (candidates == null) return found;
         Player player = playerData.getPlayer();
         for (CraftingRecipe recipe : new ArrayList<>(candidates)) {
-            if (canCraftRecipe(recipe, player, item)) {
+//            TextUtil.debugText("Checking Recipe: " + recipe.getKey().asString());
+            if (canCraftRecipe(recipe, playerData, item)) {
                 found.add(recipe);
                 sendPlayerCraftableMessage(recipe, player);
             }
@@ -186,14 +187,14 @@ public class UnlockRecommender {
 
     /*Checks if the recipe can be crafted by the player with the addition of the newItem
      * Only returns True if it can craft the recipe and the addition of the newItem ItemStack is what made it craftable*/
-    private boolean canCraftRecipe(CraftingRecipe recipe, Player player, ItemStack newItem) {
-        PlayerData playerData = PlayerUtil.getPlayerData(player);
+    private boolean canCraftRecipe(CraftingRecipe recipe, PlayerData playerData, ItemStack newItem) {
         PlayerInventoryTracker tracker = playerData.getPlayerInventoryTracker();
         if (recipe instanceof ShapedRecipe shapedRecipe) {
+//            TextUtil.debugText("Shaped Recipe");
             Map<RecipeChoice, Integer> choiceCount = new HashMap<>();
             for (Map.Entry<Character, RecipeChoice> entry : shapedRecipe.getChoiceMap().entrySet()) {
-                int count = choiceCount.getOrDefault(entry.getValue(), 0);
-                choiceCount.put(entry.getValue(), ++count);
+                if (entry.getValue() == null) continue;   // empty slot in the pattern
+                choiceCount.merge(entry.getValue(), 1, Integer::sum);
             }
             for (Map.Entry<RecipeChoice, Integer> choices : choiceCount.entrySet()) {
 //                TextUtil.debugText(String.format("required count: %s, Recipe choice key: \n %s ", choices.getValue(), choices.getKey()));
@@ -205,6 +206,7 @@ public class UnlockRecommender {
             return true;
         }
         if (recipe instanceof ShapelessRecipe shapelessRecipe) {
+//            TextUtil.debugText("Shapeless Recipe");
             for (RecipeChoice choice : shapelessRecipe.getChoiceList()) {
                 if (!tracker.canSatisfyRecipeChoice(choice, 1, newItem)) return false;
             }

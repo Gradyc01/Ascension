@@ -4,6 +4,10 @@ import org.bingo4.Items.CustomItem;
 
 public abstract class VanillaArmor extends CustomItem {
     public VanillaArmor(String displayName, String key) {
-        super(displayName, key, false, true);
+        this(displayName, key, true);
+    }
+
+    public VanillaArmor(String displayName, String key, boolean removeVanillaRecipe) {
+        super(displayName, key, false, removeVanillaRecipe);
     }
 }

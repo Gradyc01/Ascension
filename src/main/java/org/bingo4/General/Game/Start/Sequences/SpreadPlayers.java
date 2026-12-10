@@ -4,6 +4,7 @@ import org.bingo4.Bingo4;
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
 import org.bingo4.General.Game.Start.StartGame;
+import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Teams.Team;
 import org.bingo4.Teams.TeamUtil;
 import org.bingo4.Utility.TextUtil;
@@ -60,8 +61,10 @@ public class SpreadPlayers extends GameSequences {
                 loc.add(0, 100, 0);
                 buildGlassBox(loc);
                 loc.add(3.5, 1, 3.5);
-                for (Player p: team.getTeamMembers()) {
+                for (PlayerData pD: team.getTeamMembersData()) {
+                    Player p = pD.getPlayer();
                     p.teleport(loc);
+                    pD.getPlayerMapData().updateMapCenter(loc);
                     p.removePotionEffect(PotionEffectType.BLINDNESS);
                     p.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, 20 * 20, 0, false, false));
                 }

@@ -241,11 +241,6 @@ public abstract class Timeline {
     }
 
     public Component getTime(PlayerData playerData) {
-//        if (getTimeTillNextBigEvent() > 1) {
-//            return TextUtil.makeText("    " + (getTimeTillNextBigEvent()) + " Minutes", TextUtil.WHITE);
-//        } else {
-//            return TextUtil.makeText("    " + SECONDS + " Seconds", TextUtil.WHITE);
-//        }
         if (!secondsMode) {
             return TextUtil.makeText("    " + (getTimeTillNextBigEvent() + 1) + " Minutes", TextUtil.WHITE);
         } else {
