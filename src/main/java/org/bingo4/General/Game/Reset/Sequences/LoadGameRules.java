@@ -15,10 +15,11 @@ public class LoadGameRules extends GameSequences {
         loadGameRules(plugin.getSpawnWorld());
         plugin.getSpawnWorld().setGameRule(GameRules.SPAWN_MOBS, false);
         loadGameRules(plugin.getWorld());
-        loadGameRules(plugin.getNether());
         plugin.getWorld().setGameRule(GameRules.ADVANCE_TIME, false);
         plugin.getWorld().setTime(1000);
-
+        loadGameRules(plugin.getNether());
+        loadGameRules(plugin.getAnchorWorld().getWorld());
+        plugin.getAnchorWorld().getWorld().setGameRule(GameRules.SPAWN_MOBS, false);
         game.callback();
     }
 
@@ -32,4 +33,5 @@ public class LoadGameRules extends GameSequences {
         world.setGameRule(GameRules.LOCATOR_BAR,true); //TODO: False For Now
         world.setGameRule(GameRules.ADVANCE_WEATHER, false);
     }
+
 }

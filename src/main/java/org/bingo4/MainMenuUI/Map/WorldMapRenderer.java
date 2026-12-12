@@ -50,8 +50,18 @@ public class WorldMapRenderer extends MapRenderer {
 
     /*Last state drawn per map id, so the 16k pixels are only redrawn when something changed*/
     private final Map<Integer, long[]> lastDrawn = new HashMap<>();
+    private final World cacheWorld;
 
     public WorldMapRenderer() {
+        this(null);
+    }
+
+    /**
+     * @param cacheWorld world whose map-cache supplies the terrain. When null,
+     *                   the MapView's own world is used.
+     */
+    public WorldMapRenderer(World cacheWorld) {
+        this.cacheWorld = cacheWorld;
     }
 
     /**
@@ -61,11 +71,35 @@ public class WorldMapRenderer extends MapRenderer {
      * map's world has no cache.
      */
     public static boolean install(MapView mapView) {
-        World world = mapView.getWorld();
-        if (world == null || getCache(world) == null) return false;
-        mapView.addRenderer(new WorldMapRenderer());
+        return install(mapView, mapView.getWorld());
+    }
+
+    /**
+     * Installs terrain from a different world's cache. This is useful for maps
+     * physically displayed in a lobby/anchor world while depicting the overworld.
+     */
+    public static boolean install(MapView mapView, World cacheWorld) {
+        if (cacheWorld == null || getCache(cacheWorld) == null) return false;
+        mapView.addRenderer(new WorldMapRenderer(cacheWorld));
         return true;
     }
+
+    /** Returns the scale-0 cached area in block coordinates, or null when no cache exists. */
+    public static CacheBounds getCacheBounds(World world) {
+        if (world == null) return null;
+        WorldMapCache cache = getCache(world);
+        if (cache == null) return null;
+        WorldMapCache.Level level = cache.getLevel(0);
+        if (level == null) return null;
+        return new CacheBounds(
+                level.originPixelX * level.blocksPerPixel,
+                level.originPixelZ * level.blocksPerPixel,
+                level.width * level.blocksPerPixel,
+                level.height * level.blocksPerPixel
+        );
+    }
+
+    public record CacheBounds(int minX, int minZ, int width, int height) { }
 
     /*Forgets the loaded cache of the world so it is read from disk again (e.g. after a new world was downloaded)*/
     public static void reload(World world) {
@@ -87,7 +121,8 @@ public class WorldMapRenderer extends MapRenderer {
         World world = map.getWorld();
         if (world == null || !world.equals(player.getWorld())) return;
 
-        WorldMapCache cache = getCache(world);
+        World sourceWorld = cacheWorld == null ? world : cacheWorld;
+        WorldMapCache cache = getCache(sourceWorld);
         if (cache == null) return;
 
         int scale = map.getScale().ordinal(); // CLOSEST=0 (1 block/pixel) ... FARTHEST=4 (16 blocks/pixel)

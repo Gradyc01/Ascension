@@ -36,4 +36,10 @@ public abstract class AscensionBlockGUI extends AscensionGUI implements BlockUI 
         GUIMAP.remove(gui.getBlock());
     }
 
+    public static void clearGUIs() {
+        TextUtil.debugText(String.format("Removing all GUIs: \n %s", GUIMAP));
+        GUIMAP.clear();
+    }
+
+
 }

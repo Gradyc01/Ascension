@@ -2,6 +2,7 @@ package org.bingo4.General.Game.Reset.Sequences;
 
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
+import org.bingo4.Interfaces.AscensionBlockGUI;
 import org.bingo4.Items.UnlockRecommender;
 
 public class ResetBackpacks extends GameSequences {
@@ -11,6 +12,7 @@ public class ResetBackpacks extends GameSequences {
 //        AscensionRewardBundle.getInstance().resetRewardBundles();
         plugin.getSettingsUI().getSettings().getTimeline().resetTimeline();
         UnlockRecommender.getInstance().clearRecipes();
+        AscensionBlockGUI.clearGUIs();
         game.callback(5);
     }
 }

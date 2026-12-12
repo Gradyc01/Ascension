@@ -19,6 +19,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
+/** Management menu for an AnchorPoint. Travel selection now happens in the team's AnchorBox. */
 public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
 //    private final ItemStack createAnchorPointItem;
     private final TeamAnchors teamAnchors;
@@ -48,14 +49,22 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
         ItemStack item = event.getCurrentItem();
         if (item == null) return;
         if (item.equals(openItem)) {
-            new CreateAnchorPointAnimation(currentUser.getPlayerTeam().getTeam(), anchorPoint);
+            new CreateAnchorPointAnimation(currentUser.getPlayerTeam().getTeam(), anchorPoint, currentUser);
+            currentUser.getPlayer().closeInventory();
         } else if (item.equals(breakItem)) {
             anchorPoint.destroyAnchor(currentUser);
+            currentUser.getPlayer().closeInventory();
             AscensionBlockGUI.removeGUI(this);
         } else if (item.equals(enterItem)) {
-            anchorPoint.enterPortal(currentUser);
-        } else if (item.equals(specificEntryItem)) {
-            new AnchorPointSpecificEntryGUI(currentUser, anchorPoint);
+            AnchorBox anchorBox = plugin.getAnchorWorld().getAnchorBox(currentUser.getPlayerTeam().getTeam());
+            if (anchorBox == null) {
+                TextUtil.errorMessage(currentUser.getPlayer(), "Your team's AnchorBox is not ready yet.");
+                return;
+            }
+            anchorBox.enter(currentUser);
+            if (currentUser != null) currentUser.getPlayer().closeInventory();
+//        } else if (item.equals(specificEntryItem)) {
+//            new AnchorPointSpecificEntryGUI(currentUser, anchorPoint);
         } else if (item.equals(backpackItem)) {
             currentUser.getPlayerTeam().getTeam().getTeamBackpack().openInventory(currentUser);
         }
@@ -97,8 +106,8 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
         setBackground();
         if (opener.getPlayerTeam().getTeam().equals(team)) {
             if (anchorPoint.isState(AnchorPoint.OPEN)) {
-                inventory.setItem(12, enterItem);
-                inventory.setItem(14, specificEntryItem);
+                inventory.setItem(13, enterItem);
+//                inventory.setItem(14, specificEntryItem);
                 inventory.setItem(26, breakItem);
                 inventory.setItem(18, backpackItem);
             } else if (anchorPoint.isState(AnchorPoint.CLOSED)) {
@@ -119,7 +128,7 @@ public class AnchorPointBlockGUI extends AscensionBlockMenuGUI {
     private ItemStack createEnterItem() {
         return initExplainerItem(Material.ENDER_PEARL,
                 List.of(),
-                TextUtil.makeText("Cycle Through Rifts", TextUtil.DARK_PURPLE));
+                TextUtil.makeText("Enter Void Box", TextUtil.DARK_PURPLE));
     }
 
     private ItemStack createSpecificEntryItem() {

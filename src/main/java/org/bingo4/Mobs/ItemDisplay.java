@@ -32,7 +32,7 @@ public class ItemDisplay extends Display.ItemDisplay {
         setCustomName(CraftItemStack.asNMSCopy(itemStack).getDisplayName().copy()
                 .append(Component.literal(" x" + itemStack.getAmount())));
         setCustomNameVisible(true);
-        //TODO: switch this line out
+//        TODO: switch this line out
 //        location.getWorld().getPlayers().forEach(player ->
 //                {if (!player.isOp()) player.hideEntity(TrablesAdditions.getInstance(), this.getBukkitEntity());});
         location.getWorld().getPlayers().forEach(player ->

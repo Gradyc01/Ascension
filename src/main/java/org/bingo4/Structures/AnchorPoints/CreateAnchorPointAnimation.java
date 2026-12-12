@@ -1,6 +1,8 @@
 package org.bingo4.Structures.AnchorPoints;
 
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
+import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Teams.Team;
 import org.bingo4.Utility.FloodBuild.FloodBlocks;
 import org.bingo4.Utility.FloodBuild.Floodable;
@@ -18,22 +20,39 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.Map;
 import java.util.Random;
 
+import static org.bingo4.Structures.AnchorPoints.AnchorPoint.CLOSED;
+import static org.bingo4.Structures.AnchorPoints.AnchorPoint.UNINITIALIZED;
+
 public class CreateAnchorPointAnimation implements Floodable {
     private final ArmorStand armorStand;
     private final AnchorPoint anchorPoint;
     private final Team team;
     private final FloodBlocks floodBlocks;
+    private final PlayerData opener;
 
-    public CreateAnchorPointAnimation(Team team, AnchorPoint anchorPoint) {
+    public CreateAnchorPointAnimation(Team team, AnchorPoint anchorPoint, PlayerData opener) {
         this.team = team;
         this.anchorPoint = anchorPoint;
         armorStand = initArmorstand();
         floodBlocks = new FloodBlocks(anchorPoint.getLocation().clone().add(0, -1, 0), 1.10, this);
+        this.opener = opener;
         start();
     }
 
+    public CreateAnchorPointAnimation(Team team, AnchorPoint anchorPoint) {
+        this(team, anchorPoint, anchorPoint.getCreator());
+    }
+
     private void start() {
-        anchorPoint.getCreator().getPlayer().sendMessage(TextUtil.makeText("Creating an anchor point: ", TextUtil.DARK_PURPLE).append(TextUtil.makeText(anchorPoint.getName(), TextUtil.AQUA)));
+        if (!anchorPoint.isState(UNINITIALIZED)) {
+            anchorPoint.setAnimationState();
+        }
+        opener.getPlayer().sendMessage(TextUtil.makeText("Activating an anchor point: ", TextUtil.DARK_PURPLE)
+                .append(TextUtil.makeText(anchorPoint.getName(), TextUtil.AQUA)));
+        Audience.audience(team.getOtherTeamMembers(opener.getPlayer()))
+                .sendMessage(TextUtil.makeText(opener.getPlayer().getName(), TextUtil.GREEN)
+                        .append(TextUtil.makeText(" is activating Anchor Point - ", TextUtil.DARK_PURPLE))
+                        .append(TextUtil.makeText(anchorPoint.getName(), TextUtil.AQUA)));
         anchorPoint.getLocation().getWorld().playSound(anchorPoint.getLocation(), Sound.AMBIENT_NETHER_WASTES_MOOD, 4F, 1);
         int ticks = 10 * 20;
         Random random = new Random();
@@ -55,6 +74,11 @@ public class CreateAnchorPointAnimation implements Floodable {
                     armorStand.customName(TextUtil.makeText("A Rift Opens in: ", TextUtil.GOLD)
                             .append(TextUtil.makeText(TextUtil.formatTime(ticks / 20 - timePassed / 20), TextUtil.AQUA)));
                     TextUtil.debugText("[Create Anchor Point animation] " + timePassed / 20 + " Seconds Passed" );
+                }
+                if (anchorPoint.isState(CLOSED)) {
+                    armorStand.remove();
+                    cancel();
+                    return;
                 }
                 if (timePassed++ >= ticks) {
                     armorStand.remove();

@@ -16,6 +16,8 @@ import org.bingo4.LootTables.Entities.EntityUtil;
 import org.bingo4.Persistence.SettingsReader;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Settings.SettingObserver;
+import org.bingo4.Structures.AnchorPoints.AnchorMapInteractionListener;
+import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bingo4.Teams.TeamCommand;
 import org.bingo4.Utility.TextUtil;
 import org.bingo4.commands.*;
@@ -57,6 +59,7 @@ public final class Bingo4 extends JavaPlugin {
     private Lobby lobby;
     private World world;
     private World nether;
+    private AnchorWorld anchorWorld;
     private World spawnWorld;
     private Logger logger = getLogger();
     private int uniqueModelNumber;
@@ -147,6 +150,7 @@ public final class Bingo4 extends JavaPlugin {
         manager.registerEvents(new onElytraFlight(), this);
         manager.registerEvents(new RecipeCrafted(), this);
         manager.registerEvents(new PlayerInteractListener(), this);
+        manager.registerEvents(new AnchorMapInteractionListener(), this);
         manager.registerEvents(new ItemTagsListener(), this);
         manager.registerEvents(new onEquipmentChange(), this);
         manager.registerEvents(new LootTableGeneration(), this);
@@ -184,6 +188,12 @@ public final class Bingo4 extends JavaPlugin {
     }
     public void setNether(World nether) {
         this.nether = nether;
+    }
+    public AnchorWorld getAnchorWorld() {
+        return anchorWorld;
+    }
+    public void setAnchorWorld(AnchorWorld anchorWorld) {
+        this.anchorWorld = anchorWorld;
     }
     public static Location getSpawn() {
         return spawn.clone();

@@ -4,6 +4,7 @@ import org.bingo4.Bingo4;
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
 import org.bingo4.Persistence.WorldDownloader;
+import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bingo4.Utility.TextUtil;
 
 import org.bukkit.*;
@@ -53,7 +54,16 @@ public class BuildWorlds extends GameSequences {
                             "World loaded successfully: " + seed
                     );
 
-                    game.callback();
+                    // AnchorWorld is static and downloaded once. Team boxes are created later,
+                    // after the StartGame ResetPlayers sequence has created the new teams.
+                    AnchorWorld.load().whenComplete((anchorWorld, anchorError) -> {
+                        if (anchorError != null) {
+                            TextUtil.debugText("Failed to load AnchorWorld: " + anchorError, Level.SEVERE);
+                            return;
+                        }
+                        TextUtil.debugText("AnchorWorld loaded successfully.");
+                        game.callback();
+                    });
 
                 } catch (Exception e) {
                     TextUtil.debugText(String.format("Failed to create world: %s, Error Msg: %s", seed, e), Level.SEVERE);

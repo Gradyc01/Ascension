@@ -1,6 +1,7 @@
 package org.bingo4.Teams;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.bingo4.Bingo4;
 import org.bingo4.MainMenuUI.Map.MapItem;
 import org.bingo4.MainMenuUI.Map.MapItems;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
@@ -17,6 +18,7 @@ public class TeamAnchors {
     private final List<Pair<AnchorPoint, MapItem>> anchorPoints;
     private final Team team;
     private final MapItems mapItems;
+    private final Bingo4 plugin = Bingo4.getInstance();
     public TeamAnchors(Team team) {
         this.anchorPoints = new ArrayList<>();
         this.team = team;
@@ -27,6 +29,7 @@ public class TeamAnchors {
         MapItem mapItem = new MapItem("Void Box", anchorPoint.getLocation(), MapItem.ANCHOR_POINT, MapTransmitRange.MIDDLE, Color.PURPLE);
         anchorPoints.add(Pair.of(anchorPoint, mapItem));
         mapItems.addMapItem(mapItem);
+        plugin.getAnchorWorld().getAnchorBox(team).updateAnchorArrows();
         TextUtil.debugText(String.format("Added anchor point at %s for team: %s", TextUtil.formatLocation(anchorPoint.getLocation()), team.getLeader()));
     }
 
@@ -34,16 +37,11 @@ public class TeamAnchors {
      * Returns true if successfully removed
      * False Otherwise*/
     public boolean removeAnchorPoint(AnchorPoint anchorPoint) {
-//        if (anchorPoints.contains(anchorPoint)) {
-//            anchorPoints.remove(anchorPoint);
-//            mapItems.removeMapItem();
-//            return true;
-//        }
-//        return false;
         for (Pair<AnchorPoint, MapItem> point : new ArrayList<>(anchorPoints)) {
             if (point.getLeft().equals(anchorPoint)) {
                 anchorPoints.remove(point);
                 mapItems.removeMapItem(point.getRight());
+                plugin.getAnchorWorld().getAnchorBox(team).updateAnchorArrows();
                 return true;
             }
         }

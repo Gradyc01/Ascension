@@ -303,7 +303,7 @@ public final class SchematicPlacer {
         return !material.isAir() && !block.isPassable();
     }
 
-    private PlacementResult paste(
+    public PlacementResult paste(
             World world,
             SchematicSpec spec,
             TerrainAnalysis analysis,
@@ -379,6 +379,76 @@ public final class SchematicPlacer {
         );
     }
 
+    public PlacementResult paste(
+            World world,
+            SchematicSpec spec,
+            int minY,
+            int baseWorldX,
+            int baseWorldZ,
+            Material supportMaterial,
+            String metadataValue
+    ) throws WorldEditException {
+        Objects.requireNonNull(supportMaterial, "supportMaterial");
+
+        if (!supportMaterial.isBlock() || !supportMaterial.isSolid()) {
+            throw new IllegalArgumentException(
+                    "Support material must be a solid block."
+            );
+        }
+        if (metadataValue == null || metadataValue.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Metadata value cannot be empty."
+            );
+        }
+
+        Bounds bounds = getBounds(spec.clipboard());
+        int schematicMinX = baseWorldX - spec.footprintOffsetX();
+        int schematicMinZ = baseWorldZ - spec.footprintOffsetZ();
+        int schematicMinY = minY;
+
+        BlockVector3 clipboardMin =
+                spec.clipboard().getRegion().getMinimumPoint();
+        BlockVector3 clipboardOrigin = spec.clipboard().getOrigin();
+
+        BlockVector3 targetOrigin = BlockVector3.at(
+                schematicMinX + clipboardOrigin.x()
+                        - clipboardMin.x(),
+                schematicMinY + clipboardOrigin.y()
+                        - clipboardMin.y(),
+                schematicMinZ + clipboardOrigin.z()
+                        - clipboardMin.z()
+        );
+
+        try (EditSession editSession =
+                     WorldEdit.getInstance().newEditSession(
+                             BukkitAdapter.adapt(world)
+                     )) {
+            Operation operation = new ClipboardHolder(spec.clipboard())
+                    .createPaste(editSession)
+                    .to(targetOrigin)
+                    .ignoreAirBlocks(false)
+                    .copyEntities(false)
+                    .build();
+
+            Operations.complete(operation);
+        }
+
+        Set<Block> taggedBlocks = tagSchematicBlocks(
+                world, spec, schematicMinX, schematicMinY,
+                schematicMinZ, metadataValue
+        );
+
+
+
+        return new PlacementResult(
+                schematicMinY,
+                0,
+                taggedBlocks.size(),
+                0,
+                taggedBlocks
+        );
+    }
+
     private Set<Block> tagSchematicBlocks(
             World world,
             SchematicSpec spec,
@@ -411,7 +481,9 @@ public final class SchematicPlacer {
             );
 
             if (!target.getType().isAir()) {
-                applyMetadata(target, metadataValue);
+                if (!metadataValue.isEmpty()) {
+                    applyMetadata(target, metadataValue);
+                }
                 blocks.add(target);
             }
         }

@@ -48,6 +48,7 @@ public class ResetGame extends GameLauncher {
         boolean reLocationCheck = true;
         if (!plugin.getWorld().getName().equals("world")) {
             worlds.add(plugin.getWorld());
+            worlds.add(plugin.getAnchorWorld().getWorld());
             reLocationCheck = plugin.getWorld().getSeed() != seed;
 //            worlds.add(plugin.getNether());
         }

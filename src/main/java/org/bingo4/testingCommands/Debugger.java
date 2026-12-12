@@ -2,6 +2,8 @@ package org.bingo4.testingCommands;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
+import org.bingo4.Mobs.MapArrow;
+import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Structures.Midboss.WitherBoss;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.command.Command;
@@ -22,7 +24,7 @@ public class Debugger implements CommandExecutor, BasicCommand {
             @NotNull String s,
             @NotNull String[] strings
     ) {
-        return toggleDebugger(commandSender);
+        return toggleDebugger(commandSender, strings);
     }
 
     // New Paper command implementation
@@ -31,10 +33,10 @@ public class Debugger implements CommandExecutor, BasicCommand {
             @NotNull CommandSourceStack commandSourceStack,
             @NotNull String[] args
     ) {
-        toggleDebugger(commandSourceStack.getSender());
+        toggleDebugger(commandSourceStack.getSender(), args);
     }
 
-    private boolean toggleDebugger(CommandSender commandSender) {
+    private boolean toggleDebugger(CommandSender commandSender, String[] args) {
         if (!(commandSender instanceof Player p)) {
             return false;
         }
@@ -43,7 +45,6 @@ public class Debugger implements CommandExecutor, BasicCommand {
                 "Changed State of the debugger",
                 TextUtil.DARK_GREEN
         ));
-
         debugger = !debugger;
 
         if (debugger) {

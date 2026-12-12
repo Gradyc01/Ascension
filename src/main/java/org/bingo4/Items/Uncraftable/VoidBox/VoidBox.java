@@ -3,7 +3,9 @@ package org.bingo4.Items.Uncraftable.VoidBox;
 import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Items.CustomItem;
+import org.bingo4.Structures.AnchorPoints.AnchorBox;
 import org.bingo4.Structures.AnchorPoints.AnchorPointGUI;
+import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
@@ -35,6 +37,7 @@ public class VoidBox extends CustomItem implements ItemClick {
         meta.customName(TextUtil.makeText("Void Box", TextUtil.DARK_PURPLE).append(TextUtil.rightClickText()));
         meta.addEnchant(Enchantment.INFINITY, 1, true);
         item.setItemMeta(meta);
+        generateUniqueModelNumber(item);
         return item;
     }
 

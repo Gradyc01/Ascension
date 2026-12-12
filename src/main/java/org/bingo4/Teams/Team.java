@@ -119,6 +119,12 @@ public class Team {
         return teamMembers;
     }
 
+    public List<PlayerData> getOtherTeamMembersData(PlayerData playerData) {
+        return teamMembers.stream()
+                .filter(pD -> !pD.equals(playerData))
+                .toList();
+    }
+
     public String getTeamKey() {
         return teamKey;
     }

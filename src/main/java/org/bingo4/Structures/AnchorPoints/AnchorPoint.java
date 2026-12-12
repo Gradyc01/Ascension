@@ -13,6 +13,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -46,6 +47,7 @@ public class AnchorPoint {
     public static final String UNINITIALIZED = "uninitialized";
     public static final String CLOSED = "closed";
     public static final String OPEN = "open";
+    public static final String OPENING = "open_animation";
 
     // All currently active portal sessions.
     private static final Map<UUID, PortalSession> ACTIVE_PORTAL_SESSIONS = new HashMap<>();
@@ -63,6 +65,10 @@ public class AnchorPoint {
         generateChest();
         openAnchor();
         creator.getPlayerTeam().getTeam().getTeamAnchors().addAnchorPoint(this);
+    }
+
+    public void setAnimationState() {
+        state = OPENING;
     }
 
     public void openAnchor() {
@@ -103,7 +109,7 @@ public class AnchorPoint {
             return;
         }
 
-        Location destination = location.clone().add(0, 1, 0);
+        Location destination = getLocation().add(0, 1, 0);
 
         // Forcefully teleport the creator.
         creatorPlayer.teleport(destination);
@@ -133,7 +139,7 @@ public class AnchorPoint {
     }
 
     private void generateChest() {
-        chest = location.getBlock();
+        chest = getLocation().getBlock();
         chest.setType(Material.ENDER_CHEST);
 
         chest.setMetadata(
@@ -220,16 +226,24 @@ public class AnchorPoint {
     }
 
     public boolean teleport(PlayerData playerData) {
+
         Player player = playerData.getPlayer();
 
-        if (!Bingo4.getInstance().getGameState().canTeleport(player)) return false;
-        if (TeleportCooldown.getInstance().isOnCooldown(player)) return false;
-        if (CombatTimer.getInstance().isOnCooldown(player)) return false;
+//        if (!Bingo4.getInstance().getGameState().canTeleport(player)) return false;
+//        if (TeleportCooldown.getInstance().isOnCooldown(player)) return false;
+//        if (CombatTimer.getInstance().isOnCooldown(player)) return false;
 
-        TeleportCooldown.getInstance().setCooldownTimer(player, 45);
+//        TeleportCooldown.getInstance().setCooldownTimer(player, 45);
 
-        new TeleportSequence(playerData, location, 30);
-
+//        new TeleportSequence(playerData, location, 30);
+        player.teleport(getLocation().add(0, 1, 0));
+        Location blockLocations = getLocation().add(0, 1, 0);
+        blockLocations.getBlock().setType(Material.AIR);
+        blockLocations.add(0, 1, 0).getBlock().setType(Material.AIR);
+        player.getWorld().playSound(getLocation(), Sound.ENTITY_ELDER_GUARDIAN_CURSE, 3, 1);
+        TextUtil.sendActionBar(player, TextUtil.makeText("Exited From Rift at " + getName(), TextUtil.DARK_PURPLE), 20);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 5 * 20, 0, false, false, false));
+        playerData.getPlayerMapData().updateMapCenter();
         return true;
     }
 

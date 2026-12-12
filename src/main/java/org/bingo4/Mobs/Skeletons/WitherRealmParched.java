@@ -5,6 +5,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,6 +18,9 @@ import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.skeleton.Stray;
 import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import org.bingo4.Interfaces.RealmNMSMob;
 import org.bingo4.Items.Uncraftable.Skulls.SkeletonSkull;
 import org.bingo4.Utility.NMSMobUtil;
@@ -29,6 +34,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,7 +60,7 @@ public class WitherRealmParched extends Parched implements RealmNMSMob {
         this.equipment.set(EquipmentSlot.MAINHAND, CraftItemStack.asNMSCopy(initBow()));
         this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
 //        this.getAttribute(Attributes.ARMOR).setBaseValue(5.0F);
-        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(24.0F);
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(17.0F);
         this.setHealth(this.getMaxHealth());
         this.setShouldBurnInDay(false);
         this.setPersistenceRequired();
@@ -107,5 +113,15 @@ public class WitherRealmParched extends Parched implements RealmNMSMob {
         ((CraftWorld) location.getWorld()).getHandle().addFreshEntity(this);
         equipment.set(EquipmentSlot.HEAD, CraftItemStack.asNMSCopy(new ItemStack(Material.LEATHER_HELMET)));
         return this.getBukkitEntity();
+    }
+
+    @Override
+    protected AbstractArrow getArrow(net.minecraft.world.item.ItemStack projectile, float power, net.minecraft.world.item.@Nullable ItemStack firingWeapon) {
+        AbstractArrow abstractArrow = ProjectileUtil.getMobArrow(this, projectile, power, firingWeapon);;
+        if (abstractArrow instanceof Arrow arrow1) {
+            arrow1.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 15 * 20, 0));
+        }
+
+        return abstractArrow;
     }
 }

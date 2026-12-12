@@ -77,7 +77,7 @@ public class PeriodicChecks {
 
                         PlayerData pD = players.getFirst();
                         if (pD.checkState(PlayerData.STATE_ALIVE)) {
-                            checkPlayerHeight(pD, false);
+//                            checkPlayerHeight(pD, false);
                             refreshPlayerMap(pD);
                             if (!elytraCleared.contains(pD)) {
                                 removeStartingPlayerElytra(pD);
