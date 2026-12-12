@@ -1,11 +1,9 @@
-package org.bingo4.Items.Uncraftable.VoidBox;
+package org.bingo4.Items.Uncraftable;
 
 import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Items.CustomItem;
-import org.bingo4.Structures.AnchorPoints.AnchorBox;
 import org.bingo4.Structures.AnchorPoints.AnchorPointGUI;
-import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
@@ -14,6 +12,9 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+
+import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
+import static org.bingo4.Items.CustomItemTags.apply;
 
 public class VoidBox extends CustomItem implements ItemClick {
     private static VoidBox instance;
@@ -38,6 +39,7 @@ public class VoidBox extends CustomItem implements ItemClick {
         meta.addEnchant(Enchantment.INFINITY, 1, true);
         item.setItemMeta(meta);
         generateUniqueModelNumber(item);
+        apply(item, LOCKED_INVENTORY);
         return item;
     }
 

@@ -14,7 +14,7 @@ import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.NetherStar.NetherStar;
 import org.bingo4.Items.Uncraftable.Skulls.*;
 import org.bingo4.Items.Uncraftable.ToolVoucher.ToolVoucher;
-import org.bingo4.Items.Uncraftable.VoidBox.VoidBox;
+import org.bingo4.Items.Uncraftable.VoidBox;
 import org.bingo4.Items.Uncraftable.XPTome.XPTome;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.TextUtil;

@@ -5,7 +5,7 @@ import org.bingo4.Items.ItemList;
 import org.bingo4.Items.Uncraftable.Default.*;
 import org.bingo4.Items.Uncraftable.MainMenu;
 import org.bingo4.Items.Uncraftable.Minimap;
-import org.bingo4.Items.Uncraftable.VoidBox.VoidBox;
+import org.bingo4.Items.Uncraftable.VoidBox;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
 import org.bukkit.Bukkit;

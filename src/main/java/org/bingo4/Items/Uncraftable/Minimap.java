@@ -4,6 +4,7 @@ package org.bingo4.Items.Uncraftable;
 import net.kyori.adventure.sound.Sound;
 import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Items.CustomItem;
+import org.bingo4.Items.CustomItemTags;
 import org.bingo4.MainMenuUI.BingoBoard.BingoBoardGUI;
 import org.bingo4.Player.Cooldowns.CombatTimer;
 import org.bingo4.Player.Data.PlayerData;
@@ -18,6 +19,9 @@ import org.bukkit.inventory.meta.MapMeta;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+
+import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
+import static org.bingo4.Items.CustomItemTags.apply;
 
 public class Minimap extends CustomItem implements ItemClick {
     private static Minimap instance;
@@ -50,6 +54,7 @@ public class Minimap extends CustomItem implements ItemClick {
         meta.customName(TextUtil.makeText("Minimap", TextUtil.AQUA).append(TextUtil.clickText()));
 
         item.setItemMeta(meta);
+        apply(item, LOCKED_INVENTORY);
         return item;
     }
 

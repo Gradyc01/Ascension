@@ -1,6 +1,7 @@
 package org.bingo4.Utility;
 
 
+import net.kyori.adventure.text.TranslatableComponent;
 import org.bingo4.Bingo4;
 import org.bingo4.testingCommands.Debugger;
 import net.kyori.adventure.audience.Audience;
@@ -201,6 +202,23 @@ public class TextUtil {
             }
         }
         return displayName;
+    }
+
+    public static Component displayNameNoBrackets(ItemStack item) {
+        Component display = item.displayName();
+
+        if (display instanceof TranslatableComponent tc
+                && tc.key().equals("chat.square_brackets")
+                && !tc.arguments().isEmpty()) {
+
+            Component inner = tc.arguments().getFirst().asComponent();
+
+            return Component.empty()
+                    .style(tc.style())
+                    .append(inner);
+        }
+
+        return display;
     }
 
     public static String formatLocation(Location location) {

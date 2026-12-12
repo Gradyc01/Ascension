@@ -137,12 +137,12 @@ public class PlayerDeath {
         p.removePotionEffect(PotionEffectType.DARKNESS);
         if (!playerData.checkState(PlayerData.STATE_ALIVE)) {
             Team team = playerData.getPlayerTeam().getTeam();
-            if (team.getTeamAnchors().getAnchorPoints().isEmpty()) {
+            if (team != null && !team.getTeamAnchors().getAnchorPoints().isEmpty()) {
+                plugin.getAnchorWorld().getAnchorBox(team).enter(playerData, false, true);
+            } else {
                 Location loc = !plugin.getGameState().checkState(GameStates.GAME_BEFORE_GRACE) ? getRespawnLocation() : p.getLastDeathLocation();
                 loc.getWorld().getBlockAt(loc).setType(Material.GLASS);
                 p.teleport(loc.add(0.5, 1, 0.5));
-            } else {
-                plugin.getAnchorWorld().getAnchorBox(team).enter(playerData, false, true);
             }
         }
         playerData.setPlayerState(PlayerData.STATE_ALIVE);

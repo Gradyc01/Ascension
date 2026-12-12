@@ -46,7 +46,7 @@ public class Brawl extends Settings {
     }
 
     @Override
-    public List<ItemStack> getKillReward(PlayerDeathEvent e, PlayerData victim) {
+    public List<ItemStack> getDeathDrops(PlayerDeathEvent e, PlayerData victim) {
         Player p = victim.getPlayer();
         List<ItemStack> rewards = new ArrayList<>(List.of(
 

@@ -2,6 +2,7 @@ package org.bingo4.Settings;
 
 import org.bingo4.General.Game.GameSequences;
 import org.bingo4.General.Game.Start.Sequences.*;
+import org.bingo4.Items.CustomItemTags;
 import org.bingo4.Items.Uncraftable.ShardOfTheFallen;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Timeline.Timeline;
@@ -13,6 +14,9 @@ import org.bukkit.inventory.PlayerInventory;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
+import static org.bingo4.Items.CustomItemTags.LOCKED_SLOT;
 
 public abstract class Settings {
     private final int worldBorderSize;
@@ -108,23 +112,59 @@ public abstract class Settings {
         ));
     }
 
-    /*  What a player victim drops to the floor when killed
-     * Returns a list of ItemStacks*/
-    public List<ItemStack> getKillReward(PlayerDeathEvent e, PlayerData victim) {
-        List<ItemStack> rewards = new ArrayList<>(List.of(
-                new ItemStack(Material.GOLD_NUGGET, 21)
-        ));
-        rewards.add(ShardOfTheFallen.getInstance().getResult(2));
-        PlayerInventory inv = victim.getPlayer().getInventory();
+    /**
+     * What a player victim drops to the floor when killed.
+     * Drops the base rewards plus 10% (rounded up) of every item that isn't protected
+     * by a custom item tag. The dropped amount is also removed from the victim's inventory.
+     * Returns a list of ItemStacks
+     * @param e - PlayerDeathEvent
+     * @param victim - The victim
+     * @return - A list of ItemStack that is the "reward"
+     */
+    public List<ItemStack> getDeathDrops(PlayerDeathEvent e, PlayerData victim) {
+        List<ItemStack> drops = new ArrayList<>();
 
-        for (ItemStack item : inv.getContents().clone()) {
-            if (item == null) continue;
-            if (item.getEnchantments().get(Enchantment.VANISHING_CURSE) != null || victim.checkState(PlayerData.STATE_DEAD, PlayerData.STATE_SPECTATING)) {
-                inv.removeItem(item);
-                rewards.add(item);
+        PlayerInventory inv = victim.getPlayer().getInventory();
+        ItemStack[] contents = inv.getContents();
+
+        // Same for every item, so check it once
+        boolean dropEverything = victim.checkState(PlayerData.STATE_DEAD, PlayerData.STATE_SPECTATING);
+
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack item = contents[slot];
+            if (item == null || item.getType().isAir()) continue;
+
+            // Protected items are never dropped
+            if (CustomItemTags.hasTag(item, LOCKED_INVENTORY, LOCKED_SLOT)) continue;
+
+            // Full drop: vanishing curse items, or everything if the victim is dead/spectating
+            if (dropEverything || item.getEnchantments().get(Enchantment.VANISHING_CURSE) != null ) {
+                drops.add(item.clone());
+                inv.setItem(slot, null);
+                continue;
+            }
+
+            int amount = item.getAmount();
+
+            // A lone item is only dropped if it's stackable
+            if (amount == 1 && item.getMaxStackSize() == 1) continue;
+
+            int dropAmount = Math.ceilDiv(amount, 10);
+
+            ItemStack drop = item.clone();
+            drop.setAmount(dropAmount);
+            drops.add(drop);
+
+            int remaining = amount - dropAmount;
+            if (remaining <= 0) {
+                inv.setItem(slot, null);
+            } else {
+                ItemStack left = item.clone();
+                left.setAmount(remaining);
+                inv.setItem(slot, left);
             }
         }
-        return rewards;
+        return drops;
     }
 
     public boolean isCountTowardsLeaderboards() {

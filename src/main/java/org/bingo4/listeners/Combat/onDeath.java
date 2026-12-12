@@ -24,7 +24,6 @@ public class onDeath extends PlayerCombat {
         Player victim = e.getEntity();
         PlayerData victimData = PlayerUtil.getPlayerData(victim);
         String cause = "Unknown";
-
         PlayerDeath.getInstance().playerDied(victimData);
         victimData.getPlayerStats().addDeaths(1);
 
@@ -36,6 +35,9 @@ public class onDeath extends PlayerCombat {
             playerKillRewards(e, victimData);
             increaseKillCount(e);
         }
+        List<ItemStack> droppedItems = deathDrops(e, victimData);
+        showLostInventoryItemsMessage(victim, droppedItems);
+
 
         plugin.getServer().broadcast(e.deathMessage().color(TextUtil.DARK_RED));
         plugin.getLogger().info(victim.getName() + " died due to: " + cause);
@@ -56,9 +58,15 @@ public class onDeath extends PlayerCombat {
         ExperienceOrb entity = (ExperienceOrb) v.getWorld().spawnEntity(v.getLocation(), EntityType.EXPERIENCE_ORB);
         entity.setExperience(v.calculateTotalExperiencePoints() / 2);
         v.setExperienceLevelAndProgress(0);
-        for (ItemStack item : plugin.getSettingsUI().getSettings().getKillReward(e, victim)) {
+    }
+
+    private List<ItemStack> deathDrops(PlayerDeathEvent e, PlayerData victim) {
+        Player v = victim.getPlayer();
+        List<ItemStack> rewards = plugin.getSettingsUI().getSettings().getDeathDrops(e, victim);
+        for (ItemStack item : rewards) {
             v.getWorld().dropItem(v.getLocation(), item);
         }
+        return rewards;
     }
 
     private void increaseKillCount(PlayerDeathEvent e) {
@@ -84,5 +92,15 @@ public class onDeath extends PlayerCombat {
         }
 
         victim.getWorld().dropItem(victim.getLocation(), item);
+    }
+
+    private void showLostInventoryItemsMessage(Player victim, List<ItemStack> lostItems) {
+        Component text = TextUtil.makeText("  Items lost: ", TextUtil.BLUE);
+        for (ItemStack item : lostItems) {
+            text = text.append(TextUtil.makeText("\n   ")
+                    .append(TextUtil.displayNameNoBrackets(item))
+                    .append(TextUtil.makeText(" x" + item.getAmount(), TextUtil.GRAY)));
+        }
+        victim.sendMessage(text);
     }
 }
