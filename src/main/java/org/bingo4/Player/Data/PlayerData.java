@@ -6,6 +6,7 @@ import org.bingo4.Items.Uncraftable.Default.*;
 import org.bingo4.Items.Uncraftable.MainMenu;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
+import org.bingo4.Kits.Heroes.Kit;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
 import org.bukkit.Bukkit;
@@ -23,6 +24,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import static org.bingo4.Items.ItemList.DEFAULT_BOW;
+import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
+import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
+import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
+import static org.bingo4.Items.ItemList.LEATHER_BOOTS;
+import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
+import static org.bingo4.Items.ItemList.LEATHER_HELMET;
+import static org.bingo4.Items.ItemList.LEATHER_LEGGINGS;
+import static org.bingo4.Items.ItemList.MINIMAP;
+import static org.bingo4.Items.ItemList.STARTING_ELYTRA;
+import static org.bingo4.Items.ItemList.VOIDBOX;
 import static org.bingo4.Player.Interfaces.WeaponInfo.MELEE;
 import static org.bingo4.Player.Interfaces.WeaponInfo.PROJECTILE;
 
@@ -42,6 +54,7 @@ public class PlayerData {
     private final PlayerMapData playerMapData;
     private final PlayerWeapons playerItems;
     private final PlayerArmor playerArmor;
+    private final PlayerKits playerKits;
 
     private final List<PlayerDataObservers> observers;
 
@@ -58,6 +71,7 @@ public class PlayerData {
         playerMapData = new PlayerMapData(this);
         playerItems = new PlayerWeapons(this);
         playerArmor = new PlayerArmor(this);
+        playerKits = new PlayerKits(this);
 
         initPlayerState();
 
@@ -117,16 +131,16 @@ public class PlayerData {
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
         getMainMenuItem();
         PlayerUtil.giveItem(player,
-                playerItems.registerPlayerWeapon(DefaultSword.getInstance().getResult(), MELEE),
-                playerItems.registerPlayerWeapon(DefaultBow.getInstance().getResult(), PROJECTILE),
-                ItemList.LEATHER_BOOTS.item().getResult(),
-                ItemList.LEATHER_CHESTPLATE.item().getResult(),
-                ItemList.LEATHER_HELMET.item().getResult(),
-                ItemList.LEATHER_LEGGINGS.item().getResult(),
-                ItemList.STARTING_ELYTRA.item().getResult(),
-                DefaultTool.getInstance().getResult(),
+                playerItems.registerPlayerWeapon(DEFAULT_SWORD.item().getResult(), MELEE),
+                playerItems.registerPlayerWeapon(DEFAULT_BOW.item().getResult(), PROJECTILE),
+                LEATHER_BOOTS.item().getResult(),
+                LEATHER_CHESTPLATE.item().getResult(),
+                LEATHER_HELMET.item().getResult(),
+                LEATHER_LEGGINGS.item().getResult(),
+                STARTING_ELYTRA.item().getResult(),
+                DEFAULT_TOOL.item().getResult(),
                 new ItemStack(Material.ARROW),
-                VoidBox.getInstance().getResult());
+                VOIDBOX.item().getResult());
         player.setExperienceLevelAndProgress(0);
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "advancement revoke " + player.getName() + " everything");
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "recipe give " + player.getName() + " *");
@@ -174,7 +188,7 @@ public class PlayerData {
 //        meta.addEnchant(Enchantment.INFINITY, 1, true);
 //        food.setItemMeta(meta);
 //        player.getInventory().addItem(food);
-        player.getInventory().addItem(DefaultSteak.getInstance().getResult(64));
+        player.getInventory().addItem(DEFAULT_STEAK.item().getResult(64));
     }
     private void clearInventoryAndEffects() {
         playerArmor.clear();
@@ -184,7 +198,7 @@ public class PlayerData {
     }
     private void getMainMenuItem() {
         if (plugin.getGameState().inGame()) {
-            player.getInventory().setItem(8, Minimap.getInstance().getResult(this));
+            player.getInventory().setItem(8, MINIMAP.item().getResult(this));
         } else {
             player.getInventory().setItem(8, MainMenu.getInstance().getResult());
         }
@@ -224,6 +238,10 @@ public class PlayerData {
 
     public PlayerWeapons getPlayerItems() {
         return playerItems;
+    }
+
+    public PlayerKits getPlayerKits() {
+        return playerKits;
     }
 
     public int getPlayerState() {

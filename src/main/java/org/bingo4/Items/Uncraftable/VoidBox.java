@@ -17,18 +17,10 @@ import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
 import static org.bingo4.Items.CustomItemTags.apply;
 
 public class VoidBox extends CustomItem implements ItemClick {
-    private static VoidBox instance;
     private final Bingo4 plugin = Bingo4.getInstance();
-    private VoidBox() {
+    public VoidBox() {
         super("Void Box", "voidbox");
         registerItem();
-    }
-
-    public static VoidBox getInstance() {
-        if (instance == null) {
-            instance = new VoidBox();
-        }
-        return instance;
     }
 
     @Override

@@ -5,6 +5,7 @@ import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Kits.KitBookGUI;
 import org.bingo4.MainMenuUI.BingoBoard.BingoBoardGUI;
 import org.bingo4.MainMenuUI.Command.CommandGUI;
+import org.bingo4.MainMenuUI.Kits.KitsGUI;
 import org.bingo4.MainMenuUI.Map.MapGUI;
 import org.bingo4.MainMenuUI.Settings.SettingGUI;
 import org.bingo4.Player.Data.PlayerData;
@@ -28,7 +29,7 @@ public class MainMenuGUI extends AscensionMenuGUI {
 
 //        inventory.setItem(21, makeMainMenuBoardButton(Material.CRAFTING_TABLE, "Unlocks"));
         inventory.setItem(22, makeMainMenuBoardButton(Material.ENCHANTED_BOOK, "Board"));
-//        inventory.setItem(23, makeMainMenuBoardButton(Material.COMPARATOR, "Commands"));
+        inventory.setItem(31, makeMainMenuBoardButton(Material.IRON_CHESTPLATE, "Kits"));
 //        inventory.setItem(30, makeMainMenuBoardButton(Material.DIAMOND_SWORD, "Skills"));
 //        inventory.setItem(31, makeMainMenuBoardButton(Material.FEATHER, "Scavenger"));
 //        inventory.setItem(32, makeMainMenuBoardButton(Material.FILLED_MAP, "Events"));
@@ -80,7 +81,7 @@ public class MainMenuGUI extends AscensionMenuGUI {
 //                new ScavengerGUI(scavenger, playerData,false);
             }
             case Material.IRON_CHESTPLATE -> {
-                new KitBookGUI(playerData);
+                new KitsGUI(playerData);
             }
             case Material.COMMAND_BLOCK -> {
                 new SettingGUI(playerData);

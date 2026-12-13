@@ -24,7 +24,6 @@ import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
 import static org.bingo4.Items.CustomItemTags.apply;
 
 public class Minimap extends CustomItem implements ItemClick {
-    private static Minimap instance;
 
     private static final long CLICK_WINDOW = 500;
 
@@ -33,16 +32,9 @@ public class Minimap extends CustomItem implements ItemClick {
     private final Map<UUID, Long> lastSneakRightClick = new HashMap<>();
     private final Map<UUID, Integer> sneakRightClickCount = new HashMap<>();
 
-    private Minimap() {
+    public Minimap() {
         super("Minimap", "minimap");
         registerItem();
-    }
-
-    public static Minimap getInstance() {
-        if (instance == null) {
-            instance = new Minimap();
-        }
-        return instance;
     }
 
     @Override

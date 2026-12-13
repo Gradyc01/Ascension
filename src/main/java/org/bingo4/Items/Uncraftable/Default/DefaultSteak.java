@@ -15,14 +15,9 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.List;
 
 public class DefaultSteak extends CustomItem {
-    private static DefaultSteak instance;
-    private DefaultSteak() {
+    public static DefaultSteak instance;
+    public DefaultSteak() {
         super("Steak", "default_sword");
-    }
-
-    public static DefaultSteak getInstance() {
-        if (instance == null) instance = new DefaultSteak();
-        return instance;
     }
 
     protected ItemStack initResult() {

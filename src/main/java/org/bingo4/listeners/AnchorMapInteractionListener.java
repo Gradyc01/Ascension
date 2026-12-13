@@ -1,16 +1,16 @@
-package org.bingo4.Structures.AnchorPoints;
+package org.bingo4.listeners;
 
 import org.bingo4.Bingo4;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
-import org.bukkit.Material;
+import org.bingo4.Structures.AnchorPoints.AnchorBox;
+import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bukkit.entity.ItemFrame;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
 
 /** Routes precise right-clicks on AnchorBox map frames to their owning AnchorBox. */
 public final class AnchorMapInteractionListener implements Listener {

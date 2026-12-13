@@ -7,14 +7,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 
 public class DefaultPickaxe extends CustomItem {
-    private static DefaultPickaxe instance;
+    public static DefaultPickaxe instance;
     private DefaultPickaxe() {
         super("Iron Pickaxe", "default_pickaxe");
-    }
-
-    public static DefaultPickaxe getInstance() {
-        if (instance == null) instance = new DefaultPickaxe();
-        return instance;
     }
 
     protected ItemStack initResult() {

@@ -123,20 +123,6 @@ public abstract class AscensionMenuGUI extends AscensionGUI {
         inventory.setItem(index, button);
     }
 
-    /* The standardized Explainer item */
-    protected ItemStack initExplainerItem(Material material, List<Component> lore, Component name) {
-        ItemStack item = new ItemStack(material);
-        ItemMeta meta = item.getItemMeta();
-        AttributeModifier buttonModifier = new AttributeModifier(NamespacedKey.minecraft("hide_main_menu"),
-                2, AttributeModifier.Operation.ADD_NUMBER);
-        meta.addAttributeModifier(Attribute.ATTACK_DAMAGE, buttonModifier);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-        meta.displayName(name);
-        meta.lore(lore);
-        item.setItemMeta(meta);
-        return item;
-    }
-
     /* Triggers when a player interacts with an item in the GUI */
     public abstract void interactWithGUIButtons(InventoryClickEvent event);
 

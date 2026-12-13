@@ -1,0 +1,42 @@
+package org.bingo4.MainMenuUI.Kits;
+
+import org.bingo4.Interfaces.AscensionMenuGUI;
+import org.bingo4.Kits.GUIs.KitGUI;
+import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Player.Data.PlayerKits;
+import org.bingo4.Utility.TextUtil;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class KitsGUI extends AscensionMenuGUI {
+
+    private final Map<ItemStack, Kit> kitMap;
+
+    public KitsGUI(PlayerData playerData) {
+        super(playerData, 6, TextUtil.makeText("Songs of Heroes", TextUtil.AQUA), true);
+        kitMap = renderKits(playerData);
+    }
+
+    private Map<ItemStack, Kit> renderKits(PlayerData playerData) {
+        PlayerKits playerKits = playerData.getPlayerKits();
+        Map<ItemStack, Kit> map = new HashMap<>();
+        for (Kit kit : playerKits.getKits()) {
+            map.put(kit.getIcon(), kit);
+            inventory.setItem(19, kit.getIcon());
+        }
+        return map;
+    }
+
+    @Override
+    public void interactWithGUIButtons(InventoryClickEvent event) {
+        ItemStack item = event.getCurrentItem();
+        if (item == null) return;
+        if (kitMap.containsKey(item)) {
+            new KitGUI(playerData, kitMap.get(item));
+        }
+    }
+}

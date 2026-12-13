@@ -66,7 +66,7 @@ public final class ItemTagsListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onClick(InventoryClickEvent e) {
-        if (!(e.getWhoClicked() instanceof Player player) || bypass(player)) return;
+        if (!(e.getWhoClicked() instanceof Player player) || bypass(player) || !(e.getClickedInventory() instanceof PlayerInventory)) return;
 
         ItemStack current = e.getCurrentItem();   // item in the clicked slot
         ItemStack cursor = e.getCursor();         // item on the mouse

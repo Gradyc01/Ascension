@@ -8,14 +8,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 
 public class DefaultHatchet extends CustomItem {
-    private static DefaultHatchet instance;
+    public static DefaultHatchet instance;
     private DefaultHatchet() {
         super("Iron Hatchet", "default_hatchet");
-    }
-
-    public static DefaultHatchet getInstance() {
-        if (instance == null) instance = new DefaultHatchet();
-        return instance;
     }
 
     protected ItemStack initResult() {

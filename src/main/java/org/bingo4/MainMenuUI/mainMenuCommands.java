@@ -4,6 +4,7 @@ import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bingo4.MainMenuUI.BingoBoard.BingoBoardGUI;
 import org.bingo4.MainMenuUI.Command.CommandGUI;
+import org.bingo4.MainMenuUI.Kits.KitsGUI;
 import org.bingo4.MainMenuUI.Map.MapGUI;
 import org.bingo4.Player.Cooldowns.CombatTimer;
 import org.bingo4.Player.Data.PlayerData;
@@ -75,7 +76,7 @@ public class mainMenuCommands implements CommandExecutor, TabCompleter, BasicCom
 
             case "commands" -> new CommandGUI(pD);
 
-            case "events" -> new MapGUI(pD);
+            case "kits" -> new KitsGUI(pD);
 
             // case "unlocks" -> {
             //     int page = 1;

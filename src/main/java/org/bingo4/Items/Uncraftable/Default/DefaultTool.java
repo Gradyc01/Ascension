@@ -19,8 +19,6 @@ import java.util.*;
 import java.util.logging.Level;
 
 public class DefaultTool extends CustomItem implements ItemClick {
-    private static DefaultTool instance;
-
     private static final long CLICK_WINDOW = 500;
 
     private final Map<UUID, Long> lastRightClick = new HashMap<>();
@@ -28,15 +26,10 @@ public class DefaultTool extends CustomItem implements ItemClick {
     private final List<ItemStack> tools;
     private static int CUSTOM_MODEL_NUMBER = Bingo4.getInstance().generateModelNumber();
 
-    private DefaultTool() {
+    public DefaultTool() {
         super("Default Tool", "default_tool");
         this.tools = initTools();
         registerItem();
-    }
-
-    public static DefaultTool getInstance() {
-        if (instance == null) instance = new DefaultTool();
-        return instance;
     }
 
     protected ItemStack initResult() {

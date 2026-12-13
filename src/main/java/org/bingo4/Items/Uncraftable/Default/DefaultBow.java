@@ -10,15 +10,10 @@ import org.bukkit.inventory.meta.ItemMeta;
 import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
 
 public class DefaultBow extends CustomItem {
-    private static DefaultBow instance;
-    private DefaultBow() {
+    public DefaultBow() {
         super("Bow", "default_bow");
     }
 
-    public static DefaultBow getInstance() {
-        if (instance == null) instance = new DefaultBow();
-        return instance;
-    }
 
     protected ItemStack initResult() {
         ItemStack item = new ItemStack(Material.BOW);

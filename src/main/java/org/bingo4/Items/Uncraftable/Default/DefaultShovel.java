@@ -8,15 +8,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 
 public class DefaultShovel extends CustomItem {
-    private static DefaultShovel instance;
+    public static DefaultShovel instance;
     private DefaultShovel() {
         super("Iron Shovel", "default_shovel");
     }
 
-    public static DefaultShovel getInstance() {
-        if (instance == null) instance = new DefaultShovel();
-        return instance;
-    }
 
     protected ItemStack initResult() {
         ItemStack item = new ItemStack(Material.IRON_SHOVEL);

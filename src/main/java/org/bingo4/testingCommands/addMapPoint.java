@@ -3,6 +3,7 @@ package org.bingo4.testingCommands;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bingo4.Bingo4;
+import org.bingo4.Items.ItemList;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.MainMenuUI.Map.MapItem;
 import org.bingo4.Player.Data.PlayerUtil;
@@ -46,7 +47,7 @@ public class addMapPoint implements CommandExecutor, TabCompleter, BasicCommand 
         if (args.length == 0) {
             PlayerUtil.giveItem(
                     p,
-                    Minimap.getInstance().getResult(PlayerUtil.getPlayerData(p))
+                    ItemList.MINIMAP.item().getResult(PlayerUtil.getPlayerData(p))
             );
         } else if (args.length == 2) {
             try {

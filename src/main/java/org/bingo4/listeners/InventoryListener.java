@@ -20,6 +20,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.Inventory;
@@ -64,16 +65,17 @@ public class InventoryListener implements Listener {
     @EventHandler
     public void onInventoryClose(InventoryCloseEvent e) {
         Bingo4 plugin = Bingo4.getInstance();
-        if (!plugin.getGameState().inGame()) return;
         Player player = (Player) e.getPlayer();
-        Pair<Inventory, AscensionGUI> gui = plugin.findInventory(player);
         PlayerData playerData = PlayerUtil.getPlayerData(player);
         if (playerData == null) return;
-        PlayerInventoryTracker tracker = playerData.getPlayerInventoryTracker();
-        if (tracker.isNeedsUpdate()) {
-            TextUtil.debugText("Reparsing inventory " + player.getName());
-            tracker.reparseInventory();
-        }
+        if (plugin.getGameState().inGame()) {
+            PlayerInventoryTracker tracker = playerData.getPlayerInventoryTracker();
+            if (tracker.isNeedsUpdate()) {
+                TextUtil.debugText("Reparsing inventory " + player.getName());
+                tracker.reparseInventory();
+            }
+        };
+        Pair<Inventory, AscensionGUI> gui = plugin.findInventory(player);
         if (gui == null || gui.getRight().runWhenCloseGUI(e)) {
             plugin.removeGUI((Player) e.getPlayer());
         }
@@ -104,5 +106,13 @@ public class InventoryListener implements Listener {
         PlayerData playerData = PlayerUtil.getPlayerData(e.getPlayer());
         if (playerData == null) return;
         playerData.getPlayerInventoryTracker().removeItems(e.getItemDrop().getItemStack());
+    }
+
+    @EventHandler
+    public void onPlayerDragEvent(InventoryDragEvent e) {
+        Bingo4 plugin = Bingo4.getInstance();
+        Player player = (Player) e.getWhoClicked();
+        Pair<Inventory, AscensionGUI> gui = plugin.findInventory(player);
+        gui.getRight().runWhenDragGUI(e);
     }
 }

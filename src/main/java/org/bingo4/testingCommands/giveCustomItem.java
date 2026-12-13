@@ -9,6 +9,7 @@ import org.bingo4.Interfaces.Summonable;
 import org.bingo4.Items.Craftable.Craft;
 import org.bingo4.Items.Craftable.Vanilla.*;
 import org.bingo4.Items.CustomItem;
+import org.bingo4.Items.ItemList;
 import org.bingo4.Items.Uncraftable.*;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.NetherStar.NetherStar;
@@ -326,7 +327,7 @@ public class giveCustomItem implements BasicCommand, CommandExecutor, TabComplet
                 Anduril.getInstance(),
                 HardenedSaddle.getInstance(),
                 RepairKit.getInstance(),
-                VoidBox.getInstance()
+                ItemList.VOIDBOX.item()
         ));
 
         for (List<Craft> craft : allCraft) {
