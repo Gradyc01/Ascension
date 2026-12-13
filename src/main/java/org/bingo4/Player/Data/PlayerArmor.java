@@ -54,6 +54,19 @@ public class PlayerArmor implements PlayerDataObservers {
         EquipmentSlot slot = slotOf(item);
         if (slot == null) return false;
 
+        return addArmorPiece(item, slot);
+    }
+
+    /**
+     * Adds a piece of armor into the player's wardrobe and immediately equips the best piece for its slot.
+     * If the itemStack {@code item} is not a piece of armor / can't be equipped, it will return false with no piece added.
+     * @param item - Armor piece
+     * @param slot - the slot it will be equipped in
+     * @return true if armor piece is successfully added to wardrobe, false otherwise
+     */
+    public boolean addArmorPiece(ItemStack item, EquipmentSlot slot) {
+        if (!slot.isArmor()) return false;
+
         wardrobe.get(slot).add(new ArmorInfo(slot, item));
         playerData.getPlayer().sendMessage(TextUtil.makeText("New addition to the wardrobe: ", TextUtil.GREEN).append(item.displayName()));
         reconcileArmor();

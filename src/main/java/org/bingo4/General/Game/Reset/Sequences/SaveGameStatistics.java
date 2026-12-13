@@ -30,7 +30,7 @@ public class SaveGameStatistics extends GameSequences {
                 Player p = players.getFirst();
                 PlayerData pD = PlayerUtil.getPlayerData(p);
                 if (pD != null && pD.getPlayerStats() != null && pD.getPlayerTeam().getTeam() != null) {
-                    new PlayerDataWriter(pD).writeNewData();
+                    pD.getPlayerFile().save();
                 }
 
                 players.remove(p);

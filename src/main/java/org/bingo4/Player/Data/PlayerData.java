@@ -49,6 +49,7 @@ public class PlayerData {
     //Extra Player Data
     private final PlayerScoreboard playerScoreboard;
     private final PlayerTeam playerTeam;
+    private final PlayerFile playerFile;
     private final PlayerStats playerStats;
     private final PlayerInventoryTracker playerInventoryTracker;
     private final PlayerMapData playerMapData;
@@ -64,14 +65,15 @@ public class PlayerData {
     public PlayerData(Player player) {
         this.player = player;
         this.plugin = Bingo4.getInstance();
+        playerFile = new PlayerFile(this);
         playerTeam = new PlayerTeam(this.plugin, this);
         playerStats = new PlayerStats(this);
-        playerScoreboard = new PlayerScoreboard(this);
         playerInventoryTracker = new PlayerInventoryTracker(this);
         playerMapData = new PlayerMapData(this);
         playerItems = new PlayerWeapons(this);
         playerArmor = new PlayerArmor(this);
         playerKits = new PlayerKits(this);
+        playerScoreboard = new PlayerScoreboard(this);
 
         initPlayerState();
 
@@ -130,21 +132,11 @@ public class PlayerData {
         inv.clear();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
         getMainMenuItem();
-        PlayerUtil.giveItem(player,
-                playerItems.registerPlayerWeapon(DEFAULT_SWORD.item().getResult(), MELEE),
-                playerItems.registerPlayerWeapon(DEFAULT_BOW.item().getResult(), PROJECTILE),
-                LEATHER_BOOTS.item().getResult(),
-                LEATHER_CHESTPLATE.item().getResult(),
-                LEATHER_HELMET.item().getResult(),
-                LEATHER_LEGGINGS.item().getResult(),
-                STARTING_ELYTRA.item().getResult(),
-                DEFAULT_TOOL.item().getResult(),
-                new ItemStack(Material.ARROW),
-                VOIDBOX.item().getResult());
+        playerKits.giveKitItems();
+        PlayerUtil.giveItem(player, STARTING_ELYTRA.item().getResult());
         player.setExperienceLevelAndProgress(0);
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "advancement revoke " + player.getName() + " everything");
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "recipe give " + player.getName() + " *");
-        giveStartingFood();
         configurePlayerUponJoiningServer(player);
     }
 
@@ -182,14 +174,7 @@ public class PlayerData {
     private void addPlayerPotionEffect(PotionEffectType effect, double minutes, int amplifier) {
         player.addPotionEffect(new PotionEffect(effect, (int) (minutes * 60 * 20), amplifier, false, false));
     }
-    private void giveStartingFood() {
-//        ItemStack food = new ItemStack(Material.COOKED_BEEF, 64);
-//        ItemMeta meta = food.getItemMeta();
-//        meta.addEnchant(Enchantment.INFINITY, 1, true);
-//        food.setItemMeta(meta);
-//        player.getInventory().addItem(food);
-        player.getInventory().addItem(DEFAULT_STEAK.item().getResult(64));
-    }
+    
     private void clearInventoryAndEffects() {
         playerArmor.clear();
         player.getInventory().clear();
@@ -218,6 +203,10 @@ public class PlayerData {
 
     public PlayerScoreboard getPlayerScoreboard() {
         return playerScoreboard;
+    }
+
+    public PlayerFile getPlayerFile() {
+        return playerFile;
     }
 
     public PlayerStats getPlayerStats() {

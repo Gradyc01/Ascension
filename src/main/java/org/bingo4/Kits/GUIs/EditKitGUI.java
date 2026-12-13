@@ -5,6 +5,7 @@ import org.bingo4.Kits.ArmorItem;
 import org.bingo4.Kits.Heroes.Kit;
 import org.bingo4.Kits.KitItem;
 import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
 import org.bukkit.event.inventory.InventoryAction;
@@ -20,39 +21,59 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Level;
+
+import static java.util.logging.Level.FINE;
+import static java.util.logging.Level.SEVERE;
+import static java.util.logging.Level.WARNING;
 
 public class EditKitGUI extends AscensionGUI {
     private final Kit kit;
     private final PlayerData playerData;
     private final Set<ItemStack> immovableItems;
     private final Map<ItemStack, KitItem> kitItemMap;
+    private final Set<Integer> indexSet;
     private final ItemStack confirmButton;
     private final ItemStack cancelButton;
     public EditKitGUI(PlayerData playerData, Kit kit) {
-        super(playerData.getPlayer(), 6, TextUtil.makeText("Editing: " + kit.getDisplayName()));
+        super(playerData.getPlayer(), 6, TextUtil.makeText("Editing Layout: " + kit.getDisplayName()));
         this.kit = kit;
         this.playerData = playerData;
         immovableItems = new HashSet<>();
         immovableItems.add(setBackgroundItem(inventory, 4, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17));
-        initializeArmorItems();
-        kitItemMap = initializeKitItems();
+        indexSet = new HashSet<>(Set.of(8, 7));
+        initializeArmorItems(indexSet);
+        kitItemMap = initializeKitItems(indexSet);
         confirmButton = initSelectButton();
         inventory.setItem(8, confirmButton);
         cancelButton = initCancelButton();
         inventory.setItem(7, cancelButton);
+
+        open(playerData.getPlayer());
     }
 
-    private void initializeArmorItems() {
+    private void initializeArmorItems(Set<Integer> indexSet) {
         for (ArmorItem armorItem : kit.getArmorItems()) {
-            inventory.setItem(getCorrespondingArmorSlotNumber(armorItem.getArmorSlot()), armorItem.getItem());
+            int slotNumber = getCorrespondingArmorSlotNumber(armorItem.getArmorSlot());
+            if (!indexSet.add(slotNumber)) {
+                TextUtil.debugText(String.format("Edit Kit GUI is broken as an initialized Armor Item is now being " +
+                        "placed in the same slot %s", slotNumber), SEVERE);
+            }
+            inventory.setItem(slotNumber, armorItem.getItem());
             immovableItems.add(armorItem.getItem());
         }
     }
 
-    private Map<ItemStack, KitItem> initializeKitItems() {
+    private Map<ItemStack, KitItem> initializeKitItems(Set<Integer> indexSet) {
         Map<ItemStack, KitItem> map = new HashMap<>();
         for (KitItem kitItem : kit.getKitItems()) {
-            inventory.setItem(getCorrespondingInventorySlotNumber(kitItem.getSlot()), kitItem.getItem());
+            int slotNumber = getCorrespondingInventorySlotNumber(kitItem.getSlot());
+            if (!indexSet.add(slotNumber)) {
+                TextUtil.debugText(String.format("Edit Kit GUI is broken initializing Kit Item '%s' " +
+                        "placed in the same slot %s", kitItem.getItemKey(), slotNumber), WARNING);
+                slotNumber = findFirstFreeSlot();
+            }
+            inventory.setItem(slotNumber, kitItem.getItem());
             map.put(kitItem.getItem(), kitItem);
         }
         return map;
@@ -63,15 +84,27 @@ public class EditKitGUI extends AscensionGUI {
             ItemStack item = inventory.getItem(index);
             KitItem kitItem = kitItemMap.get(item);
             if (kitItem != null) {
+                TextUtil.debugText(String.format("[EditKitGUI '%s] Saving item '%s' on chest Index '%s' to inventory index '%s'",
+                        playerData.getPlayer().getName(), TextUtil.getItemNameString(item),
+                        index, getCorrespondingPlayerInventorySlotNumber(index))
+                , FINE);
                 kitItem.setSlot(getCorrespondingPlayerInventorySlotNumber(index));
             }
         }
     }
 
+    private int findFirstFreeSlot() {
+        for (int i = 18; i < 54; i++) {
+            if (inventory.getItem(i) == null || inventory.getItem(i).getType().isAir()) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     @Override
     public void interactWithGUIButtons(InventoryClickEvent event) {
         ItemStack item = event.getCurrentItem();
-        TextUtil.debugText(event.getAction().name());
         if (item != null && immovableItems.contains(item)) {
             event.setCancelled(true);
             return;
@@ -90,6 +123,10 @@ public class EditKitGUI extends AscensionGUI {
             event.setCancelled(true);
             saveSlots();
             new KitGUI(playerData, kit);
+
+            SoundUtil.playHighPitchPling(playerData.getPlayer());
+            playerData.getPlayer().sendMessage(TextUtil.makeText("Saving layout: ", TextUtil.GREEN)
+                    .append(TextUtil.makeText(kit.getDisplayName(), TextUtil.AQUA)));
         } else if (item != null && item.equals(cancelButton) && event.getCursor().getType().isAir()) {
             event.setCancelled(true);
             new KitGUI(playerData, kit);
@@ -127,7 +164,7 @@ public class EditKitGUI extends AscensionGUI {
         } else if (playerInventorySlot >= 9 && playerInventorySlot < 36) {
             return playerInventorySlot + 9;
         } else if (playerInventorySlot == 40) {
-            return 6;
+            return 5;
         }
         throw new RuntimeException(String.format("[Edit Kits GUI] should not have a non inventory slot number Got '%s'", playerInventorySlot));
     }
@@ -137,7 +174,7 @@ public class EditKitGUI extends AscensionGUI {
             return chestInventorySlot - 45;
         } else if (chestInventorySlot >= 18 && chestInventorySlot < 45) {
             return chestInventorySlot - 9;
-        } else if (chestInventorySlot == 6) {
+        } else if (chestInventorySlot == 5) {
             return 40;
         }
         throw new RuntimeException(String.format("[Edit Kits GUI] should not have a non player inventory slot number Got '%s'", chestInventorySlot));

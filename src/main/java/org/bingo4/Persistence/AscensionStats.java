@@ -39,9 +39,10 @@ public class AscensionStats {
                 UUID playerUUID = UUID.fromString(fileName.replace(".json", ""));
                 // Extract stats from JSON object
                 PlayerStats stats = new PlayerStats(playerUUID, getPlayerName(json));
-                stats.addStat("kills", json.get("kills").getAsInt());
-                stats.addStat("wins", json.get("wins").getAsInt());
-                stats.addStat("items_obtained", json.get("items_obtained").getAsInt());
+                JsonObject statsJson = JsonUtil.getObject(json, "stats", json); //falls back to old flat files
+                stats.addStat("kills", JsonUtil.getInt(statsJson, "kills", 0));
+                stats.addStat("wins", JsonUtil.getInt(statsJson, "wins", 0));
+                stats.addStat("items_obtained", JsonUtil.getInt(statsJson, "items_obtained", 0));
 
 
                 // The key is the filename (UUID)

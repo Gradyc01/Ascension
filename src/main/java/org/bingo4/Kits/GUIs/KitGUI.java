@@ -1,10 +1,12 @@
 package org.bingo4.Kits.GUIs;
 
+import net.kyori.adventure.sound.Sound;
 import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Kits.Heroes.Kit;
 import org.bingo4.MainMenuUI.Kits.KitsGUI;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerKits;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -13,13 +15,16 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 import java.util.Map;
 
+import static net.kyori.adventure.sound.Sound.sound;
+import static org.bukkit.Sound.BLOCK_CHEST_OPEN;
+
 public class KitGUI extends AscensionMenuGUI {
     private final ItemStack selectButton;
     private final ItemStack editButton;
     private final Kit kit;
 
     public KitGUI(PlayerData playerData, Kit kit) {
-        super(playerData, 6, TextUtil.makeText("Songs of " + kit.getDisplayName(), TextUtil.AQUA), true);
+        super(playerData, 6, TextUtil.makeText(kit.getFullDisplayName(), TextUtil.AQUA), true);
         this.kit = kit;
         this.selectButton = initSelectButton();
         this.editButton = initEditButton();
@@ -51,8 +56,14 @@ public class KitGUI extends AscensionMenuGUI {
         } else if (item.equals(selectButton)) {
             playerKits.setCurrentlySelectedKit(kit);
             new KitsGUI(playerData);
+
+            SoundUtil.playHighPitchPling(player);
+            playerData.getPlayerScoreboard().update();
+            player.sendMessage(TextUtil.makeText("You have selected the ", TextUtil.GREEN)
+                    .append(TextUtil.makeText(kit.getFullDisplayName(), TextUtil.GOLD)));
         } else if (item.equals(editButton)) {
-            new EditKitGUI(playerData, kit).open(player);
+            new EditKitGUI(playerData, kit);
+            player.playSound(sound(BLOCK_CHEST_OPEN, Sound.Source.MASTER, 1f, 1f), Sound.Emitter.self());
         }
     }
 

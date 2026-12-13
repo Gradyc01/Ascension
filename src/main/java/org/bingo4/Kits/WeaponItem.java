@@ -11,4 +11,8 @@ public class WeaponItem extends KitItem {
         super(itemList, defaultSlot, playerData);
         this.weaponType = weaponType;
     }
+
+    public String getWeaponType() {
+        return weaponType;
+    }
 }

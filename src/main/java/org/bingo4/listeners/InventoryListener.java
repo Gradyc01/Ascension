@@ -113,6 +113,7 @@ public class InventoryListener implements Listener {
         Bingo4 plugin = Bingo4.getInstance();
         Player player = (Player) e.getWhoClicked();
         Pair<Inventory, AscensionGUI> gui = plugin.findInventory(player);
+        if (gui == null) return;
         gui.getRight().runWhenDragGUI(e);
     }
 }

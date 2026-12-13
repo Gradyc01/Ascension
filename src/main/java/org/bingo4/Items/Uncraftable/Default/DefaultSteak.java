@@ -17,7 +17,7 @@ import java.util.List;
 public class DefaultSteak extends CustomItem {
     public static DefaultSteak instance;
     public DefaultSteak() {
-        super("Steak", "default_sword");
+        super("Steak", "default_steak");
     }
 
     protected ItemStack initResult() {

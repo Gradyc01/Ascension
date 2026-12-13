@@ -17,7 +17,7 @@ public class KitsGUI extends AscensionMenuGUI {
     private final Map<ItemStack, Kit> kitMap;
 
     public KitsGUI(PlayerData playerData) {
-        super(playerData, 6, TextUtil.makeText("Songs of Heroes", TextUtil.AQUA), true);
+        super(playerData, 6, TextUtil.makeText("Songs of Legends", TextUtil.AQUA), true);
         kitMap = renderKits(playerData);
     }
 
