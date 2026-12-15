@@ -1,7 +1,5 @@
 package org.bingo4.Lobby.NPCs;
 
-import org.bingo4.Kits.KitBookGUI;
-import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.TextUtil;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.entity.EntityType;
@@ -15,7 +13,6 @@ public class ViewKits extends LobbyNPCs {
 
     @Override
     public boolean interact(PlayerInteractEntityEvent event) {
-        new KitBookGUI(PlayerUtil.getPlayerData(event.getPlayer()));
         return true;
     }
 }

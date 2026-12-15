@@ -20,8 +20,7 @@ import java.util.List;
 
 public class HadesBook extends CustomItem implements ItemClick {
     private static final NamespacedKey HADES_BOOK_AMOUNT = new NamespacedKey(Bingo4.getInstance(), "hades_book_amount");
-    private static HadesBook instance;
-    private HadesBook() {
+    public HadesBook() {
         super("Book of the Gatekeeper", "hades_book");
         registerItem();
     }
@@ -39,13 +38,6 @@ public class HadesBook extends CustomItem implements ItemClick {
             return true;
         }
         return false;
-    }
-
-    public static HadesBook getInstance() {
-        if (instance == null) {
-            instance = new HadesBook();
-        }
-        return instance;
     }
 
     @Override

@@ -15,6 +15,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.*;
 
+import static org.bingo4.Items.ItemList.HADES_BOOK;
+
 public class HadesBookGUI extends AscensionMenuGUI {
 
 //    private static final int REQUIRED_SELECTIONS = 3;
@@ -240,7 +242,7 @@ public class HadesBookGUI extends AscensionMenuGUI {
         // Make sure the player still has the Hades Book.
         ItemStack heldItem = player.getInventory().getItemInMainHand();
 
-        if (!ItemComparison.equalItems(heldItem, HadesBook.getInstance().getResult())) {
+        if (!ItemComparison.equalItems(heldItem, HADES_BOOK.item().getResult())) {
             return;
         }
 

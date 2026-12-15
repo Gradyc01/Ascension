@@ -9,6 +9,7 @@ import org.bingo4.Items.Uncraftable.Default.DefaultBow;
 import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool;
+import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
 import org.bingo4.Utility.TextUtil;
@@ -45,6 +46,7 @@ public enum ItemList {
     DEFAULT_STEAK(new DefaultSteak()),
     MINIMAP(new Minimap()),
     VOIDBOX(new VoidBox()),
+    HADES_BOOK(new HadesBook()),
 
     CORNUCOPIA(new Cornucopia()),
     EVE_TEMPTATION(new EveTemptation());

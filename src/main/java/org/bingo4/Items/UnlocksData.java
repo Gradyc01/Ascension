@@ -69,7 +69,6 @@ import org.bingo4.Items.Craftable.Unlocks.WeaverSilk;
 import org.bingo4.Items.Craftable.Unlocks.WingsOfIcarus;
 import org.bingo4.Items.Craftable.Vanilla.Shield;
 import org.bingo4.Items.Uncraftable.EnderPearl;
-import org.bingo4.Items.Uncraftable.KitBook;
 import org.bingo4.Items.Uncraftable.ToolVoucher.ToolVoucher;
 import org.bingo4.Items.Uncraftable.XPTome.XPTome;
 
@@ -221,7 +220,6 @@ public class UnlocksData {
 
     private void Uncraftable() {
         XPTome.getInstance();
-        KitBook.getInstance();
         EnderPearl.getInstance();
         ToolVoucher.getInstance();
         LeapingAxe.getInstance();

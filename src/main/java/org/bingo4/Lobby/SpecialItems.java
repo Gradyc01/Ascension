@@ -12,6 +12,8 @@ import org.bukkit.entity.TextDisplay;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.bingo4.Items.ItemList.HADES_BOOK;
+
 public class SpecialItems extends Boards {
     public SpecialItems() {
         initOtherDisplays();
@@ -35,7 +37,7 @@ public class SpecialItems extends Boards {
         DisplayUtil.makeTextDisplay(new Location(plugin.getSpawnWorld(), x + 3.5, y + 0.7, z), initEnlightenmentNugget(), 0, 0, 140);
         DisplayUtil.makeTextDisplay(new Location(plugin.getSpawnWorld(), x - 3.5, y + 0.7, z), initXPTome(), 0, 0, 140);
         DisplayUtil.makeItemDisplay(new Location(plugin.getSpawnWorld(), x - 3.5, y - 0.3, z), XPTome.getInstance().getItem(), 0, 0, 1);
-        DisplayUtil.makeItemDisplay(new Location(plugin.getSpawnWorld(), x, y - 0.3, z), HadesBook.getInstance().getItem(), 0, 0, 1);
+        DisplayUtil.makeItemDisplay(new Location(plugin.getSpawnWorld(), x, y - 0.3, z), HADES_BOOK.item().getResult(), 0, 0, 1);
         DisplayUtil.makeItemDisplay(new Location(plugin.getSpawnWorld(), x + 3.5, y - 0.3, z), EnlightenedNugget.getInstance().getItem(), 0, 0, 1);
     }
 

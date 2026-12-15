@@ -292,48 +292,10 @@ public class giveCustomItem implements BasicCommand, CommandExecutor, TabComplet
     // --------------------------------------------------
 
     private List<CustomItem> getAllCustomItems() {
-        List<List<Craft>> allCraft = plugin.getUnlocksData().getAllUnlocks();
-
-        allCraft.add(new ArrayList<>(List.of(
-                WoodenSword.getInstance(),
-                StoneSword.getInstance(),
-                IronSword.getInstance(),
-                DiamondSword.getInstance(),
-                NetheriteSword.getInstance(),
-                WoodenAxe.getInstance(),
-                StoneAxe.getInstance(),
-                IronAxe.getInstance(),
-                DiamondAxe.getInstance(),
-                NetheriteAxe.getInstance(),
-                Shield.getInstance(),
-                Mace.getInstance()
-        )));
-
-        List<CustomItem> items = new ArrayList<>(List.of(
-                HadesBook.getInstance(),
-                XPTome.getInstance(),
-                EnlightenedNugget.getInstance(),
-                ToolVoucher.getInstance(),
-                KitBook.getInstance(),
-                MainMenu.getInstance(),
-                ShardOfTheFallen.getInstance(),
-                TeammateTracker.getInstance(),
-                CreeperHead.getInstance(),
-                SkeletonSkull.getInstance(),
-                ZombieHead.getInstance(),
-                PlayerHead.getInstance(),
-                RejuvenationBook.getInstance(),
-                NetherStar.getInstance(),
-                Anduril.getInstance(),
-                HardenedSaddle.getInstance(),
-                RepairKit.getInstance(),
-                ItemList.VOIDBOX.item()
-        ));
-
-        for (List<Craft> craft : allCraft) {
-            items.addAll(craft);
+        List<CustomItem> items = new ArrayList<>();
+        for (ItemList item : ItemList.values()) {
+            items.add(item.item());
         }
-
         return items;
     }
 }
