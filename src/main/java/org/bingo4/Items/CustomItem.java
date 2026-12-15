@@ -50,6 +50,11 @@ public abstract class CustomItem {
                         .cooldownGroup(Key.key(Bingo4.getInstance().getName().toLowerCase()+ ":" + getKey())));
     }
 
+    protected Key getCooldownGroup(ItemStack item) {
+        UseCooldown cooldown = item.getData(DataComponentTypes.USE_COOLDOWN);
+        return cooldown != null ? cooldown.cooldownGroup() : null;
+    }
+
     protected void addCooldownGroup(ItemStack item) {
         addCooldownGroup(item, 0.01f);
     }

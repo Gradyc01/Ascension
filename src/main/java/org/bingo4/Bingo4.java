@@ -14,8 +14,10 @@ import org.bingo4.Lobby.Lobby;
 import org.bingo4.LootTables.Blocks.BlockUtil;
 import org.bingo4.LootTables.Entities.EntityUtil;
 import org.bingo4.Persistence.SettingsReader;
+import org.bingo4.Player.Cooldowns.PlayerCooldowns;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Settings.SettingObserver;
+import org.bingo4.Timeline.Timeline;
 import org.bingo4.listeners.AnchorMapInteractionListener;
 import org.bingo4.Structures.AnchorPoints.AnchorWorld;
 import org.bingo4.Teams.TeamCommand;
@@ -233,6 +235,10 @@ public final class Bingo4 extends JavaPlugin {
     }
     public void setLobby(Lobby lobby) {
         this.lobby = lobby;
+    }
+
+    public Timeline getTimeline() {
+        return getSettingsUI().getSettings().getTimeline();
     }
 
     public BingoItemManager getManager() {

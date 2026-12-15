@@ -1,17 +1,36 @@
 package org.bingo4.General.Game.Start.Sequences;
 
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
-import org.bingo4.Items.Craftable.Unlocks.*;
-import org.bingo4.Items.Craftable.Vanilla.*;
+import org.bingo4.Items.Craftable.Unlocks.AdvancedQuickPick;
+import org.bingo4.Items.Songs.Cornucopia;
+import org.bingo4.Items.Craftable.Unlocks.DragonArmor;
+import org.bingo4.Items.Craftable.Unlocks.DragonSword;
+import org.bingo4.Items.Craftable.Unlocks.Exodus;
+import org.bingo4.Items.Craftable.Unlocks.GoldenHead;
+import org.bingo4.Items.Craftable.Unlocks.HermesBoots;
+import org.bingo4.Items.Craftable.Unlocks.HideOfLeviathan;
+import org.bingo4.Items.Craftable.Unlocks.KingsRod;
+import org.bingo4.Items.Craftable.Unlocks.MakeshiftSkull;
+import org.bingo4.Items.Craftable.Unlocks.MinerBlessing;
+import org.bingo4.Items.Craftable.Unlocks.Nectar;
+import org.bingo4.Items.Craftable.Unlocks.Panacea;
+import org.bingo4.Items.Craftable.Unlocks.Resurrection;
+import org.bingo4.Items.Craftable.Unlocks.SevenLeagueBoots;
+import org.bingo4.Items.Craftable.Unlocks.Tarnhelm;
+import org.bingo4.Items.Craftable.Vanilla.DiamondAxe;
+import org.bingo4.Items.Craftable.Vanilla.DiamondSword;
+import org.bingo4.Items.Craftable.Vanilla.Mace;
+import org.bingo4.Items.Craftable.Vanilla.NetheriteAxe;
+import org.bingo4.Items.Craftable.Vanilla.Shield;
 import org.bingo4.Items.Uncraftable.Skulls.CreeperHead;
 import org.bingo4.Items.Uncraftable.Skulls.SkeletonSkull;
 import org.bingo4.Items.Uncraftable.Skulls.ZombieHead;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.TextUtil;
-import org.apache.commons.lang3.tuple.ImmutablePair;
-import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -200,7 +219,6 @@ public class GiveBrawlItems extends GameSequences {
                 new ImmutablePair<>(Panacea.getInstance().getResult(), 13),
                 new ImmutablePair<>(Resurrection.getInstance().getResult(), 12),
                 new ImmutablePair<>(SkeletonSkull.getInstance().getResult(), 8),
-                new ImmutablePair<>(Cornucopia.getInstance().getResult(), 7),
                 new ImmutablePair<>(Nectar.getInstance().getResult(), 6),
                 new ImmutablePair<>(ZombieHead.getInstance().getResult(), 5),
                 new ImmutablePair<>(CreeperHead.getInstance().getResult(), 2),
@@ -210,12 +228,12 @@ public class GiveBrawlItems extends GameSequences {
     }
     private List<Pair<ItemStack, Integer>> initSpecial() {
         return new ArrayList<>(List.of(
-                new ImmutablePair<>(Poseidon.getInstance().getResult(), 11),
+//                new ImmutablePair<>(Poseidon.getInstance().getResult(), 11),
                 new ImmutablePair<>(Mace.getInstance().getResult(), 10),
-                new ImmutablePair<>(CupidBow.getInstance().getResult(), 9),
+//                new ImmutablePair<>(CupidBow.getInstance().getResult(), 9),
                 new ImmutablePair<>(MinerBlessing.getInstance().getResult(), 7),
-                new ImmutablePair<>(HeliosCurse.getInstance().getResult(), 6),
-                new ImmutablePair<>(ApolloGlare.getInstance().getResult(), 5),
+//                new ImmutablePair<>(HeliosCurse.getInstance().getResult(), 6),
+//                new ImmutablePair<>(ApolloGlare.getInstance().getResult(), 5),
                 new ImmutablePair<>(KingsRod.getInstance().getResult(), 1),
                 new ImmutablePair<>(AdvancedQuickPick.getInstance().getResult(), 0)
         ));

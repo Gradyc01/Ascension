@@ -1,5 +1,6 @@
 package org.bingo4.Player.Data.Scoreboards;
 
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Teams.Team;
@@ -14,15 +15,23 @@ import java.util.List;
 public abstract class Boards {
     protected final Objective board;
     private final PlayerData playerData;
-    private final Player player;
+    private Player player;
     public Boards(Objective board, PlayerData playerData) {
         this.board = board;
         this.playerData = playerData;
         this.player = playerData.getPlayer();
+        player.activeBossBars().forEach(bossBar -> {
+            Audience.audience(player).hideBossBar(bossBar);
+        });
     }
 
     public abstract void makeBoard();
     public abstract void update();
+    public Component getUpdatedPlayerListFooter() {
+        Component text = TextUtil.makeText("You are currently playing ", TextUtil.AQUA);
+        text = text.append(TextUtil.makeText("ASCENSION", TextUtil.YELLOW, true, false));
+        return text;
+    }
 
     protected void blankBoard(Objective board, int start, int end) {
         for (int i = start; i <= end; i++) {
@@ -77,5 +86,10 @@ public abstract class Boards {
 
     public Player getPlayer() {
         return player;
+    }
+
+    public void reconcilePlayer() {
+        player = playerData.getPlayer();
+
     }
 }

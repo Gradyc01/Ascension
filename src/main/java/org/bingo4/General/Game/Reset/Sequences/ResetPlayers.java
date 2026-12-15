@@ -3,6 +3,7 @@ package org.bingo4.General.Game.Reset.Sequences;
 import com.lunarclient.apollo.Apollo;
 import com.lunarclient.apollo.module.waypoint.WaypointModule;
 import com.lunarclient.apollo.player.ApolloPlayer;
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
@@ -35,6 +36,9 @@ public class ResetPlayers extends GameSequences {
                     return;
                 }
                 Player p = players.getFirst();
+                p.activeBossBars().forEach(bossBar -> {
+                    Audience.audience(p).hideBossBar(bossBar);
+                });
                 PlayerData pD = PlayerUtil.assignNewPlayerData(p);
                 PlayerDeath.getInstance().respawnPlayer(pD);
                 pD.resetToLobby();

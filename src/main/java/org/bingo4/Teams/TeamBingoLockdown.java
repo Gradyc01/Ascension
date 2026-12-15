@@ -7,10 +7,12 @@ public class TeamBingoLockdown {
     private final Team team;
     private final Bingo4 plugin;
     private int ascensionTimer;
+    private final int startingTimer;
     public TeamBingoLockdown(Team team) {
         this.team = team;
         plugin = Bingo4.getInstance();
         ascensionTimer = plugin.getSettingsUI().getSettings().getStartingAscensionTimer();
+        this.startingTimer = ascensionTimer;
     }
 
     /*Called when an Bingo4 is started for the Team: team*/
@@ -27,6 +29,10 @@ public class TeamBingoLockdown {
     //Bingo4 Timer
     public int getAscensionTimer() {
         return ascensionTimer;
+    }
+
+    public float getAscensionProgress() {
+        return (float) ascensionTimer / startingTimer;
     }
 
     public void addAscensionTimer(int ascensionTimer) {

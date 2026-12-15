@@ -94,6 +94,9 @@ public class LootTableGeneration implements Listener {
         if (lootTableChanger != null) {
             lootTableChanger.uponEvent(event, p);
         }
+        PlayerData playerData = PlayerUtil.getPlayerData(p);
+        if (playerData == null) return;
+        playerData.getPlayerAbilities().processListener(ability -> ability.uponEntityDeath(event, playerData));
     }
 
     @EventHandler

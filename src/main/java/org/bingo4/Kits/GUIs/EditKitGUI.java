@@ -16,6 +16,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -66,7 +67,9 @@ public class EditKitGUI extends AscensionGUI {
 
     private Map<ItemStack, KitItem> initializeKitItems(Set<Integer> indexSet) {
         Map<ItemStack, KitItem> map = new HashMap<>();
-        for (KitItem kitItem : kit.getKitItems()) {
+        List<KitItem> allkitItems = new ArrayList<>(kit.getKitItems());
+        allkitItems.addAll(kit.getSelectedAbilities());
+        for (KitItem kitItem : allkitItems) {
             int slotNumber = getCorrespondingInventorySlotNumber(kitItem.getSlot());
             if (!indexSet.add(slotNumber)) {
                 TextUtil.debugText(String.format("Edit Kit GUI is broken initializing Kit Item '%s' " +
@@ -109,7 +112,9 @@ public class EditKitGUI extends AscensionGUI {
             event.setCancelled(true);
             return;
         }
-        if (!(event.getAction().equals(InventoryAction.PICKUP_ALL) || event.getAction().equals(InventoryAction.PLACE_ALL))) {
+        if (!(event.getAction().equals(InventoryAction.PICKUP_ALL)
+                || event.getAction().equals(InventoryAction.PLACE_ALL)
+                || event.getAction().equals(InventoryAction.SWAP_WITH_CURSOR))) {
             event.setCancelled(true);
             return;
         }

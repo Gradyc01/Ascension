@@ -2,6 +2,8 @@ package org.bingo4.Kits.GUIs;
 
 import net.kyori.adventure.sound.Sound;
 import org.bingo4.Interfaces.AscensionMenuGUI;
+import org.bingo4.Items.Songs.Ability;
+import org.bingo4.Kits.AbilityItem;
 import org.bingo4.Kits.Heroes.Kit;
 import org.bingo4.MainMenuUI.Kits.KitsGUI;
 import org.bingo4.Player.Data.PlayerData;
@@ -12,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,7 +24,9 @@ import static org.bukkit.Sound.BLOCK_CHEST_OPEN;
 public class KitGUI extends AscensionMenuGUI {
     private final ItemStack selectButton;
     private final ItemStack editButton;
+    private final Map<ItemStack, AbilityItem> abilityMap;
     private final Kit kit;
+    private static final int[] indices = {31, 30, 32, 29, 33, 28, 34};
 
     public KitGUI(PlayerData playerData, Kit kit) {
         super(playerData, 6, TextUtil.makeText(kit.getFullDisplayName(), TextUtil.AQUA), true);
@@ -32,18 +37,19 @@ public class KitGUI extends AscensionMenuGUI {
         inventory.setItem(22, selectButton);
         inventory.setItem(50, editButton);
         inventory.setItem(48, goBackItem());
+        abilityMap = renderKit(playerData);
         playerHeadButton(49);
     }
 
-    private Map<ItemStack, Kit> renderKit(PlayerData playerData) {
-//        PlayerKits playerKits = playerData.getPlayerKits();
-//        Map<ItemStack, Kit> map = new HashMap<>();
-//        for (Kit kit : playerKits.getKits()) {
-//            map.put(kit.getIcon(), kit);
-//            inventory.setItem(19, kit.getIcon());
-//        }
-//        return map;
-        return null;
+    private Map<ItemStack, AbilityItem> renderKit(PlayerData playerData) {
+        Map<ItemStack, AbilityItem> map = new HashMap<>();
+        int index = 0;
+        for (AbilityItem ability : kit.getSelectedAbilities()) {
+            ItemStack item = ability.getAbilityItem();
+            map.put(item, ability);
+            inventory.setItem(indices[index++], item);
+        }
+        return map;
     }
 
     @Override
@@ -64,6 +70,8 @@ public class KitGUI extends AscensionMenuGUI {
         } else if (item.equals(editButton)) {
             new EditKitGUI(playerData, kit);
             player.playSound(sound(BLOCK_CHEST_OPEN, Sound.Source.MASTER, 1f, 1f), Sound.Emitter.self());
+        } else if (abilityMap.containsKey(item)) {
+            new SelectAbilityGUI(playerData, kit, abilityMap.get(item).getAbilityNumber());
         }
     }
 

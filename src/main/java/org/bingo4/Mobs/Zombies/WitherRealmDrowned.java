@@ -25,7 +25,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.RealmNMSMob;
-import org.bingo4.Items.Craftable.Unlocks.Poseidon;
 import org.bingo4.Items.Uncraftable.Skulls.ZombieHead;
 import org.bingo4.Utility.NMSMobUtil;
 import org.bingo4.Utility.TextUtil;
@@ -59,7 +58,7 @@ public class WitherRealmDrowned extends Drowned implements RealmNMSMob {
         super.targetSelector.removeAllGoals(goal -> true);
         super.targetSelector.addGoal(1, (new HurtByTargetGoal(this, Skeleton.class, Stray.class, Bogged.class, Drowned.class)));
         super.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.equipment.set(EquipmentSlot.MAINHAND, CraftItemStack.asNMSCopy(Poseidon.getInstance().getResult()));
+        this.equipment.set(EquipmentSlot.MAINHAND, CraftItemStack.asNMSCopy(new ItemStack(Material.TRIDENT)));
         this.equipment.set(EquipmentSlot.HEAD, initArmor(Material.LEATHER_HELMET, "Helmet", 3));
         this.equipment.set(EquipmentSlot.CHEST, initArmor(Material.LEATHER_CHESTPLATE, "Chestplate", 3));
         this.equipment.set(EquipmentSlot.LEGS, initArmor(Material.LEATHER_LEGGINGS, "Leggings", 3));

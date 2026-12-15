@@ -1,5 +1,7 @@
 package org.bingo4.listeners.Combat;
 
+import net.kyori.adventure.text.Component;
+import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.General.Game.GameStates;
 import org.bingo4.Items.Craftable.Unlocks.Exodus;
 import org.bingo4.Player.Cooldowns.CombatTimer;
@@ -7,8 +9,6 @@ import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.ItemComparison;
 import org.bingo4.Utility.TextUtil;
-import net.kyori.adventure.text.Component;
-import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.enchantments.Enchantment;
@@ -245,17 +245,17 @@ public class onDamage extends PlayerCombat{
         }
     }
 
-    private void setSpecialArrowIfNecessary(EntityDamageByEntityEvent event) {
-        try {
-            MetadataValue key = event.getDamager().getMetadata(ShootsProjectiles.METADATA).getFirst();
-            ShootsProjectiles shootsProjectiles = ShootsProjectiles.getProjectile(key);
-            if (shootsProjectiles != null && event.getEntity() instanceof LivingEntity) {
-                shootsProjectiles.setProjectileComponent(event, (LivingEntity) event.getEntity());
-            }
-        } catch (Exception ignored) {
-
-        }
-    }
+//    private void setSpecialArrowIfNecessary(EntityDamageByEntityEvent event) {
+//        try {
+//            MetadataValue key = event.getDamager().getMetadata(ShootsProjectiles.METADATA).getFirst();
+//            ShootsProjectiles shootsProjectiles = ShootsProjectiles.getProjectile(key);
+//            if (shootsProjectiles != null && event.getEntity() instanceof LivingEntity) {
+//                shootsProjectiles.setProjectileComponent(event, (LivingEntity) event.getEntity());
+//            }
+//        } catch (Exception ignored) {
+//
+//        }
+//    }
 
     private void sendArrowDamageMessage(Player victim, Player damager, EntityDamageByEntityEvent event) {
         double health = victim.getHealth()/* + victim.getAbsorptionAmount() */- event.getFinalDamage();

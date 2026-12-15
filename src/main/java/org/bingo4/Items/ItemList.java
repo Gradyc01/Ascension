@@ -2,12 +2,16 @@ package org.bingo4.Items;
 
 import org.bingo4.Items.Armor.*;
 import org.bingo4.Items.Craftable.Craft;
+import org.bingo4.Items.Songs.Ability;
+import org.bingo4.Items.Songs.Cornucopia;
+import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Uncraftable.Default.DefaultBow;
 import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
+import org.bingo4.Utility.TextUtil;
 
 import java.util.Map;
 
@@ -32,13 +36,18 @@ public enum ItemList {
     DIAMOND_CHESTPLATE(new DiamondChestplate()),
     DIAMOND_LEGGINGS(new DiamondLeggings()),
     DIAMOND_BOOTS(new DiamondBoots()),
+
     STARTING_ELYTRA(new StartingElytra()),
+
     DEFAULT_SWORD(new DefaultSword()),
     DEFAULT_BOW(new DefaultBow()),
     DEFAULT_TOOL(new DefaultTool()),
     DEFAULT_STEAK(new DefaultSteak()),
     MINIMAP(new Minimap()),
-    VOIDBOX(new VoidBox());
+    VOIDBOX(new VoidBox()),
+
+    CORNUCOPIA(new Cornucopia()),
+    EVE_TEMPTATION(new EveTemptation());
 
     private final CustomItem customItem;
     private final String key;
@@ -52,12 +61,20 @@ public enum ItemList {
         return customItem;
     }
 
-    public CustomItem craft() {
+    public Craft craft() {
         if (customItem instanceof Craft craft) {
             return craft;
         }
         throw new RuntimeException(String.format("%s is not a craft", customItem.getDisplayName()));
     }
+
+    public Ability ability() {
+        if (customItem instanceof Ability ability) {
+            return ability;
+        }
+        throw new RuntimeException(String.format("%s is not a ability", customItem.getDisplayName()));
+    }
+
 
     public static ItemList fromKey(String key) {
         for (ItemList item : ItemList.values()) {

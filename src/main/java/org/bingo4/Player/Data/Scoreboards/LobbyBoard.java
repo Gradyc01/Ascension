@@ -16,7 +16,7 @@ public class LobbyBoard extends Boards {
 
     @Override
     public void makeBoard() {
-        blankBoard(board, 0, 15);
+        blankBoard(board, 0, 14);
 
         editLine(board, 14, TextUtil.makeText("  Game Type:", TextUtil.GOLD, true, false));
 

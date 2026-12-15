@@ -1,21 +1,16 @@
 package org.bingo4.Player.Data;
 
 import org.bingo4.Bingo4;
-import org.bingo4.Items.ItemList;
-import org.bingo4.Items.Uncraftable.Default.*;
 import org.bingo4.Items.Uncraftable.MainMenu;
-import org.bingo4.Items.Uncraftable.Minimap;
-import org.bingo4.Items.Uncraftable.VoidBox;
-import org.bingo4.Kits.Heroes.Kit;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -24,19 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static org.bingo4.Items.ItemList.DEFAULT_BOW;
-import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
-import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
-import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
-import static org.bingo4.Items.ItemList.LEATHER_BOOTS;
-import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
-import static org.bingo4.Items.ItemList.LEATHER_HELMET;
-import static org.bingo4.Items.ItemList.LEATHER_LEGGINGS;
+import static org.bingo4.Items.ItemList.CORNUCOPIA;
 import static org.bingo4.Items.ItemList.MINIMAP;
 import static org.bingo4.Items.ItemList.STARTING_ELYTRA;
-import static org.bingo4.Items.ItemList.VOIDBOX;
-import static org.bingo4.Player.Interfaces.WeaponInfo.MELEE;
-import static org.bingo4.Player.Interfaces.WeaponInfo.PROJECTILE;
+import static org.bukkit.attribute.Attribute.ARMOR;
+import static org.bukkit.attribute.Attribute.MAX_HEALTH;
 
 public class PlayerData {
     private Player player;
@@ -56,6 +43,7 @@ public class PlayerData {
     private final PlayerWeapons playerItems;
     private final PlayerArmor playerArmor;
     private final PlayerKits playerKits;
+    private final PlayerAbilities playerAbilities;
 
     private final List<PlayerDataObservers> observers;
 
@@ -73,6 +61,7 @@ public class PlayerData {
         playerItems = new PlayerWeapons(this);
         playerArmor = new PlayerArmor(this);
         playerKits = new PlayerKits(this);
+        playerAbilities = new PlayerAbilities(this);
         playerScoreboard = new PlayerScoreboard(this);
 
         initPlayerState();
@@ -108,10 +97,12 @@ public class PlayerData {
 
     /*Resets the Player back to its lobby state*/
     public void resetToLobby() {
-        player.getAttribute(Attribute.MAX_HEALTH).setBaseValue(20);
-        player.getAttribute(Attribute.ARMOR).setBaseValue(0);
+        player.getAttribute(MAX_HEALTH).setBaseValue(20);
+        player.getAttribute(ARMOR).setBaseValue(0);
         player.getAttribute(Attribute.WAYPOINT_TRANSMIT_RANGE).setBaseValue(0);
         player.getAttribute(Attribute.WAYPOINT_RECEIVE_RANGE).setBaseValue(MapTransmitRange.FARTHEST.getTransmitRange() * 2);
+        removeAllAttributeModifiers(ARMOR);
+        removeAllAttributeModifiers(MAX_HEALTH);
         freezePlayer(false);
         clearInventoryAndEffects();
         addLobbyPotionEffects();
@@ -131,7 +122,6 @@ public class PlayerData {
         playerArmor.clear();
         inv.clear();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
-        getMainMenuItem();
         playerKits.giveKitItems();
         PlayerUtil.giveItem(player, STARTING_ELYTRA.item().getResult());
         player.setExperienceLevelAndProgress(0);
@@ -150,7 +140,7 @@ public class PlayerData {
         addPlayerPotionEffect(PotionEffectType.ABSORPTION, gracePeriodDuration, 4);
         addPlayerPotionEffect(PotionEffectType.RESISTANCE, Math.min(gracePeriodDuration + 0.25, 1), 4);
         addPlayerPotionEffect(PotionEffectType.REGENERATION, 0.05, 9);
-        player.getAttribute(Attribute.MAX_HEALTH).setBaseValue(32);
+        player.getAttribute(MAX_HEALTH).setBaseValue(32);
 //        player.getAttribute(Attribute.ARMOR).setBaseValue(10);
 //        Objects.requireNonNull(player.getAttribute(Attribute.JUMP_STRENGTH)).setBaseValue(0.41999998688697815);
     }
@@ -170,7 +160,6 @@ public class PlayerData {
         }
     }
 
-
     private void addPlayerPotionEffect(PotionEffectType effect, double minutes, int amplifier) {
         player.addPotionEffect(new PotionEffect(effect, (int) (minutes * 60 * 20), amplifier, false, false));
     }
@@ -179,7 +168,7 @@ public class PlayerData {
         playerArmor.clear();
         player.getInventory().clear();
         PlayerUtil.clearEffects(this);
-        Objects.requireNonNull(player.getAttribute(Attribute.MAX_HEALTH)).setBaseValue(20);
+        Objects.requireNonNull(player.getAttribute(MAX_HEALTH)).setBaseValue(20);
     }
     private void getMainMenuItem() {
         if (plugin.getGameState().inGame()) {
@@ -191,6 +180,14 @@ public class PlayerData {
     private void addLobbyPotionEffects() {
         player.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, PotionEffect.INFINITE_DURATION, 4, false, false));
         player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, PotionEffect.INFINITE_DURATION, 0, false, false));
+    }
+
+    private void removeAllAttributeModifiers(Attribute attribute) {
+        AttributeInstance instance = player.getAttribute(attribute);
+        if (instance == null) return;
+        for (AttributeModifier modifier : instance.getModifiers()) {
+            instance.removeModifier(modifier);
+        }
     }
 
     public PlayerTeam getPlayerTeam() {
@@ -231,6 +228,10 @@ public class PlayerData {
 
     public PlayerKits getPlayerKits() {
         return playerKits;
+    }
+
+    public PlayerAbilities getPlayerAbilities() {
+        return playerAbilities;
     }
 
     public int getPlayerState() {

@@ -1,20 +1,77 @@
 package org.bingo4.Items;
 
+import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.Items.Craftable.Craft;
-import org.bingo4.Items.Craftable.Unlocks.*;
+import org.bingo4.Items.Craftable.Unlocks.AdvancedQuickPick;
+import org.bingo4.Items.Craftable.Unlocks.AncientArtifact;
+import org.bingo4.Items.Craftable.Unlocks.ApprenticeHelmet;
+import org.bingo4.Items.Craftable.Unlocks.ArrowEconomy;
+import org.bingo4.Items.Craftable.Unlocks.AscensionKey;
+import org.bingo4.Items.Craftable.Unlocks.Backpack;
+import org.bingo4.Items.Craftable.Unlocks.BookOfPower;
+import org.bingo4.Items.Craftable.Unlocks.BookOfProjectileProtection;
+import org.bingo4.Items.Craftable.Unlocks.BookOfProtection;
+import org.bingo4.Items.Craftable.Unlocks.BookOfSharpness;
+import org.bingo4.Items.Craftable.Unlocks.BookOfThoth;
+import org.bingo4.Items.Craftable.Unlocks.CrimsonArtifact;
+import org.bingo4.Items.Craftable.Unlocks.CubeConverter;
+import org.bingo4.Items.Craftable.Unlocks.Daredevil;
+import org.bingo4.Items.Craftable.Unlocks.DiamondPack;
+import org.bingo4.Items.Craftable.Unlocks.DragonArmor;
+import org.bingo4.Items.Craftable.Unlocks.DragonSword;
+import org.bingo4.Items.Craftable.Unlocks.Dread;
+import org.bingo4.Items.Craftable.Unlocks.DustOfLight;
 import org.bingo4.Items.Craftable.Unlocks.EcholocatorItem.Echolocator;
+import org.bingo4.Items.Craftable.Unlocks.EnlighteningPack;
+import org.bingo4.Items.Songs.EveTemptation;
+import org.bingo4.Items.Craftable.Unlocks.Exodus;
+import org.bingo4.Items.Craftable.Unlocks.ExplosivePropulsion;
+import org.bingo4.Items.Craftable.Unlocks.FlamingArtifact;
+import org.bingo4.Items.Craftable.Unlocks.FlintShovel;
 import org.bingo4.Items.Craftable.Unlocks.GhostItem.Ghost;
+import org.bingo4.Items.Craftable.Unlocks.GoldPack;
+import org.bingo4.Items.Craftable.Unlocks.GoldenHead;
+import org.bingo4.Items.Craftable.Unlocks.HermesBoots;
+import org.bingo4.Items.Craftable.Unlocks.HideOfLeviathan;
+import org.bingo4.Items.Craftable.Unlocks.IronPack;
+import org.bingo4.Items.Craftable.Unlocks.KingsRod;
+import org.bingo4.Items.Craftable.Unlocks.LeapingAxe;
+import org.bingo4.Items.Craftable.Unlocks.LeatherEconomy;
+import org.bingo4.Items.Craftable.Unlocks.LightAnvil;
+import org.bingo4.Items.Craftable.Unlocks.LightApple;
+import org.bingo4.Items.Craftable.Unlocks.LightEnchantingTable;
+import org.bingo4.Items.Craftable.Unlocks.LumberjackAxe;
+import org.bingo4.Items.Craftable.Unlocks.MakeshiftMace;
+import org.bingo4.Items.Craftable.Unlocks.MakeshiftSkull;
 import org.bingo4.Items.Craftable.Unlocks.MasterCompass.MasterCompass;
+import org.bingo4.Items.Craftable.Unlocks.MinerBlessing;
+import org.bingo4.Items.Craftable.Unlocks.Mothership;
+import org.bingo4.Items.Craftable.Unlocks.Nectar;
 import org.bingo4.Items.Craftable.Unlocks.NetheriteInfusionItem.NetheriteInfusion;
+import org.bingo4.Items.Craftable.Unlocks.NotchApple;
+import org.bingo4.Items.Craftable.Unlocks.Obsidian;
+import org.bingo4.Items.Craftable.Unlocks.Panacea;
 import org.bingo4.Items.Craftable.Unlocks.PandoraBoxItem.PandoraBox;
+import org.bingo4.Items.Craftable.Unlocks.PhilosopherPickaxe;
+import org.bingo4.Items.Craftable.Unlocks.PotionOfVelocity;
+import org.bingo4.Items.Craftable.Unlocks.QuickBow;
+import org.bingo4.Items.Craftable.Unlocks.QuickPick;
 import org.bingo4.Items.Craftable.Unlocks.RedLedgerItem.RedLedger;
+import org.bingo4.Items.Craftable.Unlocks.Resurrection;
+import org.bingo4.Items.Craftable.Unlocks.SevenLeagueBoots;
+import org.bingo4.Items.Craftable.Unlocks.SoulArtifact;
+import org.bingo4.Items.Craftable.Unlocks.SugarRush;
+import org.bingo4.Items.Craftable.Unlocks.TabletsOfDestiny;
+import org.bingo4.Items.Craftable.Unlocks.Tarnhelm;
 import org.bingo4.Items.Craftable.Unlocks.TeamPortalItem.TeamPortal;
-import org.bingo4.Items.Craftable.Vanilla.*;
+import org.bingo4.Items.Craftable.Unlocks.VorpalSword;
+import org.bingo4.Items.Craftable.Unlocks.WeaverSilk;
+import org.bingo4.Items.Craftable.Unlocks.WingsOfIcarus;
+import org.bingo4.Items.Craftable.Vanilla.Shield;
 import org.bingo4.Items.Uncraftable.EnderPearl;
 import org.bingo4.Items.Uncraftable.KitBook;
 import org.bingo4.Items.Uncraftable.ToolVoucher.ToolVoucher;
 import org.bingo4.Items.Uncraftable.XPTome.XPTome;
-import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -77,7 +134,6 @@ public class UnlocksData {
                 FlintShovel.getInstance(),
                 LumberjackAxe.getInstance(),
                 ArrowEconomy.getInstance(),
-                EveTemptation.getInstance(),
                 Backpack.getInstance(),
                 SugarRush.getInstance(),
                 LeatherEconomy.getInstance(),
@@ -119,7 +175,6 @@ public class UnlocksData {
                 BookOfThoth.getInstance(),
                 LeapingAxe.getInstance(),
                 DragonSword.getInstance(),
-                Cornucopia.getInstance(),
                 PandoraBox.getInstance(),
                 MasterCompass.getInstance(),
                 NotchApple.getInstance()
@@ -149,9 +204,9 @@ public class UnlocksData {
         addUnlock(5,
                 AscensionKey.getInstance(),
                 Resurrection.getInstance(),
-                CupidBow.getInstance(),
-                ApolloGlare.getInstance(),
-                HeliosCurse.getInstance(),
+//                CupidBow.getInstance(),
+//                ApolloGlare.getInstance(),
+//                HeliosCurse.getInstance(),
                 HermesBoots.getInstance(),
                 Exodus.getInstance(),
                 WingsOfIcarus.getInstance(),
@@ -159,7 +214,7 @@ public class UnlocksData {
                 TabletsOfDestiny.getInstance(),
                 Daredevil.getInstance(),
                 Mothership.getInstance(),
-                Poseidon.getInstance(),
+//                Poseidon.getInstance(),
                 MakeshiftMace.getInstance()
         );
     }

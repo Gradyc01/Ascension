@@ -4,7 +4,6 @@ import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Items.Craftable.Unlocks.DragonSword;
 import org.bingo4.Items.Craftable.Unlocks.LeapingAxe;
 import org.bingo4.Items.Craftable.Unlocks.MakeshiftMace;
-import org.bingo4.Items.Craftable.Unlocks.Poseidon;
 import org.bingo4.Items.Craftable.Vanilla.*;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
@@ -33,7 +32,7 @@ public class WeaponValuesGUI extends AscensionMenuGUI {
         inventory.setItem(30, LeapingAxe.getInstance().getResult());
         inventory.setItem(31, Mace.getInstance().getResult());
         inventory.setItem(32, MakeshiftMace.getInstance().getResult());
-        inventory.setItem(33, Poseidon.getInstance().getResult());
+//        inventory.setItem(33, Poseidon.getInstance().getResult());
     }
 
     @Override

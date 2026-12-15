@@ -93,6 +93,13 @@ public class GameStates {
         return checkState(GAME_BEFORE_GRACE, GAME_LOADING, GAME_AFTER_GRACE, GAME_ASCENSION, GAME_FINAL_ASCENSION, GAME_ENDING, GAME_PAUSED, GAME_NETHER_OPEN);
     }
 
+    /*Check if Game should progress abilities
+     * Returns True if Yes
+     * Returns False Otherwise*/
+    public boolean canProgressAbilities() {
+        return inGame() && !checkState(GAME_BEFORE_GRACE, GAME_LOADING, GAME_PAUSED);
+    }
+
     /*Check if Game is in a state where players can pvp
      * Returns True if Yes
      * Returns False Otherwise*/

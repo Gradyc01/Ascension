@@ -2,6 +2,9 @@ package org.bingo4.Kits.Heroes;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import org.bingo4.Items.ItemList;
+import org.bingo4.Items.Songs.Ability;
+import org.bingo4.Kits.AbilityItem;
 import org.bingo4.Kits.ArmorItem;
 import org.bingo4.Kits.KitItem;
 import org.bingo4.Kits.WeaponItem;
@@ -14,6 +17,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -27,16 +32,22 @@ public abstract class Kit implements JsonSection {
     private final PlayerData playerData;
     private final List<ArmorItem> armorItems;
     private final List<KitItem> kitItems;
+    private final List<List<Ability>> abilities;
+    private final List<AbilityItem> selectedAbilities;
     private final String displayName;
     private final String key;
     private final Material icon;
 
     private static final String PERSISTENT_ITEM_SLOT_SECTION = "kit_item_slots";
+    private static final String PERSISTENT_ABILITY_SLOT_SECTION = "selected_abilities";
 
-    public Kit(PlayerData playerData, List<KitItem> kitItems, List<ArmorItem> armorItems) {
+    public Kit(PlayerData playerData, List<KitItem> kitItems, List<ArmorItem> armorItems,
+               List<List<Ability>> abilities, List<Integer> abilityDefaultSlotIndex) {
         this.playerData = playerData;
         this.kitItems = Collections.unmodifiableList(kitItems);
         this.armorItems = Collections.unmodifiableList(armorItems);
+        this.abilities = Collections.unmodifiableList(abilities);
+        this.selectedAbilities = getDefaultSelectedAbilities(abilities, abilityDefaultSlotIndex);
         this.displayName = initDisplayName();
         this.key = initKey();
         this.icon = initIcon();
@@ -56,6 +67,9 @@ public abstract class Kit implements JsonSection {
             if (!itemSlots.add(kitItem.getSlot())) {
                 PlayerUtil.giveItem(playerData.getPlayer(), item);
             }
+        }
+        for (AbilityItem abilityItem : selectedAbilities) {
+            playerData.getPlayerAbilities().registerAbility(abilityItem.getAbility(), abilityItem.getSlot());
         }
         for (ArmorItem armorItem : armorItems) {
             playerData.getPlayerArmor().addArmorPiece(armorItem.getItem(), armorItem.getArmorSlot());
@@ -81,6 +95,14 @@ public abstract class Kit implements JsonSection {
             kitItems.addProperty(kitItem.getItemKey(), kitItem.getSlot());
         }
         json.add(PERSISTENT_ITEM_SLOT_SECTION, kitItems);
+        JsonObject abilitiesJson = new JsonObject();
+        for (AbilityItem abilityItem : getSelectedAbilities()) {
+            JsonObject abilityJson = new JsonObject();
+            abilityJson.addProperty("slot", abilityItem.getSlot());
+            abilityJson.addProperty("key", abilityItem.getAbility().getKey());
+            abilitiesJson.add(abilityItem.getItemKey(), abilityJson);
+        }
+        json.add(PERSISTENT_ABILITY_SLOT_SECTION, abilitiesJson);
         return json;
     }
 
@@ -94,7 +116,7 @@ public abstract class Kit implements JsonSection {
 
         JsonObject kit = section.getAsJsonObject(sectionName());
 
-        if (kit == null || !kit.has(PERSISTENT_ITEM_SLOT_SECTION)) {
+        if (kit == null || !kit.has(PERSISTENT_ITEM_SLOT_SECTION) || !kit.has(PERSISTENT_ABILITY_SLOT_SECTION)) {
             return;
         }
 
@@ -110,8 +132,37 @@ public abstract class Kit implements JsonSection {
                 TextUtil.debugText(String.format("[Kit: %s] Failed to read slot number for item: '%s'. Exception %s",
                         getKey(), entry.getKey(), e), WARNING);
             }
-
         }
+
+        JsonObject abilitySlots = kit.getAsJsonObject(PERSISTENT_ABILITY_SLOT_SECTION);
+
+        for (Map.Entry<String, JsonElement> entry : abilitySlots.entrySet()) {
+            try {
+                String itemKey = entry.getKey();
+                JsonObject jsonObject = entry.getValue().getAsJsonObject();
+                AbilityItem abilityItem = getAbilityFromString(itemKey);
+                if (jsonObject.has("slot")) abilityItem.setSlot(jsonObject.get("slot").getAsInt());
+                if (jsonObject.has("key")) {
+                    Ability ability = ItemList.fromKey(jsonObject.get("key").getAsString()).ability();
+                    if (abilities.get(Integer.parseInt(itemKey)).contains(ability)) {
+                        abilityItem.setAbility(ability);
+                    }
+                }
+
+            } catch (Exception e) {
+                TextUtil.debugText(String.format("[Kit: %s] Failed to read ability number for ability: '%s'. Exception %s",
+                        getKey(), entry.getKey(), e), WARNING);
+            }
+        }
+    }
+
+    private AbilityItem getAbilityFromString(String key) {
+        for (AbilityItem abilityItem : getSelectedAbilities()) {
+            if (abilityItem.getItemKey().equals(key)) {
+                return abilityItem;
+            }
+        }
+        throw new RuntimeException(String.format("[Kit: %s] Could not find abilityItem with key '%s'", getKey(), key));
     }
 
     private KitItem getKitItemFromString(String key) {
@@ -121,6 +172,17 @@ public abstract class Kit implements JsonSection {
             }
         }
         throw new RuntimeException(String.format("[Kit: %s] Could not find kitItem with key '%s'", getKey(), key));
+    }
+
+    private static List<AbilityItem> getDefaultSelectedAbilities(List<List<Ability>> abilities, List<Integer> defaultSlotIndex) {
+        if (abilities.size() != defaultSlotIndex.size()) throw new RuntimeException("Abilities & slot index not same size");
+        List<AbilityItem> list = new ArrayList<>(abilities.size());
+        int index = 0;
+        for (List<Ability> abilityList : abilities) {
+            list.add(new AbilityItem(index, abilityList.getFirst(), defaultSlotIndex.get(index)));
+            index++;
+        }
+        return list;
     }
 
     //Getters
@@ -135,6 +197,33 @@ public abstract class Kit implements JsonSection {
 
     public List<KitItem> getKitItems() {
         return kitItems;
+    }
+
+    public List<List<Ability>> getAbilities() {
+        return abilities;
+    }
+
+    public List<AbilityItem> getSelectedAbilities() {
+        return selectedAbilities;
+    }
+
+    public List<Ability> getAllAbilities(int abilityNumber) {
+        return abilities.get(abilityNumber);
+    }
+
+    public AbilityItem getSelectedAbility(int abilityNumber) {
+        for (AbilityItem abilityItem : selectedAbilities) {
+            if (abilityItem.getAbilityNumber() == abilityNumber) {
+                return abilityItem;
+            }
+        }
+        throw new RuntimeException(String.format("ability number %s does not exist in Kit %s", abilityNumber, key));
+    }
+
+
+    public void setSelectedAbilities(int abilityNumber, Ability ability) {
+        AbilityItem abilityItem = getSelectedAbility(abilityNumber);
+        abilityItem.setAbility(ability);
     }
 
     public ItemStack getIcon() {

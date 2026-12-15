@@ -71,6 +71,14 @@ public class PlayerScoreboard implements PlayerDataObservers {
     /*Updates the board that is associated with this player*/
     public void update() {
         boards.update();
+        Audience.audience(player).sendPlayerListFooter(boards.getUpdatedPlayerListFooter());
+    }
+
+    /*Updates the board that is associated with this player*/
+    public void updateAbilities() {
+        if (boards instanceof GameBoard gameBoard) {
+            gameBoard.updateCooldowns();
+        }
     }
 
     public Boards getBoards() {

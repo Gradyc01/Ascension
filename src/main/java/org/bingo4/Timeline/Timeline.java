@@ -3,6 +3,7 @@ package org.bingo4.Timeline;
 import org.bingo4.Bingo4;
 import org.bingo4.MainMenuUI.Map.MapItem;
 import org.bingo4.MainMenuUI.Map.MapItems;
+import org.bingo4.Player.Cooldowns.PlayerCooldowns;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Player.Data.Scoreboards.GameBoard;
@@ -54,6 +55,7 @@ public abstract class Timeline {
     private final NetherManager netherManager;
     private final PeriodicChecks periodicChecks;
     private final HistoryKeeper historyKeeper;
+    private PlayerCooldowns playerCooldowns;
 
     private final int STARTING_MINUTES;
 
@@ -80,6 +82,7 @@ public abstract class Timeline {
         periodicChecks = new PeriodicChecks();
         netherManager = new NetherManager();
         historyKeeper = new HistoryKeeper();
+        playerCooldowns = new PlayerCooldowns();
 //        vaporizationChecks = new VaporizationChecks(this);
 //        soulShops = new SoulShops();
         bingoLockdown = new BingoLockdown();
@@ -108,6 +111,7 @@ public abstract class Timeline {
         mapItems = new MapItems();
         periodicChecks.stop();
         historyKeeper.clear();
+        playerCooldowns.shutdown();
         gameScoreThreshold = 0;
         getCampManager().clearCamps();
         secondsMode = false;
@@ -320,6 +324,10 @@ public abstract class Timeline {
 
     public HistoryKeeper getHistoryKeeper() {
         return historyKeeper;
+    }
+
+    public PlayerCooldowns getPlayerCooldowns() {
+        return playerCooldowns;
     }
 
     public void setMidbossInstance(List<CampInstance> midbossInstances) {
