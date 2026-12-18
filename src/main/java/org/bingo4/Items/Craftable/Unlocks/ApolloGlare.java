@@ -3,7 +3,7 @@
 //import org.bingo4.Items.Craftable.Craft;
 //import org.bingo4.Items.UnlockUtil;
 //import org.bingo4.Utility.TextUtil;
-//import org.bingo4.listeners.Combat.ShootsProjectiles;
+//import org.bingo4.Interfaces.ShootsProjectiles;
 //import net.kyori.adventure.text.Component;
 //import org.bukkit.Material;
 //import org.bukkit.NamespacedKey;

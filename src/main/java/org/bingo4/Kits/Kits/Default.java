@@ -1,6 +1,5 @@
-package org.bingo4.Kits.Heroes;
+package org.bingo4.Kits.Kits;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Kits.ArmorItem;
 import org.bingo4.Kits.KitItem;

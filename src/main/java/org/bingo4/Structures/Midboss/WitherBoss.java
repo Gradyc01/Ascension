@@ -18,13 +18,14 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.bingo4.Interfaces.Boss;
 import org.bingo4.Interfaces.RealmNMSMob;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Location;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 
-public class WitherBoss extends net.minecraft.world.entity.boss.wither.WitherBoss implements RealmNMSMob {
+public class WitherBoss extends net.minecraft.world.entity.boss.wither.WitherBoss implements RealmNMSMob, Boss {
     private static int REGEN_DELAY_SECONDS = 10;
     private static float REGEN_AMOUNT = 1.0F;
     private static int REGEN_INTERVAL_TICKS = 2;

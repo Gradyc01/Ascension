@@ -1,4 +1,4 @@
-package org.bingo4.listeners.Combat;
+package org.bingo4.Interfaces;
 
 import org.bingo4.Bingo4;
 import org.bingo4.Items.CustomItem;
@@ -20,7 +20,7 @@ import java.util.Map;
 public interface ShootsProjectiles {
     NamespacedKey key = new NamespacedKey(Bingo4.getInstance(), "projectiles");
     Map<String, ShootsProjectiles> projectiles = new HashMap<>();
-    void applyKey(EntityShootBowEvent event, ItemStack weapon);
+    boolean applyKey(EntityShootBowEvent event, ItemStack weapon);
     default void addProjectile(CustomItem customItem, ShootsProjectiles projectile) {
         projectiles.put(ItemComparison.itemParser(customItem.getResult()), projectile);
     }

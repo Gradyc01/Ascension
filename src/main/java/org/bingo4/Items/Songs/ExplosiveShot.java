@@ -1,0 +1,116 @@
+package org.bingo4.Items.Songs;
+
+import org.bingo4.Interfaces.AttackType;
+import org.bingo4.Interfaces.ItemClick;
+import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Utility.TextUtil;
+import org.bingo4.Interfaces.ShootsProjectiles;
+import org.bukkit.Location;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Monster;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+
+import static org.bingo4.Interfaces.AttackType.PROJECTILE;
+import static org.bingo4.Items.ItemList.DEFAULT_BOW;
+import static org.bingo4.Utility.ItemUtil.buildHead;
+import static org.bingo4.listeners.Combat.ProjectileAttacks.fixProjectileBug;
+
+public class ExplosiveShot extends Passive implements ShootsProjectiles, ItemClick {
+    public ExplosiveShot() {
+        super("Explosive Shot", "explosive_shot");
+        registerItem();
+        addProjectile(this, this);
+    }
+
+    @Override
+    protected void uponUse(PlayerData playerData, ItemStack item) {
+        Player player = playerData.getPlayer();
+        Location loc = player.getEyeLocation();
+        Projectile proj = (Projectile) loc.getWorld().spawnEntity(loc, EntityType.ARROW);
+        proj.setShooter(player);
+        proj.setVelocity(loc.getDirection().multiply(2.0));
+        ShootsProjectiles.applyProjectileKey(proj, item);
+        EntityShootBowEvent event = new EntityShootBowEvent(player, item, null, proj,
+                EquipmentSlot.HAND, 1, false);
+        event.callEvent();
+        fixProjectileBug(proj, player);
+
+        player.setCooldown(item, 5 * 10);
+    }
+
+    @Override
+    public void uponDamagingEntity(EntityDamageByEntityEvent event, PlayerData attacker, LivingEntity victim, AttackType attackType, boolean isPlayerVictim) {
+        if (isPlayerVictim && attackType.equals(PROJECTILE)) {
+            adjustCooldown(attacker, getCooldownTicks(attacker) / 3);
+        }
+    }
+
+    @Override
+    public void uponEntityDeath(EntityDeathEvent event, PlayerData playerData) {
+        if (event.getEntity() instanceof Monster) {
+            adjustCooldown(playerData, getCooldownTicks(playerData) / 10);
+        };
+    }
+
+    @Override
+    public int getCooldownTicks(PlayerData playerData) {
+        return 60 * 20;
+    }
+
+    @Override
+    protected ItemStack initResult() {
+        String base64 = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0" +
+        "L3RleHR1cmUvNzFiMGVjZWZlYzJhZDY4MTg5MTc4MjA4ZWEzYzkxZTVhNDdhZTk2NTY4ZWUzNzIwMjM3MTQwZGJlYzc2NTA1MCJ9fX0=";
+        ItemStack item = buildHead(base64, TextUtil.makeText(getDisplayName(), TextUtil.AQUA), new ArrayList<>());
+        generateUniqueModelNumber(item);
+        addCooldownGroup(item);
+        return item;
+    }
+
+    @Override
+    public boolean applyKey(EntityShootBowEvent event, ItemStack weapon) {
+        return false;
+    }
+
+    @Override
+    public double setProjectileComponent(EntityDamageByEntityEvent event, LivingEntity victim) {
+        return -1;
+    }
+
+    @Override
+    public boolean onHit(ProjectileHitEvent event) {
+        Location location = event.getEntity().getLocation();
+        location.getWorld().createExplosion(location, 2f);
+        event.getEntity().remove();
+        return true;
+    }
+
+    @Override
+    public ItemStack getItem() {
+        return DEFAULT_BOW.item().getResult();
+    }
+
+    @Override
+    public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
+        if (e.getAction().isLeftClick() && pD.getPlayerAbilities().tryUse(this)) {
+            uponUse(pD, getResult());
+        }
+        return false;
+    }
+
+    @Override
+    public void registerItem() {
+        addItem(getItem(), this);
+    }
+}

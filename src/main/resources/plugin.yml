@@ -28,6 +28,9 @@ commands:
   who:
     description: reveals the players and their teams
 
+  changeCooldown:
+    description: reveals the players and their teams
+    permission: ascension.settings
   placeCamp:
     description: reveals the players and their teams
     permission: ascension.settings

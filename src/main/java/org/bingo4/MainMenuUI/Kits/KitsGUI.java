@@ -2,7 +2,7 @@ package org.bingo4.MainMenuUI.Kits;
 
 import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Kits.GUIs.KitGUI;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerKits;
 import org.bingo4.Utility.TextUtil;
@@ -15,6 +15,7 @@ import java.util.Map;
 public class KitsGUI extends AscensionMenuGUI {
 
     private final Map<ItemStack, Kit> kitMap;
+    private static final int[] indices = {22, 21, 23, 31, 30, 32, 20, 24, 29, 33};
 
     public KitsGUI(PlayerData playerData) {
         super(playerData, 6, TextUtil.makeText("Songs of Legends", TextUtil.AQUA), true);
@@ -24,9 +25,10 @@ public class KitsGUI extends AscensionMenuGUI {
     private Map<ItemStack, Kit> renderKits(PlayerData playerData) {
         PlayerKits playerKits = playerData.getPlayerKits();
         Map<ItemStack, Kit> map = new HashMap<>();
+        int index = 0;
         for (Kit kit : playerKits.getKits()) {
             map.put(kit.getIcon(), kit);
-            inventory.setItem(19, kit.getIcon());
+            inventory.setItem(indices[index++], kit.getIcon());
         }
         return map;
     }

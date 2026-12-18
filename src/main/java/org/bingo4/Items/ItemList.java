@@ -1,10 +1,17 @@
 package org.bingo4.Items;
 
+import org.bingo4.Interfaces.AbilityDamageHandler;
 import org.bingo4.Items.Armor.*;
 import org.bingo4.Items.Craftable.Craft;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Items.Songs.Cornucopia;
+import org.bingo4.Items.Songs.DeusExMachina;
 import org.bingo4.Items.Songs.EveTemptation;
+import org.bingo4.Items.Songs.ExplosiveShot;
+import org.bingo4.Items.Songs.GroundPound;
+import org.bingo4.Items.Songs.IronVortex;
+import org.bingo4.Items.Songs.Repulsor;
+import org.bingo4.Items.Songs.Robinhood;
 import org.bingo4.Items.Uncraftable.Default.DefaultBow;
 import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
@@ -12,9 +19,6 @@ import org.bingo4.Items.Uncraftable.Default.DefaultTool;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
-import org.bingo4.Utility.TextUtil;
-
-import java.util.Map;
 
 public enum ItemList {
     LEATHER_HELMET(new LeatherHelmet()),
@@ -49,7 +53,13 @@ public enum ItemList {
     HADES_BOOK(new HadesBook()),
 
     CORNUCOPIA(new Cornucopia()),
-    EVE_TEMPTATION(new EveTemptation());
+    EVE_TEMPTATION(new EveTemptation()),
+    EXPLOSIVE_SHOT(new ExplosiveShot()),
+    REPULSOR(new Repulsor()),
+    ROBINHOOD(new Robinhood()),
+    GROUND_POUND(new GroundPound()),
+    IRON_VORTEX(new IronVortex()),
+    DEUS_EX_MACHINA(new DeusExMachina());
 
     private final CustomItem customItem;
     private final String key;
@@ -75,6 +85,13 @@ public enum ItemList {
             return ability;
         }
         throw new RuntimeException(String.format("%s is not a ability", customItem.getDisplayName()));
+    }
+
+    public AbilityDamageHandler damageHandler() {
+        if (customItem instanceof AbilityDamageHandler handler) {
+            return handler;
+        }
+        throw new RuntimeException(String.format("%s is not a AbilityDamageHandler", customItem.getDisplayName()));
     }
 
 

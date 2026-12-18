@@ -2,9 +2,8 @@ package org.bingo4.Kits.GUIs;
 
 import net.kyori.adventure.sound.Sound;
 import org.bingo4.Interfaces.AscensionMenuGUI;
-import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Kits.AbilityItem;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.MainMenuUI.Kits.KitsGUI;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerKits;
@@ -26,7 +25,7 @@ public class KitGUI extends AscensionMenuGUI {
     private final ItemStack editButton;
     private final Map<ItemStack, AbilityItem> abilityMap;
     private final Kit kit;
-    private static final int[] indices = {31, 30, 32, 29, 33, 28, 34};
+    private static final int[] indices = {31, 30, 32, 40, 39, 41, 29, 33, 38, 42};
 
     public KitGUI(PlayerData playerData, Kit kit) {
         super(playerData, 6, TextUtil.makeText(kit.getFullDisplayName(), TextUtil.AQUA), true);
@@ -34,7 +33,9 @@ public class KitGUI extends AscensionMenuGUI {
         this.selectButton = initSelectButton();
         this.editButton = initEditButton();
         inventory.setItem(13, kit.getIcon());
-        inventory.setItem(22, selectButton);
+        if (!playerData.getPlayerKits().getCurrentlySelectedKit().equals(kit)) {
+            inventory.setItem(22, selectButton);
+        }
         inventory.setItem(50, editButton);
         inventory.setItem(48, goBackItem());
         abilityMap = renderKit(playerData);

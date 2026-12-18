@@ -1,7 +1,7 @@
 package org.bingo4.Kits;
 
-import org.bingo4.Kits.Heroes.Default;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Default;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Player.Data.PlayerData;
 
 public enum KitList {

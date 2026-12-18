@@ -2,7 +2,7 @@ package org.bingo4.Kits.GUIs;
 
 import org.bingo4.Interfaces.AscensionGUI;
 import org.bingo4.Kits.ArmorItem;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Kits.KitItem;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.SoundUtil;
@@ -22,7 +22,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.Level;
 
 import static java.util.logging.Level.FINE;
 import static java.util.logging.Level.SEVERE;

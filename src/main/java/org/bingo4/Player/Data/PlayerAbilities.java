@@ -51,8 +51,8 @@ public class PlayerAbilities {
     private final Bingo4 plugin = Bingo4.getInstance();
 
     private final Map<Ability, AbilitySlot> abilities = new LinkedHashMap<>();
-    private record PendingCooldown(Ability ability, int remainingTicks) {}
-    private static final Comparator<PendingCooldown> SHORTEST_FIRST = Comparator.comparingInt(PendingCooldown::remainingTicks);
+    private record PendingCooldown(Ability ability, int remainingPercentage) {}
+    private static final Comparator<PendingCooldown> SHORTEST_FIRST = Comparator.comparingInt(PendingCooldown::remainingPercentage);
 
     /** Runtime state of one registered ability. */
     private static final class AbilitySlot {
@@ -271,8 +271,8 @@ public class PlayerAbilities {
 
         for (AbilitySlot slot : abilities.values()) {
             if (slot.charges > 0) continue;                       // already has a charge
-            int remaining = cooldowns.getRemainingTicks(playerData, slot.ability);
-            if (remaining > 0) pending.add(new PendingCooldown(slot.ability, remaining)); // -1 = no cooldown, 0 = done
+            double remaining = cooldowns.getCooldownPercentage(playerData, slot.ability);
+            if (remaining > 0) pending.add(new PendingCooldown(slot.ability, (int) remaining)); // -1 = no cooldown, 0 = done
         }
 
         pending.sort(SHORTEST_FIRST);

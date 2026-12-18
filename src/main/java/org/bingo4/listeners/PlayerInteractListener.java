@@ -1,5 +1,6 @@
 package org.bingo4.listeners;
 
+import io.papermc.paper.event.player.PlayerSwapWithEquipmentSlotEvent;
 import org.bingo4.Bingo4;
 import org.bingo4.General.Game.GameStates;
 import org.bingo4.Interfaces.AscensionBlockGUI;
@@ -38,12 +39,18 @@ public class PlayerInteractListener implements Listener {
 
         boolean blockHasInventory = blockHasInventory(e, pD);
         if (e.getItem() == null) return;
-        ItemClick itemClick = ItemClick.findClickItem(e.getItem());
-        if (itemClick != null && e.getItem().getType().isBlock()) e.setCancelled(true);
-        if (!blockHasInventory && (itemClick != null) && (pD != null) && !EntityInteractionCooldown.getInstance().isOnCooldown(p)) {
-            if (itemClick.uponClick(e, pD)) {
-                EntityInteractionCooldown.getInstance().setCooldownTimer(p);
-            };
+        Set<ItemClick> itemClicks = ItemClick.findClickItem(e.getItem());
+        if (itemClicks != null && !itemClicks.isEmpty() && e.getItem().getType().isBlock()) e.setCancelled(true);
+        if (!blockHasInventory && itemClicks != null && !itemClicks.isEmpty()
+                && (pD != null) && !EntityInteractionCooldown.getInstance().isOnCooldown(p)) {
+            boolean addCooldown = false;
+            for (ItemClick itemClick : itemClicks) {
+                if (itemClick.uponClick(e, pD) && !addCooldown) {
+                    EntityInteractionCooldown.getInstance().setCooldownTimer(p);
+                    addCooldown = true;
+                };
+            }
+
         }
     }
 
@@ -73,6 +80,11 @@ public class PlayerInteractListener implements Listener {
             EntityInteractionCooldown.getInstance().setCooldownTimer(e.getPlayer());
             return;
         }
+    }
+
+    @EventHandler
+    public void interactWithArmorSwap(PlayerSwapWithEquipmentSlotEvent event) {
+        event.setCancelled(true);
     }
 
 }

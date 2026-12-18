@@ -45,6 +45,7 @@ public class GameBoard extends Boards {
         editLine(board, 0, TextUtil.makeText("discord.gg/zAhJTXbFeB", TextUtil.YELLOW));
         update();
         updateTime();
+        updateCooldowns();
         bossBar.make();
     }
 

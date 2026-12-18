@@ -1,6 +1,7 @@
 package org.bingo4.listeners.Combat;
 
 import org.bingo4.Bingo4;
+import org.bingo4.Interfaces.ShootsProjectiles;
 import org.bingo4.Utility.ItemComparison;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -17,7 +18,6 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.projectiles.ProjectileSource;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Set;
 
@@ -44,8 +44,9 @@ public class ProjectileAttacks implements Listener {
         Projectile projectile = (Projectile) event.getProjectile();
         ShootsProjectiles customProjectile = ShootsProjectiles.getProjectile(weapon);
         if (customProjectile != null) {
-            ShootsProjectiles.applyProjectileKey(projectile, weapon);
-            customProjectile.applyKey(event, weapon);
+            if (customProjectile.applyKey(event, weapon)) {
+                ShootsProjectiles.applyProjectileKey(projectile, weapon);
+            };
         }
     }
 
@@ -58,7 +59,8 @@ public class ProjectileAttacks implements Listener {
         }
     }
 
-    private void fixProjectileBug(Projectile projectile, ProjectileSource source) {
+    public static void fixProjectileBug(Projectile projectile, ProjectileSource source) {
+        Bingo4 plugin = Bingo4.getInstance();
         if (source instanceof Player player && player.canSee(projectile)) {
             player.hideEntity(plugin, projectile);
             plugin.getServer().getScheduler()

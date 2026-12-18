@@ -9,8 +9,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+
 public interface ItemClick {
-    HashMap<String, ItemClick> items = new HashMap<>();
+    HashMap<String, Set<ItemClick>> items = new HashMap<>();
     /* Gets the item in the ItemClick*/
     ItemStack getItem();
     /* What happens when it is clicked
@@ -21,10 +24,13 @@ public interface ItemClick {
     void registerItem();
 
     default void addItem(ItemStack item, ItemClick itemClick) {
-        items.put(parser(item), itemClick);
+        String parsed = parser(item);
+        Set<ItemClick> itemClicks = items.getOrDefault(parsed, new HashSet<>());
+        itemClicks.add(itemClick);
+        items.put(parsed, itemClicks);
     }
 
-    static ItemClick findClickItem(ItemStack item) {
+    static Set<ItemClick> findClickItem(ItemStack item) {
         if (item == null) return null;
         return items.get(parser(item));
     }

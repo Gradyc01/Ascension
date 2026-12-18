@@ -1,5 +1,6 @@
 package org.bingo4.Player.Data;
 
+import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
 import org.bingo4.Items.Uncraftable.MainMenu;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
@@ -23,6 +24,7 @@ import static org.bingo4.Items.ItemList.CORNUCOPIA;
 import static org.bingo4.Items.ItemList.MINIMAP;
 import static org.bingo4.Items.ItemList.STARTING_ELYTRA;
 import static org.bukkit.attribute.Attribute.ARMOR;
+import static org.bukkit.attribute.Attribute.KNOCKBACK_RESISTANCE;
 import static org.bukkit.attribute.Attribute.MAX_HEALTH;
 
 public class PlayerData {
@@ -44,6 +46,7 @@ public class PlayerData {
     private final PlayerArmor playerArmor;
     private final PlayerKits playerKits;
     private final PlayerAbilities playerAbilities;
+    private final PlayerAttributes playerAttributes;
 
     private final List<PlayerDataObservers> observers;
 
@@ -62,6 +65,7 @@ public class PlayerData {
         playerArmor = new PlayerArmor(this);
         playerKits = new PlayerKits(this);
         playerAbilities = new PlayerAbilities(this);
+        playerAttributes = new PlayerAttributes(this);
         playerScoreboard = new PlayerScoreboard(this);
 
         initPlayerState();
@@ -72,7 +76,8 @@ public class PlayerData {
                 playerScoreboard,
                 playerInventoryTracker,
                 playerMapData,
-                playerArmor
+                playerArmor,
+                playerAttributes
         ));
     }
 
@@ -88,10 +93,10 @@ public class PlayerData {
     /*Re-initializes the Player after they re-login*/
     public void reInitPlayer(Player player) {
         this.player = player;
+        configurePlayerUponJoiningServer(player);
         for (PlayerDataObservers observer : observers) {
             observer.updatePlayer();
         }
-        configurePlayerUponJoiningServer(player);
         PlayerDeath.getInstance().playerDied(this);
     }
 
@@ -103,6 +108,7 @@ public class PlayerData {
         player.getAttribute(Attribute.WAYPOINT_RECEIVE_RANGE).setBaseValue(MapTransmitRange.FARTHEST.getTransmitRange() * 2);
         removeAllAttributeModifiers(ARMOR);
         removeAllAttributeModifiers(MAX_HEALTH);
+        playerAttributes.clear();
         freezePlayer(false);
         clearInventoryAndEffects();
         addLobbyPotionEffects();
@@ -119,6 +125,7 @@ public class PlayerData {
     /*Resets the Player so that it can begin a new Game*/
     public void resetBeforeStartGame() {
         PlayerInventory inv = player.getInventory();
+        playerAttributes.clear();
         playerArmor.clear();
         inv.clear();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
@@ -146,6 +153,12 @@ public class PlayerData {
     }
 
     public void configurePlayerUponJoiningServer(Player player) {
+        player.activeBossBars().forEach(bossBar -> {
+            Audience.audience(player).hideBossBar(bossBar);
+        });
+        removeAllAttributeModifiers(ARMOR);
+        removeAllAttributeModifiers(MAX_HEALTH);
+        removeAllAttributeModifiers(KNOCKBACK_RESISTANCE);
         player.setSaturatedRegenRate(80);
     }
 
@@ -163,7 +176,7 @@ public class PlayerData {
     private void addPlayerPotionEffect(PotionEffectType effect, double minutes, int amplifier) {
         player.addPotionEffect(new PotionEffect(effect, (int) (minutes * 60 * 20), amplifier, false, false));
     }
-    
+
     private void clearInventoryAndEffects() {
         playerArmor.clear();
         player.getInventory().clear();
@@ -232,6 +245,10 @@ public class PlayerData {
 
     public PlayerAbilities getPlayerAbilities() {
         return playerAbilities;
+    }
+
+    public PlayerAttributes getPlayerAttributes() {
+        return playerAttributes;
     }
 
     public int getPlayerState() {

@@ -63,6 +63,6 @@ public class EveTemptation extends Passive {
     public void uponEntityDeath(EntityDeathEvent event, PlayerData playerData) {
         LivingEntity entity = event.getEntity();
         int amount = (entity instanceof Monster) ? 10 : 5;
-        adjustCooldown(playerData, -amount);
+        adjustCooldown(playerData, amount);
     }
 }

@@ -3,7 +3,7 @@ package org.bingo4.Kits.GUIs;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Items.Songs.Ability;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.event.inventory.InventoryClickEvent;

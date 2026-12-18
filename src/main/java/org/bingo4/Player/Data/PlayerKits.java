@@ -1,8 +1,10 @@
 package org.bingo4.Player.Data;
 
 import com.google.gson.JsonObject;
-import org.bingo4.Kits.Heroes.Default;
-import org.bingo4.Kits.Heroes.Kit;
+import org.bingo4.Kits.Kits.Artemis;
+import org.bingo4.Kits.Kits.Barbarian;
+import org.bingo4.Kits.Kits.Default;
+import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Persistence.JsonSection;
 import org.bingo4.Utility.TextUtil;
 
@@ -42,7 +44,7 @@ public class PlayerKits implements JsonSection {
 
     private static List<Kit> getKitsForPlayer(PlayerData playerData) {
         return new ArrayList<>(List.of(
-                new Default(playerData)
+                new Default(playerData), new Artemis(playerData), new Barbarian(playerData)
         ));
     }
 

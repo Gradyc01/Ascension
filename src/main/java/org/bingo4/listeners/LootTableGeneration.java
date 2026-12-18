@@ -13,7 +13,9 @@ import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
@@ -76,6 +78,14 @@ public class LootTableGeneration implements Listener {
     @EventHandler
     public void onBlockExplode(EntityExplodeEvent event) {
         TextUtil.debugText(String.format("Entity %s exploded!", event.getEntity().getName()));
+        List<Block> blocks = event.blockList();
+        for (Block block : new ArrayList<>(blocks)) {
+            if (block.hasMetadata("UNBREAKABLE")) blocks.remove(block);
+        }
+    }
+
+    @EventHandler
+    public void onBlockExplode(BlockExplodeEvent event) {
         List<Block> blocks = event.blockList();
         for (Block block : new ArrayList<>(blocks)) {
             if (block.hasMetadata("UNBREAKABLE")) blocks.remove(block);

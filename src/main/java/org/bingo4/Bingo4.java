@@ -122,7 +122,7 @@ public final class Bingo4 extends JavaPlugin {
         registerCommand(new QueueCommand(), "queue");
         registerCommand(new printWorldInformation(), "printWorldInfo");
         registerCommand(new SetSetting(), "settings");
-//        registerCommand(new Backpack(), "bp");
+        registerCommand(new changeCooldown(), "changeCooldown");
         registerCommand(new CraftCommand(), "craft");
         registerCommand(new TravelWorlds(), "travel");
         registerCommand(new placeCamp(), "placeCamp");
