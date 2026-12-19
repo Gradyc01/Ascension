@@ -79,6 +79,10 @@ public class TextUtil {
         return str;
     }
 
+    public static Component emptyText() {
+        return makeText("");
+    }
+
     public static void broadcastTitle(Title title) {
         broadcastTitle(title, new ArrayList<>(Bukkit.getOnlinePlayers()));
     }
@@ -236,6 +240,149 @@ public class TextUtil {
             return String.format("%d:%02d:%02d", hours, minutes, seconds);
         } else {
             return String.format("%02d:%02d", minutes, seconds);
+        }
+    }
+
+    public static List<Component> parseLore(String text, List<TextColor> colors) {
+        return parseLore(text, 40, colors.toArray(new TextColor[0]));
+    }
+
+    public static List<Component> parseLore(String text, TextColor... colors) {
+        return parseLore(text, 40, colors);
+    }
+
+    /**
+     * Parses a string into wrapped lore lines.
+     *
+     * Supported markup:
+     *   <b> ... </b>   bold
+     *   <i> ... </i>   italic
+     *   %c             switches to the next color in the colors array (in order)
+     *   \n             forced line break
+     *
+     * Color stays active until the next %c. If there are more %c than colors,
+     * extra ones reset to DEFAULT_LORE_COLOR. Tags don't count toward width.
+     * Words are never split; a word longer than maxWidth gets its own line.
+     *
+     * @param text     the markup string
+     * @param maxWidth max visible characters per line
+     * @param colors   colors consumed in order by each %c
+     */
+    public static List<Component> parseLore(String text, int maxWidth, TextColor... colors) {
+        LoreBuilder builder = new LoreBuilder(maxWidth);
+        int colorIndex = 0;
+
+        for (int i = 0; i < text.length(); ) {
+            if (text.startsWith("<b>", i)) {
+                builder.setBold(true);
+                i += 3;
+            } else if (text.startsWith("</b>", i)) {
+                builder.setBold(false);
+                i += 4;
+            } else if (text.startsWith("<\\b>", i)) { // tolerate the <\b> spelling
+                builder.setBold(false);
+                i += 4;
+            } else if (text.startsWith("<i>", i)) {
+                builder.setItalic(true);
+                i += 3;
+            } else if (text.startsWith("</i>", i)) {
+                builder.setItalic(false);
+                i += 4;
+            } else if (text.startsWith("<\\i>", i)) {
+                builder.setItalic(false);
+                i += 4;
+            } else if (text.startsWith("%c", i)) {
+                builder.setColor(colorIndex < colors.length ? colors[colorIndex++] : DARK_PURPLE);
+                i += 2;
+            } else {
+                char c = text.charAt(i);
+                if (c == '\n') {
+                    builder.forceNewLine();
+                } else if (c == ' ') {
+                    builder.endWord();
+                } else {
+                    builder.append(c);
+                }
+                i++;
+            }
+        }
+        return builder.finish();
+    }
+
+    private record LorePiece(String text, boolean bold, boolean italic, TextColor color) {
+        Component toComponent() {
+            return Component.text(text, color)
+                    .decoration(TextDecoration.BOLD, bold)
+                    .decoration(TextDecoration.ITALIC, italic);
+        }
+    }
+
+    private static class LoreBuilder {
+        private final int maxWidth;
+        private final List<Component> lines = new ArrayList<>();
+        private final List<LorePiece> line = new ArrayList<>();
+        private final List<LorePiece> word = new ArrayList<>();
+        private final StringBuilder buf = new StringBuilder();
+        private int lineLen = 0;
+        private int wordLen = 0;
+
+        private boolean bold = false;
+        private boolean italic = false;
+        private TextColor color = DARK_PURPLE;
+
+        LoreBuilder(int maxWidth) {
+            this.maxWidth = maxWidth;
+        }
+
+        void setBold(boolean value)       { flushBuf(); bold = value; }
+        void setItalic(boolean value)     { flushBuf(); italic = value; }
+        void setColor(TextColor value)    { flushBuf(); color = value; }
+        void append(char c)               { buf.append(c); }
+
+        private void flushBuf() {
+            if (buf.isEmpty()) return;
+            word.add(new LorePiece(buf.toString(), bold, italic, color));
+            wordLen += buf.length();
+            buf.setLength(0);
+        }
+
+        void endWord() {
+            flushBuf();
+            if (word.isEmpty()) return;
+
+            if (lineLen > 0) {
+                if (lineLen + 1 + wordLen > maxWidth) {
+                    newLine();
+                } else {
+                    line.add(new LorePiece(" ", bold, italic, color));
+                    lineLen++;
+                }
+            }
+            line.addAll(word);
+            lineLen += wordLen;
+            word.clear();
+            wordLen = 0;
+        }
+
+        void forceNewLine() {
+            endWord();
+            newLine();
+        }
+
+        private void newLine() {
+            Component out = Component.empty().decoration(TextDecoration.ITALIC, false);
+            for (LorePiece piece : line) {
+                out = out.append(piece.toComponent());
+            }
+            lines.add(out);
+            line.clear();
+            lineLen = 0;
+        }
+
+        List<Component> finish() {
+            endWord();
+            if (!line.isEmpty()) newLine();
+            return lines;
         }
     }
 

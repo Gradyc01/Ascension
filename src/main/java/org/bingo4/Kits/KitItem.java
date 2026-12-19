@@ -29,7 +29,7 @@ public class KitItem {
     }
 
     public ItemStack getItem() {
-        return item;
+        return item.clone();
     }
 
     public String getItemKey() {

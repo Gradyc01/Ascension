@@ -1,8 +1,6 @@
 package org.bingo4.Items.Songs;
 
-import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
-import org.bingo4.Bingo4;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Location;
@@ -14,17 +12,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.inventory.meta.components.FoodComponent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import static net.kyori.adventure.sound.Sound.Source.MASTER;
-import static net.kyori.adventure.sound.Sound.sound;
-import static org.bukkit.Sound.ENTITY_PLAYER_BURP;
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
+import static org.bingo4.Utility.TextUtil.AQUA;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.WHITE;
+import static org.bingo4.Utility.TextUtil.parseLore;
 
 public class MinerBlessing extends Active {
     public MinerBlessing() {
@@ -66,5 +62,20 @@ public class MinerBlessing extends Active {
     @Override
     public int getCooldownTicks(PlayerData playerData) {
         return 15 * 20;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("A miner's dream");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(RIGHT_CLICK, "Launches TNT");
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(15, Map.of());
     }
 }

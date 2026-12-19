@@ -1,5 +1,6 @@
 package org.bingo4.Items.Songs;
 
+import net.kyori.adventure.text.Component;
 import org.bingo4.Effects.GroundPoundEffects;
 import org.bingo4.Interfaces.AbilityDamageHandler;
 import org.bingo4.Player.Data.PlayerData;
@@ -8,6 +9,14 @@ import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.WHITE;
+import static org.bingo4.Utility.TextUtil.parseLore;
 
 public class GroundPound extends Active implements AbilityDamageHandler {
     public GroundPound() {
@@ -44,5 +53,20 @@ public class GroundPound extends Active implements AbilityDamageHandler {
             return 8;
         }
         return 12;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("Shock the ground");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(RIGHT_CLICK, "pull the ground in front of you, slamming it into your opponents.");
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(12, Map.of());
     }
 }

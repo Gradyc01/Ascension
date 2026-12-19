@@ -12,6 +12,8 @@ import org.bukkit.inventory.ItemStack;
 import java.util.HashMap;
 import java.util.Map;
 
+import static io.papermc.paper.datacomponent.DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE;
+
 public class KitsGUI extends AscensionMenuGUI {
 
     private final Map<ItemStack, Kit> kitMap;
@@ -27,8 +29,12 @@ public class KitsGUI extends AscensionMenuGUI {
         Map<ItemStack, Kit> map = new HashMap<>();
         int index = 0;
         for (Kit kit : playerKits.getKits()) {
-            map.put(kit.getIcon(), kit);
-            inventory.setItem(indices[index++], kit.getIcon());
+            ItemStack icon = kit.getIcon();
+            if (playerKits.getCurrentlySelectedKit().equals(kit)) {
+                icon.setData(ENCHANTMENT_GLINT_OVERRIDE, true);
+            }
+            map.put(icon, kit);
+            inventory.setItem(indices[index++], icon);
         }
         return map;
     }

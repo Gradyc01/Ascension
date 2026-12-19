@@ -1,6 +1,7 @@
 package org.bingo4.Items.Songs;
 
 import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.Component;
 import org.bingo4.Bingo4;
 import org.bingo4.Effects.RobinhoodTimeline;
 import org.bingo4.Interfaces.AttackType;
@@ -26,14 +27,18 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static net.kyori.adventure.sound.Sound.Source.MASTER;
 import static net.kyori.adventure.sound.Sound.sound;
 import static org.bingo4.Interfaces.AttackType.PROJECTILE;
+import static org.bingo4.Items.ItemKeyWord.CROUCH;
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Utility.ItemUtil.buildHead;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bukkit.Sound.ENTITY_BLAZE_AMBIENT;
 import static org.bukkit.Sound.ENTITY_BLAZE_SHOOT;
 
@@ -72,6 +77,25 @@ public class Robinhood extends Active implements ShootsProjectiles {
     @Override
     public int getCooldownTicks(PlayerData playerData) {
         return 240 * 20;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("One with the quiver");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(RIGHT_CLICK, "your next fully charged arrow will instantly kill anything " +
+                "except Bosses");
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(240, Map.of(
+                "Projectile Attack Player", "+3%",
+                "Killing Mobs", "+1%"
+        ));
     }
 
     @Override

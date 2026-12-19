@@ -18,7 +18,7 @@ public class LobbyBoard extends Boards {
     public void makeBoard() {
         blankBoard(board, 0, 14);
 
-        editLine(board, 14, TextUtil.makeText("  Game Type:", TextUtil.GOLD, true, false));
+        editLine(board, 13, TextUtil.makeText("  Game Type:", TextUtil.GOLD, true, false));
 
 
         editLine(board, 4, TextUtil.makeText( "  Your Team", TextUtil.GREEN, true, false));
@@ -31,7 +31,7 @@ public class LobbyBoard extends Boards {
     @Override
     public void update() {
         String name = Bingo4.getInstance().getSettingsUI().getSettings().getName();
-        editLine(board, 13, TextUtil.makeText("      " + name, TextUtil.YELLOW));
+        editLine(board, 12, TextUtil.makeText("      " + name, TextUtil.YELLOW));
         displayQueueTime();
         editLine(board, 7, TextUtil.makeText("  Selected: ", TextUtil.GOLD, true, false));
         editLine(board, 6, TextUtil.makeText("      " + getPlayerData().getPlayerKits().getCurrentlySelectedKit().getDisplayName(), TextUtil.YELLOW));
@@ -52,8 +52,8 @@ public class LobbyBoard extends Boards {
             editLine(board, 9, TextUtil.makeText("    " + playerNumbers.getLeft() + "/" + playerNumbers.getRight() + " Ready" , TextUtil.GREEN));
 
         } else {
-            editLine(board, 11, TextUtil.makeText("To add players to ", TextUtil.WHITE));
-            editLine(board, 10, TextUtil.makeText(" your party use", TextUtil.WHITE));
+            editLine(board, 10, TextUtil.makeText("To add players use ", TextUtil.WHITE));
+//            editLine(board, 10, TextUtil.makeText(" your party use", TextUtil.WHITE));
             Component commandPart1 = TextUtil.makeText("/party invite ", TextUtil.WHITE);
             Component commandPart2 = TextUtil.makeText("<name>", TextUtil.YELLOW);
             editLine(board, 9, commandPart1.append(commandPart2));

@@ -1,6 +1,9 @@
 package org.bingo4.Kits.GUIs;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bingo4.Interfaces.AscensionGUI;
+import org.bingo4.Items.Songs.Ability;
+import org.bingo4.Kits.AbilityItem;
 import org.bingo4.Kits.ArmorItem;
 import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Kits.KitItem;
@@ -8,6 +11,7 @@ import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
+import org.bukkit.craftbukkit.inventory.CraftItemMetas;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -75,8 +79,14 @@ public class EditKitGUI extends AscensionGUI {
                         "placed in the same slot %s", kitItem.getItemKey(), slotNumber), WARNING);
                 slotNumber = findFirstFreeSlot();
             }
-            inventory.setItem(slotNumber, kitItem.getItem());
-            map.put(kitItem.getItem(), kitItem);
+
+            ItemStack item = kitItem.getItem();
+            if (kitItem instanceof AbilityItem abilityItem) {
+                item.setData(DataComponentTypes.CUSTOM_NAME, TextUtil.makeText(TextUtil.getItemNameString(item), TextUtil.GRAY)
+                        .append(TextUtil.makeText(" " + abilityItem.getAbilityName(), TextUtil.AQUA)));
+            }
+            inventory.setItem(slotNumber, item);
+            map.put(item, kitItem);
         }
         return map;
     }

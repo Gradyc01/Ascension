@@ -1,5 +1,6 @@
 package org.bingo4.Items.Songs;
 
+import net.kyori.adventure.text.Component;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Location;
@@ -11,6 +12,16 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.bingo4.Items.ItemKeyWord.PLACING;
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
+import static org.bingo4.Utility.TextUtil.AQUA;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.WHITE;
+import static org.bingo4.Utility.TextUtil.parseLore;
 
 public class InstantBoomTNT extends Active {
 
@@ -24,7 +35,7 @@ public class InstantBoomTNT extends Active {
     private static final double MIN_FALLOFF = 0.35;     // players at the edge still get launched a bit
 
     public InstantBoomTNT() {
-        super("Instant Boom TNT", "instant_boom_tnt", 1);
+        super("Instant Boom TNT", "instant_boom_tnt", 3);
     }
 
     @Override
@@ -41,6 +52,7 @@ public class InstantBoomTNT extends Active {
     @Override
     protected void uponUse(PlayerData playerData, ItemStack item) {
         Player player = playerData.getPlayer();
+        player.setCooldown(item, 15 * 20);
     }
 
     private void spawnExplosive(PlayerInteractEvent e, Location loc) {
@@ -89,6 +101,22 @@ public class InstantBoomTNT extends Active {
 
     @Override
     public int getCooldownTicks(PlayerData playerData) {
-        return 15 * 20;
+        return 30 * 20;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("Instant Boom");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(PLACING, "instantly ignite the TNT giving users affect massive %cknockback",
+                WHITE);
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(30, Map.of());
     }
 }

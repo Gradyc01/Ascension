@@ -5,6 +5,7 @@ import org.bingo4.Interfaces.AscensionMenuGUI;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
@@ -64,6 +65,7 @@ public class SelectAbilityGUI extends AscensionMenuGUI {
             Ability ability = abilityMap.get(item);
             kit.setSelectedAbilities(abilityNumber, ability);
             new KitGUI(playerData, kit);
+            SoundUtil.playHighPitchPling(player);
         }
     }
 }

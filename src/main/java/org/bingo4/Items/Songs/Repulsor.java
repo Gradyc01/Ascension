@@ -23,9 +23,13 @@ import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.util.Vector;
 
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
 import static org.bingo4.Interfaces.AttackType.PROJECTILE;
+import static org.bingo4.Items.ItemKeyWord.CROUCH;
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bukkit.Material.IRON_BOOTS;
 
 public class Repulsor extends Passive implements SneakActivated {
@@ -106,24 +110,43 @@ public class Repulsor extends Passive implements SneakActivated {
     @Override
     public void uponDamagingEntity(EntityDamageByEntityEvent event, PlayerData attacker, LivingEntity victim, AttackType attackType, boolean isPlayerVictim) {
         if (isPlayerVictim) {
-            adjustCooldown(attacker, getCooldownTicks(attacker) / 3);
+            adjustCooldownByPercentageToTotal(attacker, 20);
         }
     }
 
     @Override
     public void uponBeingDamagedByEntity(EntityDamageByEntityEvent event, PlayerData victim, LivingEntity attacker, AttackType attackType, boolean isPlayerAttacker) {
         if (isPlayerAttacker) {
-            adjustCooldown(victim, getCooldownTicks(victim) / 5);
+            adjustCooldownByPercentageToTotal(victim, 10);
         }
     }
 
     @Override
     public void uponEntityDeath(EntityDeathEvent event, PlayerData playerData) {
-        adjustCooldown(playerData, getCooldownTicks(playerData) / 6);
+        adjustCooldownByPercentageToTotal(playerData, 8);
     }
 
     @Override
     public boolean progressesWithTime() {
         return false;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("GET AWAY FROM ME!!!");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(CROUCH, "Knockbacks all players in front of you");
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(-1, Map.of(
+                "Attacking Player", "+20%",
+                "Attacked By Player", "+10%",
+                "Killing Mobs & Animals", "+8%"
+        ));
     }
 }

@@ -73,7 +73,7 @@ public class Anarchist extends Kit {
 
     @Override
     protected Material initIcon() {
-        return Material.BOW;
+        return Material.FIRE_CHARGE;
     }
 
     @Override

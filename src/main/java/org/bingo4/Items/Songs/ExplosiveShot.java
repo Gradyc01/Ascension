@@ -1,7 +1,9 @@
 package org.bingo4.Items.Songs;
 
+import net.kyori.adventure.text.Component;
 import org.bingo4.Interfaces.AttackType;
 import org.bingo4.Interfaces.ItemClick;
+import org.bingo4.Items.ItemKeyWord;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bingo4.Interfaces.ShootsProjectiles;
@@ -20,10 +22,17 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static org.bingo4.Interfaces.AttackType.PROJECTILE;
+import static org.bingo4.Items.ItemKeyWord.CHARGED;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Utility.ItemUtil.buildHead;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.GOLD;
+import static org.bingo4.Utility.TextUtil.WHITE;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bingo4.listeners.Combat.ProjectileAttacks.fixProjectileBug;
 
 public class ExplosiveShot extends Passive implements ShootsProjectiles, ItemClick {
@@ -112,5 +121,24 @@ public class ExplosiveShot extends Passive implements ShootsProjectiles, ItemCli
     @Override
     public void registerItem() {
         addItem(getItem(), this);
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("Boom");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(CHARGED, "%c Left Click%c your bow to shoot a explosive arrow",
+                WHITE, DARK_PURPLE);
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(60, Map.of(
+                "Projectile Attack Player", "+33%",
+                "Killing Mob", "+10%"
+        ));
     }
 }

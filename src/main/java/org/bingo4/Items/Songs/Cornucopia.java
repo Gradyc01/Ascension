@@ -14,9 +14,14 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static net.kyori.adventure.sound.Sound.Source.MASTER;
 import static net.kyori.adventure.sound.Sound.sound;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.GOLD;
+import static org.bingo4.Utility.TextUtil.YELLOW;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bukkit.Sound.ENTITY_PLAYER_BURP;
 
 public class Cornucopia extends Active {
@@ -33,7 +38,7 @@ public class Cornucopia extends Active {
         foodComponent.setNutrition(0);
         meta.setFood(foodComponent);
         List<Component> lore = new ArrayList<>(
-                List.of(TextUtil.makeText("  Regeneration I (00:15)", TextUtil.DARK_PURPLE))
+                List.of(TextUtil.makeText("  Regeneration I (00:15)", DARK_PURPLE))
         );
         meta.lore(lore);
         meta.setEnchantmentGlintOverride(true);
@@ -56,5 +61,22 @@ public class Cornucopia extends Active {
     @Override
     public int getCooldownTicks(PlayerData playerData) {
         return 45 * 20;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("  Regeneration I (00:15)\n" +
+                "  Saturation I (00:05)");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return parseLore("Upon %c [Right Click] %c gain Regeneration I"
+                + " for 15 seconds and Saturation I for 5 seconds", GOLD, DARK_PURPLE);
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(45, Map.of());
     }
 }

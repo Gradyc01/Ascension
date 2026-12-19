@@ -1,6 +1,7 @@
 package org.bingo4.Items.Songs;
 
 import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 import org.bingo4.Effects.UnreleasedOrdnanceEffects;
@@ -25,11 +26,14 @@ import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import static org.bingo4.Interfaces.AttackType.PROJECTILE;
+import static org.bingo4.Interfaces.AttackType.EXPLOSION;
+import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
 import static org.bingo4.Utility.ItemUtil.buildHead;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bukkit.Sound.ENTITY_BLAZE_SHOOT;
 
 public class UnreleasedOrdnance extends Active implements ShootsProjectiles {
@@ -59,15 +63,15 @@ public class UnreleasedOrdnance extends Active implements ShootsProjectiles {
 
     @Override
     public void uponDamagingEntity(EntityDamageByEntityEvent event, PlayerData attacker, LivingEntity victim, AttackType attackType, boolean isPlayerVictim) {
-        if (isPlayerVictim && attackType.equals(PROJECTILE)) {
-            adjustCooldown(attacker, getCooldownTicks(attacker) / 33);
+        if (isPlayerVictim) {
+            adjustCooldownByPercentageToTotal(attacker, attackType.equals(EXPLOSION) ? 10 : 5);
         }
     }
 
     @Override
     public void uponEntityDeath(EntityDeathEvent event, PlayerData playerData) {
         if (event.getEntity() instanceof Monster) {
-            adjustCooldown(playerData, getCooldownTicks(playerData) / 100);
+            adjustCooldownByPercentageToTotal(playerData, 1);
         };
     }
 
@@ -97,6 +101,26 @@ public class UnreleasedOrdnance extends Active implements ShootsProjectiles {
             }
         }
         return false;
+    }
+
+    @Override
+    public List<Component> getStoryLore() {
+        return parseLore("Can't hold it back anymore");
+    }
+
+    @Override
+    public List<Component> getUsageLore() {
+        return generateUsageLore(RIGHT_CLICK, "get given a bow that charges up. When fully charged " +
+                "the next fully charged bow shot will shoot a fireball destroying everything");
+    }
+
+    @Override
+    public List<Component> getChargingLore() {
+        return generateChargeLore(240, Map.of(
+                "Explosion Attack Player", "+10%",
+                "Attacking Player", "+5%",
+                "Killing Mobs", "+1%"
+        ));
     }
 
     private void shootProjectile(EntityShootBowEvent event, UnreleasedOrdnanceEffects effects, Player player) {
