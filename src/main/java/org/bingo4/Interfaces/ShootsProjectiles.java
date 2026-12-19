@@ -25,6 +25,10 @@ public interface ShootsProjectiles {
         projectiles.put(ItemComparison.itemParser(customItem.getResult()), projectile);
     }
 
+    default void addProjectile(ItemStack item, ShootsProjectiles projectile) {
+        projectiles.put(ItemComparison.itemParser(item), projectile);
+    }
+
     /*Sets any projectile component that needs to be set.
     Returns the new damage value of the event, -1 if not want it to change*/
     double setProjectileComponent(EntityDamageByEntityEvent event, LivingEntity victim);

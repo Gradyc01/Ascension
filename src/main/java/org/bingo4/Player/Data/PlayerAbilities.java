@@ -139,7 +139,7 @@ public class PlayerAbilities {
      * cooldown is started if needed and the item is updated (becoming the "on cooldown"
      * item when it was the last charge).
      */
-    public boolean tryUse(Ability ability, ItemStack item) {
+    public boolean tryUse(Ability ability, ItemStack item, boolean syncItem) {
         AbilitySlot slot = abilities.get(ability);
         if (slot == null) return false;
         if (!slot.id.equals(getAbilityId(item))) return false; // someone else's / unregistered item
@@ -148,7 +148,9 @@ public class PlayerAbilities {
 
         slot.charges--;
         checkCooldown(slot);
-        syncItem(slot);
+        if (syncItem) {
+            syncItem(slot);
+        }
         return true;
     }
 
@@ -157,7 +159,7 @@ public class PlayerAbilities {
         AbilitySlot slot = abilities.get(ability);
         if (slot == null) return false;
 
-        return tryUse(ability, playerData.getPlayer().getInventory().getItem(slot.inventorySlot));
+        return tryUse(ability, playerData.getPlayer().getInventory().getItem(slot.inventorySlot),true);
     }
 
     // ------------------------------------------------------------------
@@ -223,6 +225,13 @@ public class PlayerAbilities {
 
     public boolean hasAbility(Ability ability) {
         return abilities.containsKey(ability);
+    }
+
+    public int getPlayerInventorySlotNum(Ability ability) {
+        if (hasAbility(ability)) {
+            return abilities.get(ability).inventorySlot;
+        }
+        return -1;
     }
 
     public Set<Ability> getRegisteredAbilities() {

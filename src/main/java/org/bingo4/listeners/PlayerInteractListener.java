@@ -10,6 +10,7 @@ import org.bingo4.Interfaces.ItemClick;
 import org.bingo4.Player.Cooldowns.EntityInteractionCooldown;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
+import org.bingo4.Utility.TextUtil;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -45,6 +46,7 @@ public class PlayerInteractListener implements Listener {
                 && (pD != null) && !EntityInteractionCooldown.getInstance().isOnCooldown(p)) {
             boolean addCooldown = false;
             for (ItemClick itemClick : itemClicks) {
+                TextUtil.debugText(TextUtil.getItemNameString(itemClick.getItem()));
                 if (itemClick.uponClick(e, pD) && !addCooldown) {
                     EntityInteractionCooldown.getInstance().setCooldownTimer(p);
                     addCooldown = true;

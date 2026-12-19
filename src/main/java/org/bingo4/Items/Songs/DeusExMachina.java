@@ -24,7 +24,7 @@ public class DeusExMachina extends Ability implements ConsumableHandler {
 
     @Override
     public boolean uponEat(PlayerItemConsumeEvent event, ItemStack item, PlayerData pD) {
-        if (!pD.getPlayerAbilities().tryUse(this, item)) return false;
+        if (!pD.getPlayerAbilities().tryUse(this, item, true)) return false;
         uponUse(pD, item);
         return true;
     }

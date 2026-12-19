@@ -9,9 +9,12 @@ import org.bingo4.Items.Songs.DeusExMachina;
 import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Songs.ExplosiveShot;
 import org.bingo4.Items.Songs.GroundPound;
+import org.bingo4.Items.Songs.InstantBoomTNT;
 import org.bingo4.Items.Songs.IronVortex;
+import org.bingo4.Items.Songs.MinerBlessing;
 import org.bingo4.Items.Songs.Repulsor;
 import org.bingo4.Items.Songs.Robinhood;
+import org.bingo4.Items.Songs.UnreleasedOrdnance;
 import org.bingo4.Items.Uncraftable.Default.DefaultBow;
 import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
@@ -59,7 +62,10 @@ public enum ItemList {
     ROBINHOOD(new Robinhood()),
     GROUND_POUND(new GroundPound()),
     IRON_VORTEX(new IronVortex()),
-    DEUS_EX_MACHINA(new DeusExMachina());
+    DEUS_EX_MACHINA(new DeusExMachina()),
+    MINER_BLESSING(new MinerBlessing()),
+    INSTANT_BOOM_TNT(new InstantBoomTNT()),
+    UNRELEASED_ORDNANCE(new UnreleasedOrdnance());
 
     private final CustomItem customItem;
     private final String key;

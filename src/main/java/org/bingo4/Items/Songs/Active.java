@@ -23,7 +23,7 @@ public abstract class Active extends Ability implements ItemClick {
         if (!e.getAction().isRightClick()) return false;
         // PlayerAbilities validates ownership + charges, spends the charge, starts the
         // recharge cooldown and updates the item.
-        if (!pD.getPlayerAbilities().tryUse(this, item)) return false;
+        if (!pD.getPlayerAbilities().tryUse(this, item, true)) return false;
         uponUse(pD, item);
         return true;
     }

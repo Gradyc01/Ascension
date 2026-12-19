@@ -5,7 +5,6 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.bingo4.General.Game.GameLauncher;
 import org.bingo4.General.Game.GameSequences;
 import org.bingo4.Items.Craftable.Unlocks.AdvancedQuickPick;
-import org.bingo4.Items.Songs.Cornucopia;
 import org.bingo4.Items.Craftable.Unlocks.DragonArmor;
 import org.bingo4.Items.Craftable.Unlocks.DragonSword;
 import org.bingo4.Items.Craftable.Unlocks.Exodus;
@@ -14,7 +13,6 @@ import org.bingo4.Items.Craftable.Unlocks.HermesBoots;
 import org.bingo4.Items.Craftable.Unlocks.HideOfLeviathan;
 import org.bingo4.Items.Craftable.Unlocks.KingsRod;
 import org.bingo4.Items.Craftable.Unlocks.MakeshiftSkull;
-import org.bingo4.Items.Craftable.Unlocks.MinerBlessing;
 import org.bingo4.Items.Craftable.Unlocks.Nectar;
 import org.bingo4.Items.Craftable.Unlocks.Panacea;
 import org.bingo4.Items.Craftable.Unlocks.Resurrection;
@@ -231,7 +229,6 @@ public class GiveBrawlItems extends GameSequences {
 //                new ImmutablePair<>(Poseidon.getInstance().getResult(), 11),
                 new ImmutablePair<>(Mace.getInstance().getResult(), 10),
 //                new ImmutablePair<>(CupidBow.getInstance().getResult(), 9),
-                new ImmutablePair<>(MinerBlessing.getInstance().getResult(), 7),
 //                new ImmutablePair<>(HeliosCurse.getInstance().getResult(), 6),
 //                new ImmutablePair<>(ApolloGlare.getInstance().getResult(), 5),
                 new ImmutablePair<>(KingsRod.getInstance().getResult(), 1),

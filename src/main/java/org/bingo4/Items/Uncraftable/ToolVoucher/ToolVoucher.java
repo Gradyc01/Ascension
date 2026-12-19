@@ -31,7 +31,6 @@ public class ToolVoucher extends CustomItem implements ItemClick {
                     buildVouchableTool(VorpalSword.getInstance(), 150, 21),
                     buildVouchableTool(PhilosopherPickaxe.getInstance(), 300, 23),
                     buildVouchableTool(AdvancedQuickPick.getInstance(), 400, 29),
-                    buildVouchableTool(MinerBlessing.getInstance(), 500, 31),
                     buildVouchableTool(WeaverSilk.getInstance(), 400, 33)
             ));
         }

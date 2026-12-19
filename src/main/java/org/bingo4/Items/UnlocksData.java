@@ -23,7 +23,6 @@ import org.bingo4.Items.Craftable.Unlocks.Dread;
 import org.bingo4.Items.Craftable.Unlocks.DustOfLight;
 import org.bingo4.Items.Craftable.Unlocks.EcholocatorItem.Echolocator;
 import org.bingo4.Items.Craftable.Unlocks.EnlighteningPack;
-import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Craftable.Unlocks.Exodus;
 import org.bingo4.Items.Craftable.Unlocks.ExplosivePropulsion;
 import org.bingo4.Items.Craftable.Unlocks.FlamingArtifact;
@@ -44,7 +43,6 @@ import org.bingo4.Items.Craftable.Unlocks.LumberjackAxe;
 import org.bingo4.Items.Craftable.Unlocks.MakeshiftMace;
 import org.bingo4.Items.Craftable.Unlocks.MakeshiftSkull;
 import org.bingo4.Items.Craftable.Unlocks.MasterCompass.MasterCompass;
-import org.bingo4.Items.Craftable.Unlocks.MinerBlessing;
 import org.bingo4.Items.Craftable.Unlocks.Mothership;
 import org.bingo4.Items.Craftable.Unlocks.Nectar;
 import org.bingo4.Items.Craftable.Unlocks.NetheriteInfusionItem.NetheriteInfusion;
@@ -194,7 +192,6 @@ public class UnlocksData {
                 CrimsonArtifact.getInstance(),
                 Echolocator.getInstance(),
                 Ghost.getInstance(),
-                MinerBlessing.getInstance(),
                 NetheriteInfusion.getInstance()
         );
     }

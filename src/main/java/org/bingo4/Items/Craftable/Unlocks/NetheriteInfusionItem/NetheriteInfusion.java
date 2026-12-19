@@ -3,7 +3,6 @@ package org.bingo4.Items.Craftable.Unlocks.NetheriteInfusionItem;
 import org.bingo4.Items.Craftable.Craft;
 import org.bingo4.Items.Craftable.Unlocks.DragonSword;
 import org.bingo4.Items.Craftable.Unlocks.HermesBoots;
-import org.bingo4.Items.Craftable.Unlocks.MinerBlessing;
 import org.bingo4.Items.Craftable.Vanilla.NetheriteAxe;
 import org.bingo4.Items.Craftable.Vanilla.NetheriteSword;
 import org.bingo4.Items.UnlockUtil;
@@ -140,8 +139,7 @@ public class NetheriteInfusion extends Craft{
     private Map<Float, CustomInfusion> initCustomModelNumbers() {
         List<Craft> list = List.of(
                 DragonSword.getInstance(),
-                HermesBoots.getInstance(),
-                MinerBlessing.getInstance()
+                HermesBoots.getInstance()
         );
         Map<Float, CustomInfusion> map = new HashMap<>();
         for (Craft c : list) {

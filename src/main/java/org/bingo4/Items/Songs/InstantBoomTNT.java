@@ -1,0 +1,94 @@
+package org.bingo4.Items.Songs;
+
+import org.bingo4.Player.Data.PlayerData;
+import org.bingo4.Utility.TextUtil;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.util.Vector;
+
+public class InstantBoomTNT extends Active {
+
+    // --- Tunables ---
+    private static final float EXPLOSION_POWER = 1.0f;   // real explosion power
+    private static final boolean SET_FIRE = false;
+    private static final boolean BREAK_BLOCKS = true;  // set true if you want terrain damage
+    private static final double LAUNCH_RADIUS = 6.0;    // how far the "5 TNTs" blast reaches
+    private static final double LAUNCH_STRENGTH = 4.5;  // horizontal/outward force at point blank
+    private static final double LAUNCH_UPWARD = 0.8;    // extra upward kick
+    private static final double MIN_FALLOFF = 0.35;     // players at the edge still get launched a bit
+
+    public InstantBoomTNT() {
+        super("Instant Boom TNT", "instant_boom_tnt", 1);
+    }
+
+    @Override
+    protected ItemStack initResult() {
+        ItemStack item = new ItemStack(Material.TNT);
+        ItemMeta meta = item.getItemMeta();
+        meta.displayName(TextUtil.makeText(getDisplayName(), TextUtil.AQUA));
+        item.setItemMeta(meta);
+        addCooldownGroup(item);
+        generateUniqueModelNumber(item);
+        return item;
+    }
+
+    @Override
+    protected void uponUse(PlayerData playerData, ItemStack item) {
+        Player player = playerData.getPlayer();
+    }
+
+    private void spawnExplosive(PlayerInteractEvent e, Location loc) {
+        Player source = e.getPlayer();
+        World world = loc.getWorld();
+        if (world == null) return;
+
+        // Effect 1: a real (small) explosion, credited to the player who used the item
+        world.createExplosion(loc, EXPLOSION_POWER, SET_FIRE, BREAK_BLOCKS, source);
+
+        // Effect 2: fake "5 TNTs" knockback on every player nearby
+        for (Player target : world.getNearbyPlayers(loc, LAUNCH_RADIUS)) {
+            Location targetCenter = target.getBoundingBox().getCenter().toLocation(world);
+            Vector direction = targetCenter.toVector().subtract(loc.toVector());
+            double distance = direction.length();
+
+            if (distance < 0.001) {
+                // Standing right on the blast point: just send them up
+                direction = new Vector(0, 1, 0);
+            } else {
+                direction.normalize();
+            }
+
+            // Stronger the closer you are, but never below MIN_FALLOFF
+            double falloff = Math.max(MIN_FALLOFF, 1.0 - (distance / LAUNCH_RADIUS));
+
+            Vector velocity = direction.multiply(LAUNCH_STRENGTH * falloff);
+            velocity.setY(Math.max(velocity.getY(), 0) + LAUNCH_UPWARD * falloff);
+
+            target.setVelocity(velocity);
+        }
+    }
+
+    @Override
+    public boolean uponClick(PlayerInteractEvent e, PlayerData pD) {
+        Block block = e.getClickedBlock();
+        if (block != null && !block.getType().isAir() && super.uponClick(e, pD)) {
+            // Center of the air block on the face that was clicked
+            Location blastLoc = block.getRelative(e.getBlockFace())
+                    .getLocation().add(0.5, 0.5, 0.5);
+            spawnExplosive(e, blastLoc);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int getCooldownTicks(PlayerData playerData) {
+        return 15 * 20;
+    }
+}
