@@ -1,9 +1,11 @@
 package org.bingo4.Player.Data;
 
+import net.kyori.adventure.sound.Sound;
 import org.bingo4.Bingo4;
 import org.bingo4.Items.CustomItemTags;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Player.Cooldowns.PlayerCooldowns;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -22,6 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import static net.kyori.adventure.sound.Sound.sound;
 import static org.bingo4.Items.CustomItemTags.LOCKED_SLOT;
 import static org.bingo4.Items.CustomItemTags.apply;
 
@@ -205,7 +208,9 @@ public class PlayerAbilities {
         playerData.getPlayerScoreboard().updateAbilities();
 
         if (slot.charges == 1) {
+            SoundUtil.playHighPitchPling(playerData.getPlayer());
             playerData.getPlayer().sendMessage(ability.getAbilityReadyMessage());
+            TextUtil.sendActionBar(playerData.getPlayer(), ability.getAbilityReadyMessage(), 40);
         }
     }
 

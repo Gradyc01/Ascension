@@ -111,6 +111,7 @@ public class PlayerJoinLeave implements Listener {
         PlayerData playerData = PlayerUtil.getPlayerData(player);
         if (playerData != null) {
             playerData.getPlayerTeam().leaveTeam();
+            playerData.getPlayerAbilities().unregisterAll();
             new PlayerDataWriter(playerData).writeNewData();
         }
         PlayerUtil.removePlayerData(player);

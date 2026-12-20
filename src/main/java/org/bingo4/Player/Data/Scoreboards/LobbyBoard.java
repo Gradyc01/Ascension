@@ -3,11 +3,15 @@ package org.bingo4.Player.Data.Scoreboards;
 import org.bingo4.Bingo4;
 import org.bingo4.General.Game.GameStates;
 import org.bingo4.General.Queue.Queue;
+import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import net.kyori.adventure.text.Component;
 import org.apache.commons.lang3.tuple.Pair;
 import org.bukkit.scoreboard.Objective;
+import org.w3c.dom.Text;
+
+import java.util.List;
 
 public class LobbyBoard extends Boards {
     public LobbyBoard(Objective board, PlayerData playerData) {
@@ -21,7 +25,6 @@ public class LobbyBoard extends Boards {
         editLine(board, 13, TextUtil.makeText("  Game Type:", TextUtil.GOLD, true, false));
 
 
-        editLine(board, 4, TextUtil.makeText( "  Your Team", TextUtil.GREEN, true, false));
 
 //        editLine(board, 0, TextUtil.makeText("Discord: zAhJTXbFeB", TextUtil.YELLOW));
         editLine(board, 0, TextUtil.makeText("discord.gg/zAhJTXbFeB", TextUtil.YELLOW));
@@ -35,7 +38,25 @@ public class LobbyBoard extends Boards {
         displayQueueTime();
         editLine(board, 7, TextUtil.makeText("  Selected: ", TextUtil.GOLD, true, false));
         editLine(board, 6, TextUtil.makeText("      " + getPlayerData().getPlayerKits().getCurrentlySelectedKit().getDisplayName(), TextUtil.YELLOW));
+        editLine(board, 4, TextUtil.makeText( "  Your Team", TextUtil.GREEN, true, false));
         displayTeamMembers(board, 3);
+    }
+
+    public void updateCooldowns() {
+        PlayerData playerData = getPlayerData();
+        if (!playerData.checkState(1)) return;
+        List<Ability> abilities = playerData.getPlayerAbilities().getAbilitiesOnCooldown();
+        for (int i = 4; i >= 2; i--) {
+            if (abilities.isEmpty()) {
+                editLine(board, i, TextUtil.emptyText());
+            } else {
+                Ability ability = abilities.removeFirst();
+                editLine(board, i, TextUtil.makeText("  " +ability.getDisplayName())
+                        .append(TextUtil.makeText(" "))
+                        .append(TextUtil.makeText(String.format("(%.1f%%)",
+                                playerData.getPlayerAbilities().getCooldownPercentage(ability)), TextUtil.RED)));
+            }
+        }
     }
 
     public void displayQueueTime() {

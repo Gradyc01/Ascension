@@ -55,6 +55,10 @@ public class LootTableGeneration implements Listener {
 
     @EventHandler
     public void onBlockPlace(BlockPlaceEvent event) {
+        if (plugin.getGameState().inLobby()) {
+            event.setCancelled(true);
+            return;
+        }
         Block b = event.getBlock();
         LootTableChanger lootTableChanger = LootTableChanger.findBlock(b);
         if (lootTableChanger != null) {
@@ -77,6 +81,10 @@ public class LootTableGeneration implements Listener {
 
     @EventHandler
     public void onBlockExplode(EntityExplodeEvent event) {
+        if (plugin.getGameState().inLobby()) {
+            event.blockList().clear();
+            return;
+        }
         TextUtil.debugText(String.format("Entity %s exploded!", event.getEntity().getName()));
         List<Block> blocks = event.blockList();
         for (Block block : new ArrayList<>(blocks)) {
@@ -86,6 +94,10 @@ public class LootTableGeneration implements Listener {
 
     @EventHandler
     public void onBlockExplode(BlockExplodeEvent event) {
+        if (plugin.getGameState().inLobby()) {
+            event.blockList().clear();
+            return;
+        }
         List<Block> blocks = event.blockList();
         for (Block block : new ArrayList<>(blocks)) {
             if (block.hasMetadata("UNBREAKABLE")) blocks.remove(block);

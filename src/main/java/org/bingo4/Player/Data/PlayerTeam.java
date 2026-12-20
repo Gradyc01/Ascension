@@ -50,7 +50,7 @@ public class PlayerTeam implements PlayerDataObservers {
 
     /*Player accepts the current incoming invite*/
     public void acceptInvite(PlayerData sender) {
-        if (team != null) {
+        if (team != null && team.getTeamMembers().size() > 1) {
             errorMessage("Already on a team must leave before joining another team!");
             return;
         }
@@ -97,6 +97,7 @@ public class PlayerTeam implements PlayerDataObservers {
     }
 
     public Team getTeam() {
+        if (team == null) setTeam(createOrGetTeam());
         return team;
     }
 

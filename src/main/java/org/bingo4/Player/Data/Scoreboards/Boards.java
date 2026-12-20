@@ -27,6 +27,7 @@ public abstract class Boards {
 
     public abstract void makeBoard();
     public abstract void update();
+    public abstract void updateCooldowns();
     public Component getUpdatedPlayerListFooter() {
         Component text = TextUtil.makeText("You are currently playing ", TextUtil.AQUA);
         text = text.append(TextUtil.makeText("ASCENSION", TextUtil.YELLOW, true, false));

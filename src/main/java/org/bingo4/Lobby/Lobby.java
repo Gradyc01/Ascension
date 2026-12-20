@@ -5,19 +5,25 @@ import org.bingo4.General.BuildLobby;
 import org.bingo4.Lobby.BingoBoard.BoardDisplay;
 import org.bingo4.Lobby.EventsBoard.EventBoard;
 import org.bingo4.Lobby.NPCs.ParkourNPC;
+import org.bingo4.Player.Cooldowns.PlayerCooldowns;
 import org.bingo4.Player.Data.PlayerData;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.bukkit.Difficulty;
 import org.bukkit.Location;
+import org.bukkit.util.BoundingBox;
 
 public class Lobby {
     private EventBoard eventBoard;
     private BoardDisplay boardDisplay;
     private StatsBoard statsBoard;
     private final Location spawn;
+    private final PlayerCooldowns playerCooldowns;
+    private final BoundingBox fightPit;
     public Lobby(Location loc) {
         Bingo4.getInstance().getWorld().setDifficulty(Difficulty.NORMAL);
         spawn = loc;
+        playerCooldowns = new PlayerCooldowns();
+        fightPit = new BoundingBox(-206, 62, 63, -122, 70, 148);
     }
 
     public void build() {
@@ -27,6 +33,10 @@ public class Lobby {
         eventBoard = new EventBoard();
         boardDisplay = new BoardDisplay();
         statsBoard = new StatsBoard();
+    }
+
+    public void shutdownLobby() {
+        playerCooldowns.shutdown();
     }
 
     private void initLobbyBoards() {
@@ -63,6 +73,10 @@ public class Lobby {
     }
 
     public Location getSpawn() {
-        return spawn;
+        return spawn.clone();
+    }
+
+    public BoundingBox getFightPit() {
+        return fightPit;
     }
 }

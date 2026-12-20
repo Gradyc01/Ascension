@@ -44,6 +44,8 @@ public class PlayerDeath {
             } else {
                 setRespawningLater(playerData);
             }
+        } else if (gameState.inLobby()) {
+            playerData.resetToLobby();
         }
     }
 

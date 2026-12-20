@@ -79,7 +79,7 @@ public class PlayerArmor implements PlayerDataObservers {
      */
     public void reconcileArmor() {
         reconcileQueued = false;
-        if (!Bingo4.getInstance().getGameState().inGame()) return;
+//        if (!Bingo4.getInstance().getGameState().inGame()) return;
         Player player = playerData.getPlayer();
         if (player == null || !player.isOnline() || player.isDead()) return;
 

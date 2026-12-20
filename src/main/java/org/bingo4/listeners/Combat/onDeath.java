@@ -24,32 +24,34 @@ public class onDeath extends PlayerCombat {
         Player victim = e.getEntity();
         PlayerData victimData = PlayerUtil.getPlayerData(victim);
         String cause = "Unknown";
+        e.setCancelled(true);
         PlayerDeath.getInstance().playerDied(victimData);
-        victimData.getPlayerStats().addDeaths(1);
+        if (plugin.getGameState().inGame()) {
+            victimData.getPlayerStats().addDeaths(1);
 
-        // Check the cause of damage when the player dies
-        if (victim.hasMetadata(getDamageSourceKey())) {
-            cause = victim.getMetadata(getDamageSourceKey()).getFirst().asString();
-        }
-        if (cause.equals(getPLAYER_DAMAGE())) {
-            playerKillRewards(e, victimData);
-            increaseKillCount(e);
-        }
-        List<ItemStack> droppedItems = deathDrops(e, victimData);
-        showLostInventoryItemsMessage(victim, droppedItems);
+            // Check the cause of damage when the player dies
+            if (victim.hasMetadata(getDamageSourceKey())) {
+                cause = victim.getMetadata(getDamageSourceKey()).getFirst().asString();
+            }
+            if (cause.equals(getPLAYER_DAMAGE())) {
+                playerKillRewards(e, victimData);
+                increaseKillCount(e);
+            }
+            List<ItemStack> droppedItems = deathDrops(e, victimData);
+            showLostInventoryItemsMessage(victim, droppedItems);
 
 
-        plugin.getServer().broadcast(e.deathMessage().color(TextUtil.DARK_RED));
-        plugin.getLogger().info(victim.getName() + " died due to: " + cause);
+            plugin.getServer().broadcast(e.deathMessage().color(TextUtil.DARK_RED));
+            plugin.getLogger().info(victim.getName() + " died due to: " + cause);
 
 //        victim.setExp(0);
-        victim.setTotalExperience(0);
-        ExperienceOrb entity = (ExperienceOrb) victim.getWorld().spawnEntity(victim.getLocation(), EntityType.EXPERIENCE_ORB);
-        entity.setExperience((int) victim.getExp() / 2);
-        // Remove the metadata after use
+            victim.setTotalExperience(0);
+            ExperienceOrb entity = (ExperienceOrb) victim.getWorld().spawnEntity(victim.getLocation(), EntityType.EXPERIENCE_ORB);
+            entity.setExperience((int) victim.getExp() / 2);
+            // Remove the metadata after use
 
-        victim.removeMetadata(getDamageSourceKey(), plugin);
-        e.setCancelled(true);
+            victim.removeMetadata(getDamageSourceKey(), plugin);
+        }
     }
 
     private void playerKillRewards(PlayerDeathEvent e, PlayerData victim) {

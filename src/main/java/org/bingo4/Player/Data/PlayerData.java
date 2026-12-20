@@ -51,6 +51,7 @@ public class PlayerData {
     private final List<PlayerDataObservers> observers;
 
     private int playerState;
+    private int playerLobbyState;
 
     /*Initializes a Player by associating a playerData with a player*/
     public PlayerData(Player player) {
@@ -109,6 +110,9 @@ public class PlayerData {
         removeAllAttributeModifiers(ARMOR);
         removeAllAttributeModifiers(MAX_HEALTH);
         playerAttributes.clear();
+        playerArmor.clear();
+        playerAbilities.unregisterAll();
+        playerScoreboard.update();
         freezePlayer(false);
         clearInventoryAndEffects();
         addLobbyPotionEffects();
@@ -116,10 +120,14 @@ public class PlayerData {
 
         plugin.getLobby().resetToLobby(this);
 
-        Location loc = plugin.getLobby().getSpawn().clone();
-        loc.setY(loc.getY() + 102);
-        player.teleport(loc);
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            Location loc = plugin.getLobby().getSpawn();
+            loc.setY(loc.getY() + 102);
+            player.teleport(loc);
+        }, 1);
+
         player.setGameMode(GameMode.SURVIVAL);
+        playerLobbyState = 0;
     }
 
     /*Resets the Player so that it can begin a new Game*/
@@ -128,6 +136,7 @@ public class PlayerData {
         playerAttributes.clear();
         playerArmor.clear();
         inv.clear();
+        playerAbilities.unregisterAll();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
         playerKits.giveKitItems();
         PlayerUtil.giveItem(player, STARTING_ELYTRA.item().getResult());
@@ -136,6 +145,16 @@ public class PlayerData {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "recipe give " + player.getName() + " *");
         configurePlayerUponJoiningServer(player);
     }
+
+    public void resetForLobbyCombat() {
+        clearInventoryAndEffects();
+        playerAttributes.clear();
+        playerArmor.clear();
+        playerKits.giveKitItems();
+        configurePlayerUponJoiningServer(player);
+        playerLobbyState = 1;
+    }
+
 
     /*Gives the player the effects and movement it should have after the game countdown
      * Takes in gracePeriodDuration as input depending on how long Grace Period is*/
@@ -263,6 +282,15 @@ public class PlayerData {
     public boolean checkState(int... states) {
         for (int state : states) {
             if (state == this.playerState) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean checkLobbyState(int... states) {
+        for (int state : states) {
+            if (state == this.playerLobbyState) {
                 return true;
             }
         }

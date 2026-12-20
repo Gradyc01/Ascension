@@ -147,9 +147,9 @@ public abstract class Settings {
             int amount = item.getAmount();
 
             // A lone item is only dropped if it's stackable
-            if (amount == 1 && item.getMaxStackSize() == 1) continue;
+            if (amount == 1 /*&& item.getMaxStackSize() == 1*/) continue;
 
-            int dropAmount = Math.ceilDiv(amount, 10);
+            int dropAmount = Math.floorDiv(amount, 10);
 
             ItemStack drop = item.clone();
             drop.setAmount(dropAmount);

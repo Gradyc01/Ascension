@@ -7,6 +7,7 @@ import net.minecraft.world.phys.Vec3;
 import org.bingo4.Effects.UnreleasedOrdnanceEffects;
 import org.bingo4.Interfaces.AttackType;
 import org.bingo4.Interfaces.ShootsProjectiles;
+import org.bingo4.Items.CustomItemTags;
 import org.bingo4.Mobs.WitherRealmFireball;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
@@ -31,6 +32,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.bingo4.Interfaces.AttackType.EXPLOSION;
+import static org.bingo4.Items.CustomItemTags.LOCKED_SLOT;
+import static org.bingo4.Items.CustomItemTags.apply;
 import static org.bingo4.Items.ItemKeyWord.RIGHT_CLICK;
 import static org.bingo4.Utility.ItemUtil.buildHead;
 import static org.bingo4.Utility.TextUtil.parseLore;
@@ -169,6 +172,7 @@ public class UnreleasedOrdnance extends Active implements ShootsProjectiles {
         item.setItemMeta(meta);
         generateUniqueModelNumber(item);
         addCooldownGroup(item);
+        apply(item, LOCKED_SLOT);
         return item;
     }
 

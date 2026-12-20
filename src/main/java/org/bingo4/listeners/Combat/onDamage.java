@@ -24,14 +24,27 @@ import static org.bingo4.Interfaces.AttackType.EXPLOSION;
 import static org.bingo4.Interfaces.AttackType.MELEE;
 import static org.bingo4.Interfaces.AttackType.PROJECTILE;
 import static org.bingo4.Interfaces.AttackType.UNKNOWN;
+import static org.bukkit.event.entity.EntityDamageEvent.DamageCause.FALL;
 
 public class onDamage extends PlayerCombat {
     public onDamage() {
     }
 
     @EventHandler
+    public void onLobbyTriggerFightPit(EntityDamageEvent event) {
+        if (!plugin.getGameState().inLobby() || !(event.getEntity() instanceof Player player)) return;
+        PlayerData playerData = PlayerUtil.getPlayerData(player);
+        if (playerData == null) return;
+        if (event.getCause().equals(FALL)
+                && playerData.checkLobbyState(0)
+                && plugin.getLobby().getFightPit().contains(player.getBoundingBox())) {
+            playerData.resetForLobbyCombat();
+        }
+    }
+
+    @EventHandler
     public void onDamaged(EntityDamageByEntityEvent event) {
-        if (!plugin.getGameState().inGame() || !(event.getEntity() instanceof LivingEntity victimEntity)) return;
+        if (/*!plugin.getGameState().inGame() ||*/ !(event.getEntity() instanceof LivingEntity victimEntity)) return;
 
         AttackType attackType = dealWithDifferentAttackTypes(event);
 

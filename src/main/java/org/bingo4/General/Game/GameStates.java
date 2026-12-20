@@ -97,7 +97,7 @@ public class GameStates {
      * Returns True if Yes
      * Returns False Otherwise*/
     public boolean canProgressAbilities() {
-        return inGame() && !checkState(GAME_BEFORE_GRACE, GAME_LOADING, GAME_PAUSED);
+        return (inGame() && !checkState(GAME_BEFORE_GRACE, GAME_LOADING, GAME_PAUSED)) || inLobby();
     }
 
     /*Check if Game is in a state where players can pvp

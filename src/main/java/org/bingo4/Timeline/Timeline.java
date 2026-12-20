@@ -55,7 +55,7 @@ public abstract class Timeline {
     private final NetherManager netherManager;
     private final PeriodicChecks periodicChecks;
     private final HistoryKeeper historyKeeper;
-    private PlayerCooldowns playerCooldowns;
+    private final PlayerCooldowns playerCooldowns;
 
     private final int STARTING_MINUTES;
 

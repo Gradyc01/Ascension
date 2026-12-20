@@ -3,6 +3,7 @@ package org.bingo4.Player.Cooldowns;
 import org.bingo4.Bingo4;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.Scoreboards.GameBoard;
+import org.bingo4.Utility.TextUtil;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
@@ -28,9 +29,9 @@ import java.util.Map;
 public class PlayerCooldowns {
 
     /** Loop period while nothing is close to finishing. */
-    private static final int SLOW_PERIOD = 20;
+    private static final int SLOW_PERIOD = 40;
     /** Loop period while something is about to finish. */
-    private static final int FAST_PERIOD = 2;
+    private static final int FAST_PERIOD = 10;
     /**
      * A progressing cooldown with this many ticks (or fewer) left forces the fast loop.
      * Must be >= SLOW_PERIOD, otherwise a cooldown could finish between two slow runs.
@@ -258,6 +259,7 @@ public class PlayerCooldowns {
         try {
             boolean canProgress = canProgress();
             int now = now();
+            int numUpdates = 0; //Logging Variable
 
             // Iterate over snapshots: callbacks (periodic/uponFinished) are free to add,
             // refresh, adjust or finish cooldowns while we're looping.
@@ -279,6 +281,7 @@ public class PlayerCooldowns {
 
                     ac.remaining -= now - ac.lastUpdateTick;
                     ac.lastUpdateTick = now;
+                    numUpdates++;
 
                     if (ac.remaining <= 0) {
                         cooldownFinished(playerData, cooldown);
@@ -288,6 +291,7 @@ public class PlayerCooldowns {
                 }
                 globalPeriodic(playerData);
             }
+            TextUtil.debugText(String.format("[Player Cooldowns] Updated %s Cooldowns", numUpdates));
         } finally {
             looping = false;
         }

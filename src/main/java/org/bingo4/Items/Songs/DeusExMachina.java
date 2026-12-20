@@ -99,4 +99,9 @@ public class DeusExMachina extends Ability implements ConsumableHandler {
                 "Killing Mob", "+1%"
         ));
     }
+
+    @Override
+    public boolean progressesWithTime() {
+        return false;
+    }
 }

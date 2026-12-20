@@ -46,7 +46,6 @@ public class PlayerInteractListener implements Listener {
                 && (pD != null) && !EntityInteractionCooldown.getInstance().isOnCooldown(p)) {
             boolean addCooldown = false;
             for (ItemClick itemClick : itemClicks) {
-                TextUtil.debugText(TextUtil.getItemNameString(itemClick.getItem()));
                 if (itemClick.uponClick(e, pD) && !addCooldown) {
                     EntityInteractionCooldown.getInstance().setCooldownTimer(p);
                     addCooldown = true;
