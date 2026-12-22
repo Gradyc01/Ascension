@@ -7,6 +7,7 @@ import org.bingo4.Interfaces.AttackType;
 import org.bingo4.Items.CustomItem;
 import org.bingo4.Items.ItemKeyWord;
 import org.bingo4.Player.Cooldowns.CooldownAble;
+import org.bingo4.Player.Data.PlayerAbilities;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
@@ -15,6 +16,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -110,7 +112,20 @@ public abstract class Ability extends CustomItem implements CooldownAble {
         }
     }
 
+    protected void refreshCooldown(PlayerData playerData, int ticks) {
+        if (!playerData.getPlayer().hasCooldown(getResult())) {
+            PlayerAbilities playerAbilities = playerData.getPlayerAbilities();
+            if (playerAbilities.getTicksRemaining(this) < ticks) {
+                plugin.getTimeline().getPlayerCooldowns().refreshCooldown(playerData, this, ticks);
+            }
+        }
+    }
+
     public void uponEntityDeath(EntityDeathEvent event, PlayerData playerData) {
+        //Nothing on purpose
+    }
+
+    public void uponPlayerDeath(PlayerDeathEvent event, PlayerData playerData) {
         //Nothing on purpose
     }
 
@@ -119,6 +134,10 @@ public abstract class Ability extends CustomItem implements CooldownAble {
     }
 
     public void uponBeingDamagedByEntity(EntityDamageByEntityEvent event, PlayerData victim, LivingEntity attacker, AttackType attackType, boolean isPlayerAttacker) {
+        //Nothing on purpose
+    }
+
+    public void uponBlockingAttackFromEntity(EntityDamageByEntityEvent event, PlayerData blocker, LivingEntity attacker, AttackType attackType, boolean isPlayerAttacker) {
         //Nothing on purpose
     }
 

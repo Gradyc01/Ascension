@@ -10,7 +10,10 @@ public enum ItemKeyWord {
     CHARGED("Charged"),
     CONSUMPTION("Consumption"),
     PLACING("Placing"),
-    CROUCH("Sneak"),;
+    CROUCH("Sneak"),
+    BLOCKING("Blocking"),
+    SHOOTING("Shooting"),
+    DEATH("Death"),;
 
     private final String keyWord;
     private final TextColor color;

@@ -1,5 +1,6 @@
 package org.bingo4.Items.Uncraftable.Default;
 
+import org.bingo4.Interfaces.ComebackEnchants;
 import org.bingo4.Items.CustomItem;
 import org.bingo4.Items.CustomItemTags;
 import org.bukkit.Material;
@@ -7,9 +8,12 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.bingo4.Items.CustomItemTags.LOCKED_INVENTORY;
 
-public class DefaultBow extends CustomItem {
+public class DefaultBow extends CustomItem implements ComebackEnchants {
     public DefaultBow() {
         super("Bow", "default_bow");
     }
@@ -27,4 +31,10 @@ public class DefaultBow extends CustomItem {
     }
 
 
+    @Override
+    public List<Enchantment> getComebackEnchants() {
+        return new ArrayList<>(List.of(
+                Enchantment.POWER
+        ));
+    }
 }

@@ -33,7 +33,7 @@ public class PlayerWeapons implements PlayerDataObservers{
         this.playerData = playerData;
     }
 
-    public ItemStack registerPlayerWeapon(ItemStack item, String weaponType) {
+    public ItemStack registerPlayerWeapon(ItemStack item, String weaponType, List<Enchantment> comeBackEnchants) {
         Damageable meta = (Damageable) item.getItemMeta();
         PersistentDataContainer container = meta.getPersistentDataContainer();
         String weaponId = playerData.getPlayer().getName() + "-" + UUID.randomUUID();
@@ -41,8 +41,8 @@ public class PlayerWeapons implements PlayerDataObservers{
         container.set(COMEBACK_TIER, PersistentDataType.INTEGER, 0);
         item.setItemMeta(meta);
         switch (weaponType) {
-            case MELEE -> meleeWeapon = new WeaponInfo(weaponId, List.of(Enchantment.SHARPNESS), MELEE);
-            case PROJECTILE -> projectileWeapon = new WeaponInfo(weaponId, List.of(Enchantment.POWER), PROJECTILE);
+            case MELEE -> meleeWeapon = new WeaponInfo(weaponId, comeBackEnchants, MELEE);
+            case PROJECTILE -> projectileWeapon = new WeaponInfo(weaponId, comeBackEnchants, PROJECTILE);
             default -> throw new RuntimeException(String.format("Weapon type must be either %s or %s", MELEE, PROJECTILE));
         }
         return item;

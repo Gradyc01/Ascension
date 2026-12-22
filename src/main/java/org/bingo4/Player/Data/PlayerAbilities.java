@@ -219,6 +219,11 @@ public class PlayerAbilities {
         return cooldowns().getCooldownElapsedPercentage(playerData, ability);
     }
 
+    /** Ticks remaining of the current recharge still remaining (100 = just started, 0 = done / none). */
+    public int getTicksRemaining(Ability ability) {
+        return cooldowns().getRemainingTicks(playerData, ability);
+    }
+
     /** Percent of the current recharge still remaining (100 = just started, 0 = done / none). */
     public String getSecondsRemaining(Ability ability) {
         return String.format("%.1f", (double) cooldowns().getRemainingTicks(playerData, ability) / 20);

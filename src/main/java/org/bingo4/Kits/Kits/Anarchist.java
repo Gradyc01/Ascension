@@ -14,8 +14,8 @@ import java.util.List;
 
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
-import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
 import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
+import static org.bingo4.Items.ItemList.ARCANIST_MACE;
 import static org.bingo4.Items.ItemList.INSTANT_BOOM_TNT;
 import static org.bingo4.Items.ItemList.LEATHER_BOOTS;
 import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
@@ -52,7 +52,7 @@ public class Anarchist extends Kit {
 
     private static List<KitItem> initKitItems(PlayerData playerData) {
         return new ArrayList<>(List.of(
-                new WeaponItem(DEFAULT_SWORD, 0, MELEE, playerData),
+                new WeaponItem(ARCANIST_MACE, 0, MELEE, playerData),
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL.item().getKey(), DEFAULT_TOOL.item().getResult(), 3, playerData),

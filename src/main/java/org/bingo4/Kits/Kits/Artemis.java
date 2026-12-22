@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.bingo4.Items.ItemList.ARTEMIS_SPEAR;
 import static org.bingo4.Items.ItemList.CORNUCOPIA;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
@@ -46,15 +47,15 @@ public class Artemis extends Kit {
 
     private static List<Integer> initAbilitiesDefaultSlotsIndex() {
         return List.of(
-                5,
-                6,
+                34,
+                35,
                 7
         );
     }
 
     private static List<KitItem> initKitItems(PlayerData playerData) {
         return new ArrayList<>(List.of(
-                new WeaponItem(DEFAULT_SWORD, 0, MELEE, playerData),
+                new WeaponItem(ARTEMIS_SPEAR, 0, MELEE, playerData),
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL.item().getKey(), DEFAULT_TOOL.item().getResult(), 3, playerData),

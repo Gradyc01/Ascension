@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.bingo4.Items.ItemList.BARBARIAN_SWORD;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
 import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
@@ -39,7 +40,7 @@ public class Barbarian extends Kit {
         return List.of(
                 List.of(GROUND_POUND.ability()),
                 List.of(IRON_VORTEX.ability()),
-                List.of(DEUS_EX_MACHINA.ability(), ROBINHOOD.ability())
+                List.of(DEUS_EX_MACHINA.ability())
         );
     }
 
@@ -53,7 +54,7 @@ public class Barbarian extends Kit {
 
     private static List<KitItem> initKitItems(PlayerData playerData) {
         return new ArrayList<>(List.of(
-                new WeaponItem(DEFAULT_SWORD, 0, MELEE, playerData),
+                new WeaponItem(BARBARIAN_SWORD, 0, MELEE, playerData),
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL.item().getKey(), DEFAULT_TOOL.item().getResult(), 3, playerData),
@@ -90,5 +91,10 @@ public class Barbarian extends Kit {
     @Override
     protected String initKey() {
         return "barbarian";
+    }
+
+    @Override
+    protected int getMaxHealth() {
+        return 40;
     }
 }

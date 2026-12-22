@@ -50,10 +50,11 @@ public class onDamage extends PlayerCombat {
 
         if (isPlayerVictim(event)) {
             Player victim = (Player) event.getEntity();
-            playerDamagedEffects(event, victim);
-
             PlayerData victimData = PlayerUtil.getPlayerData(victim);
+
+
             if (victimData != null && event.getDamageSource().getCausingEntity() instanceof LivingEntity attackerEntity) {
+                playerDamagedEffects(event, victimData, attackerEntity, attackType);
                 victimData.getPlayerAbilities().processListener(ability -> ability.uponBeingDamagedByEntity(event, victimData, attackerEntity, attackType, isPlayerAttacker(event)));
             }
 
@@ -173,9 +174,10 @@ public class onDamage extends PlayerCombat {
     }
 
 
-    private void playerDamagedEffects(EntityDamageByEntityEvent event, Player victim) {
+    private void playerDamagedEffects(EntityDamageByEntityEvent event, PlayerData victimData, LivingEntity attackingEntity, AttackType attackType) {
+        Player victim = victimData.getPlayer();
         CombatTimer.getInstance().setCooldownTimer(victim);
-        setShieldCooldown(event);
+        setShieldCooldown(event, victimData, attackingEntity, attackType);
         if (victim.isGliding()) {
             victim.setGliding(false);
             TextUtil.debugText("Set Gliding false");
@@ -186,12 +188,13 @@ public class onDamage extends PlayerCombat {
     }
 
 
-    private void setShieldCooldown(EntityDamageByEntityEvent event) {
+    private void setShieldCooldown(EntityDamageByEntityEvent event, PlayerData victimData, LivingEntity attackerEntity, AttackType attackType) {
         Player victim = (Player) event.getEntity();
         if (isBlockingWithShield(victim, event)) {
             int shieldCooldown = Math.clamp((int) event.getDamage(), 3, 20);
             TextUtil.debugText(victim.getName() + " Shield Cooldown = " + shieldCooldown + "sec");
             victim.setCooldown(Material.SHIELD, shieldCooldown * 20);
+            victimData.getPlayerAbilities().processListener(ability -> ability.uponBlockingAttackFromEntity(event, victimData, attackerEntity, attackType, isPlayerAttacker(event)));
         }
     }
 

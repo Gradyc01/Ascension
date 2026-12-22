@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static org.bingo4.Items.ItemList.CORNUCOPIA;
 import static org.bingo4.Items.ItemList.MINIMAP;
 import static org.bingo4.Items.ItemList.STARTING_ELYTRA;
 import static org.bukkit.attribute.Attribute.ARMOR;
@@ -138,7 +137,8 @@ public class PlayerData {
         inv.clear();
         playerAbilities.unregisterAll();
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, PotionEffect.INFINITE_DURATION, 0, false, false));
-        playerKits.giveKitItems();
+        playerKits.giveKit();
+        player.setHealth(player.getAttribute(MAX_HEALTH).getValue());
         PlayerUtil.giveItem(player, STARTING_ELYTRA.item().getResult());
         player.setExperienceLevelAndProgress(0);
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "advancement revoke " + player.getName() + " everything");
@@ -150,8 +150,9 @@ public class PlayerData {
         clearInventoryAndEffects();
         playerAttributes.clear();
         playerArmor.clear();
-        playerKits.giveKitItems();
+        playerKits.giveKit();
         configurePlayerUponJoiningServer(player);
+        player.setHealth(player.getAttribute(MAX_HEALTH).getValue());
         playerLobbyState = 1;
     }
 
@@ -166,7 +167,6 @@ public class PlayerData {
         addPlayerPotionEffect(PotionEffectType.ABSORPTION, gracePeriodDuration, 4);
         addPlayerPotionEffect(PotionEffectType.RESISTANCE, Math.min(gracePeriodDuration + 0.25, 1), 4);
         addPlayerPotionEffect(PotionEffectType.REGENERATION, 0.05, 9);
-        player.getAttribute(MAX_HEALTH).setBaseValue(32);
 //        player.getAttribute(Attribute.ARMOR).setBaseValue(10);
 //        Objects.requireNonNull(player.getAttribute(Attribute.JUMP_STRENGTH)).setBaseValue(0.41999998688697815);
     }

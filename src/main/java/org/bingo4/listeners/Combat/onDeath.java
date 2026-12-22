@@ -24,6 +24,11 @@ public class onDeath extends PlayerCombat {
         Player victim = e.getEntity();
         PlayerData victimData = PlayerUtil.getPlayerData(victim);
         String cause = "Unknown";
+        if (victimData == null) return;
+
+        victimData.getPlayerAbilities().processListener(ability -> ability.uponPlayerDeath(e, victimData));
+        if (e.isCancelled()) return;
+
         e.setCancelled(true);
         PlayerDeath.getInstance().playerDied(victimData);
         if (plugin.getGameState().inGame()) {

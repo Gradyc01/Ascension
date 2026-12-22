@@ -30,7 +30,7 @@ public class InstantBoomTNT extends Active {
     private static final boolean SET_FIRE = false;
     private static final boolean BREAK_BLOCKS = true;  // set true if you want terrain damage
     private static final double LAUNCH_RADIUS = 6.0;    // how far the "5 TNTs" blast reaches
-    private static final double LAUNCH_STRENGTH = 4.5;  // horizontal/outward force at point blank
+    private static final double LAUNCH_STRENGTH = 3.5;  // horizontal/outward force at point blank
     private static final double LAUNCH_UPWARD = 0.8;    // extra upward kick
     private static final double MIN_FALLOFF = 0.35;     // players at the edge still get launched a bit
 

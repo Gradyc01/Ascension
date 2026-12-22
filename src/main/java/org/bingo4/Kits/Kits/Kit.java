@@ -13,6 +13,8 @@ import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -52,14 +54,27 @@ public abstract class Kit implements JsonSection {
         this.icon = initIcon();
     }
 
-    public void giveKitItems() {
+    public void giveKit() {
+        giveKitItems();
+        playerData.getPlayer().getAttribute(Attribute.MAX_HEALTH).setBaseValue(getMaxHealth());
+    }
+
+    protected abstract Material initIcon();
+    protected abstract String initDisplayName();
+    protected abstract String initKey();
+
+    protected int getMaxHealth() {
+        return 32;
+    }
+
+    private void giveKitItems() {
         Set<Integer> itemSlots = new HashSet<>();
         PlayerInventory inv = playerData.getPlayer().getInventory();
         for (KitItem kitItem : kitItems) {
             ItemStack item = kitItem.getItem();
 
             if (kitItem instanceof WeaponItem weaponItem) {
-                playerData.getPlayerItems().registerPlayerWeapon(item, weaponItem.getWeaponType());
+                playerData.getPlayerItems().registerPlayerWeapon(item, weaponItem.getWeaponType(), weaponItem.getComebackEnchants());
             }
 
             inv.setItem(kitItem.getSlot(), item);
@@ -75,10 +90,6 @@ public abstract class Kit implements JsonSection {
         }
         playerData.getPlayerInventoryTracker().reparseInventory();
     }
-
-    protected abstract Material initIcon();
-    protected abstract String initDisplayName();
-    protected abstract String initKey();
 
     @Override
     public String sectionName() {

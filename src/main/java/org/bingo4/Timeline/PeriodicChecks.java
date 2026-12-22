@@ -58,9 +58,9 @@ public class PeriodicChecks {
 //            default -> 5;
 //        };
         int delay = 5;
-        if (elytraCleared.size() != allPlayingPlayers.size()) {
-            delay = 1;
-        }
+//        if (elytraCleared.size() != allPlayingPlayers.size()) {
+//            delay = 1;
+//        }
         periodicTasks = new BukkitRunnable() {
             @Override
             public void run() {
@@ -79,9 +79,9 @@ public class PeriodicChecks {
                         if (pD.checkState(PlayerData.STATE_ALIVE)) {
 //                            checkPlayerHeight(pD, false);
                             refreshPlayerMap(pD);
-                            if (!elytraCleared.contains(pD)) {
-                                removeStartingPlayerElytra(pD);
-                            }
+//                            if (!elytraCleared.contains(pD)) {
+//                                removeStartingPlayerElytra(pD);
+//                            }
                         }
                         players.remove(pD);
                     }

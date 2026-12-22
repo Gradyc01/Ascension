@@ -5,20 +5,32 @@ import org.bingo4.Items.Armor.*;
 import org.bingo4.Items.Craftable.Craft;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Items.Songs.Cornucopia;
+import org.bingo4.Items.Songs.CounterFlash;
+import org.bingo4.Items.Songs.DarkNight;
 import org.bingo4.Items.Songs.DeusExMachina;
 import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Songs.ExplosiveShot;
+import org.bingo4.Items.Songs.Glare;
 import org.bingo4.Items.Songs.GroundPound;
 import org.bingo4.Items.Songs.InstantBoomTNT;
 import org.bingo4.Items.Songs.IronVortex;
 import org.bingo4.Items.Songs.MinerBlessing;
+import org.bingo4.Items.Songs.PhoenixAura;
+import org.bingo4.Items.Songs.PhoenixTotem;
 import org.bingo4.Items.Songs.Repulsor;
 import org.bingo4.Items.Songs.Robinhood;
+import org.bingo4.Items.Songs.ThrowingAxe;
 import org.bingo4.Items.Songs.UnreleasedOrdnance;
+import org.bingo4.Items.Songs.Valkyrie;
+import org.bingo4.Items.Uncraftable.Default.AnarchistPickaxe;
+import org.bingo4.Items.Uncraftable.Default.ArtemisSpear;
+import org.bingo4.Items.Uncraftable.Default.BarbarianSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultBow;
 import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool;
+import org.bingo4.Items.Uncraftable.Default.AnarchistMace;
+import org.bingo4.Items.Uncraftable.Default.PhoenixAxe;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
@@ -48,6 +60,11 @@ public enum ItemList {
     STARTING_ELYTRA(new StartingElytra()),
 
     DEFAULT_SWORD(new DefaultSword()),
+    ANARCHIST_PICKAXE(new AnarchistPickaxe()),
+    ARTEMIS_SPEAR(new ArtemisSpear()),
+    BARBARIAN_SWORD(new BarbarianSword()),
+    ARCANIST_MACE(new AnarchistMace()),
+    PHOENIX_AXE(new PhoenixAxe()),
     DEFAULT_BOW(new DefaultBow()),
     DEFAULT_TOOL(new DefaultTool()),
     DEFAULT_STEAK(new DefaultSteak()),
@@ -65,7 +82,14 @@ public enum ItemList {
     DEUS_EX_MACHINA(new DeusExMachina()),
     MINER_BLESSING(new MinerBlessing()),
     INSTANT_BOOM_TNT(new InstantBoomTNT()),
-    UNRELEASED_ORDNANCE(new UnreleasedOrdnance());
+    UNRELEASED_ORDNANCE(new UnreleasedOrdnance()),
+    COUNTER_FLASH(new CounterFlash()),
+    GLARE(new Glare()),
+    DARK_NIGHT(new DarkNight()),
+    THROWING_AXE(new ThrowingAxe()),
+    PHOENIX_AURA(new PhoenixAura()),
+    VALKYRIE(new Valkyrie()),
+    PHOENIX_TOTEM(new PhoenixTotem());
 
     private final CustomItem customItem;
     private final String key;

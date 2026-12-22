@@ -23,6 +23,7 @@ import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
 import static org.bingo4.Items.ItemList.LEATHER_HELMET;
 import static org.bingo4.Items.ItemList.LEATHER_LEGGINGS;
 import static org.bingo4.Items.ItemList.MINIMAP;
+import static org.bingo4.Items.ItemList.THROWING_AXE;
 import static org.bingo4.Items.ItemList.VOIDBOX;
 import static org.bingo4.Player.Interfaces.WeaponInfo.MELEE;
 import static org.bingo4.Player.Interfaces.WeaponInfo.PROJECTILE;
@@ -35,7 +36,7 @@ public class Default extends Kit {
 
     private static List<List<Ability>> initAbilities() {
         return List.of(
-                List.of(CORNUCOPIA.ability(), EVE_TEMPTATION.ability())
+                List.of(CORNUCOPIA.ability(), EVE_TEMPTATION.ability(), THROWING_AXE.ability())
         );
     }
 
