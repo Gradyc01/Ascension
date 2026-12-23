@@ -126,7 +126,7 @@ public class GameBoard extends Boards {
                     .append(TextUtil.makeText(teamStats.getGameScore() + " ", TextUtil.GREEN))
                     .append(TextUtil.makeText("(" + sign + scoreDifferential + ")", differentialColor));
 //            editLine(board, 2, text);
-            bossBar.update(text, 1.0f);
+            bossBar.update(text, (float) timeline.getTimeRemainingAsPercentage());
         }
     }
 

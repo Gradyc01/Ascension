@@ -8,8 +8,10 @@ import org.bingo4.Timeline.Events.GracePeriod.GracePeriodEnds;
 import org.bingo4.Timeline.Timeline;
 import org.apache.commons.lang3.tuple.MutablePair;
 import org.apache.commons.lang3.tuple.Pair;
+import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,6 +19,14 @@ import java.util.List;
 import java.util.Map;
 
 import static org.bingo4.Structures.Structures.*;
+import static org.bingo4.Utility.SoundUtil.broadcastSound;
+import static org.bingo4.Utility.TextUtil.AQUA;
+import static org.bingo4.Utility.TextUtil.GOLD;
+import static org.bingo4.Utility.TextUtil.ORANGE;
+import static org.bingo4.Utility.TextUtil.YELLOW;
+import static org.bingo4.Utility.TextUtil.broadcastMessage;
+import static org.bingo4.Utility.TextUtil.makeText;
+import static org.bukkit.Sound.UI_BUTTON_CLICK;
 
 public class StandardTimeline extends Timeline {
 
@@ -40,16 +50,16 @@ public class StandardTimeline extends Timeline {
         CampManager campManager = getCampManager();
         setMidbossInstance(campManager.generateCamps(generateLocationsForCamp(MIDBOSS, 1, 100), campManager.getCampType(MIDBOSS)));
         getNetherManager().setNetherInstances(campManager.generateCamps(generateLocationsForCamp(NETHER_KOTH, 2), campManager.getCampType(NETHER_KOTH)));
-        campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 8), campManager.getCampType(BINGO_TURN_IN));
+        campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 20), campManager.getCampType(BINGO_TURN_IN));
         campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 12), campManager.getCampType(MINING_CAMP_1));
         campTimeCheckMap.put(BINGO_TURN_IN, new CampTimeCheck(1, -5, 4));
-        campTimeCheckMap.put(MINING_CAMP_1, new CampTimeCheck(3, -5, 5));
-        campTimeCheckMap.put(MINING_CAMP_2, new CampTimeCheck(5, -5, 3));
-        campTimeCheckMap.put(MINING_CAMP_2_GEODE_VARIANT, new CampTimeCheck(7, -5, 2));
-        campTimeCheckMap.put(MINING_CAMP_2_TRIAL_VARIANT, new CampTimeCheck(7, -5, 2));
+        campTimeCheckMap.put(MINING_CAMP_1, new CampTimeCheck(3, -5, 2));
+        campTimeCheckMap.put(MINING_CAMP_2, new CampTimeCheck(5, -5, 2));
+        campTimeCheckMap.put(MINING_CAMP_2_GEODE_VARIANT, new CampTimeCheck(7, -5, 1));
+        campTimeCheckMap.put(MINING_CAMP_2_TRIAL_VARIANT, new CampTimeCheck(7, -5, 1));
         campTimeCheckMap.put(MINING_CAMP_3, new CampTimeCheck(7, -5, 2));
-        campTimeCheckMap.put(MINING_CAMP_3_LUSH_VARIANT, new CampTimeCheck(7, -5, 2));
-        campTimeCheckMap.put(MINING_CAMP_3_SULFUR_VARIANT, new CampTimeCheck(7, -5, 2));
+        campTimeCheckMap.put(MINING_CAMP_3_LUSH_VARIANT, new CampTimeCheck(7, -5, 1));
+        campTimeCheckMap.put(MINING_CAMP_3_SULFUR_VARIANT, new CampTimeCheck(7, -5, 1));
     }
 
     @Override
@@ -76,21 +86,24 @@ public class StandardTimeline extends Timeline {
         switch (getTimePassed()) {
             case 1 -> {
                 new GracePeriodEnds();
-                campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));
             }
-            case 2, 3 -> {
-                campManager.generateCamps(generateLocationsForCamp(BINGO_TURN_IN, 4), campManager.getCampType(BINGO_TURN_IN));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2, 3), campManager.getCampType(MINING_CAMP_2));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_TRIAL_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_TRIAL_VARIANT));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_GEODE_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_GEODE_VARIANT));
+            case 2 -> {
+                broadcastMessage(makeText("Mining Probe: Tier II's ", AQUA)
+                        .append(makeText("[Orange Banners]", ORANGE))
+                        .append(makeText(" have now spawned in", AQUA)));
+                broadcastSound(UI_BUTTON_CLICK, 1, 0);
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2, 4), campManager.getCampType(MINING_CAMP_2));
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_TRIAL_VARIANT, 3), campManager.getCampType(MINING_CAMP_2_TRIAL_VARIANT));
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_GEODE_VARIANT, 3), campManager.getCampType(MINING_CAMP_2_GEODE_VARIANT));
             }
-            case 4, 5, 6 -> {
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_1, 1), campManager.getCampType(MINING_CAMP_1));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_TRIAL_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_TRIAL_VARIANT));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_2_GEODE_VARIANT, 1), campManager.getCampType(MINING_CAMP_2_GEODE_VARIANT));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3, 2), campManager.getCampType(MINING_CAMP_3));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_LUSH_VARIANT, 1), campManager.getCampType(MINING_CAMP_3_LUSH_VARIANT));
-                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_SULFUR_VARIANT, 1), campManager.getCampType(MINING_CAMP_3_SULFUR_VARIANT));
+            case 5 -> {
+                broadcastMessage(makeText("Mining Probe: Tier III's ", AQUA)
+                        .append(makeText("[Yellow Banners]", YELLOW))
+                        .append(makeText(" have now spawned in", AQUA)));
+                broadcastSound(UI_BUTTON_CLICK, 1, 0);
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3, 4), campManager.getCampType(MINING_CAMP_3));
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_LUSH_VARIANT, 2), campManager.getCampType(MINING_CAMP_3_LUSH_VARIANT));
+                campManager.generateCamps(generateLocationsForCamp(MINING_CAMP_3_SULFUR_VARIANT, 2), campManager.getCampType(MINING_CAMP_3_SULFUR_VARIANT));
             }
             case 15, 28, 41, 54 -> {
                 getNetherManager().start();
@@ -111,8 +124,7 @@ public class StandardTimeline extends Timeline {
                 new MutablePair<>("Gatekeeper Spawns", 30),
                 new MutablePair<>("Nether Opens", 41),
                 new MutablePair<>("Gatekeeper Spawns", 50),
-                new MutablePair<>("Nether Opens", 54),
-                new MutablePair<>("Game Ends", getStartingMinutes())
+                new MutablePair<>("Nether Opens", 54)
         ));
     }
 }

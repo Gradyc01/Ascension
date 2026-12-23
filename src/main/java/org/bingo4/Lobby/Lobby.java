@@ -17,12 +17,10 @@ public class Lobby {
     private BoardDisplay boardDisplay;
     private StatsBoard statsBoard;
     private final Location spawn;
-    private final PlayerCooldowns playerCooldowns;
     private final BoundingBox fightPit;
     public Lobby(Location loc) {
         Bingo4.getInstance().getWorld().setDifficulty(Difficulty.NORMAL);
         spawn = loc;
-        playerCooldowns = new PlayerCooldowns();
         fightPit = new BoundingBox(-206, 62, 63, -122, 70, 148);
     }
 
@@ -33,10 +31,6 @@ public class Lobby {
         eventBoard = new EventBoard();
         boardDisplay = new BoardDisplay();
         statsBoard = new StatsBoard();
-    }
-
-    public void shutdownLobby() {
-        playerCooldowns.shutdown();
     }
 
     private void initLobbyBoards() {

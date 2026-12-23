@@ -30,6 +30,7 @@ import org.bingo4.Items.Uncraftable.Default.DefaultSteak;
 import org.bingo4.Items.Uncraftable.Default.DefaultSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool;
 import org.bingo4.Items.Uncraftable.Default.AnarchistMace;
+import org.bingo4.Items.Uncraftable.Default.DefaultTool2;
 import org.bingo4.Items.Uncraftable.Default.PhoenixAxe;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.Minimap;
@@ -56,6 +57,7 @@ public enum ItemList {
     DIAMOND_CHESTPLATE(new DiamondChestplate()),
     DIAMOND_LEGGINGS(new DiamondLeggings()),
     DIAMOND_BOOTS(new DiamondBoots()),
+    CHAINMAIL_LEGGINGS(new ChainLeggings()),
 
     STARTING_ELYTRA(new StartingElytra()),
 
@@ -67,6 +69,7 @@ public enum ItemList {
     PHOENIX_AXE(new PhoenixAxe()),
     DEFAULT_BOW(new DefaultBow()),
     DEFAULT_TOOL(new DefaultTool()),
+    DEFAULT_TOOL_2(new DefaultTool2()),
     DEFAULT_STEAK(new DefaultSteak()),
     MINIMAP(new Minimap()),
     VOIDBOX(new VoidBox()),

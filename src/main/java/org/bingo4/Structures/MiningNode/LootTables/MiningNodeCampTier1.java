@@ -37,10 +37,10 @@ public class MiningNodeCampTier1 extends MiningNodeCampLoot {
     protected CustomChestLootPool getArmorPool(Random random) {
         CustomChestLootPool pool = new CustomChestLootPool();
         pool.addLootPoolItem(
-                new LootPoolItem(COPPER_HELMET.item().getResult(), 5),
+//                new LootPoolItem(COPPER_HELMET.item().getResult(), 5),
                 new LootPoolItem(COPPER_CHESTPLATE.item().getResult(), 6),
-                new LootPoolItem(COPPER_LEGGINGS.item().getResult(), 6),
-                new LootPoolItem(COPPER_BOOTS.item().getResult(), 5));
+                new LootPoolItem(COPPER_LEGGINGS.item().getResult(), 6));
+//                new LootPoolItem(COPPER_BOOTS.item().getResult(), 5));
         return pool;
     }
 

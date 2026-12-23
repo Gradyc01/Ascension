@@ -55,7 +55,7 @@ public abstract class MiningNodeCampLoot extends CustomChestLoot implements Floo
 
     @Override
     public Block changeBlock(Block block, Random r, FloodBlocks floodBlocks) {
-        block.setType(floodBlocks.chooseNextMaterial(r));
+        block.setType(floodBlocks.chooseNextMaterial(block.getLocation(), r));
         return block;
     }
 

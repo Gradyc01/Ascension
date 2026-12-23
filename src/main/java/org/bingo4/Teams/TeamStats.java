@@ -55,6 +55,10 @@ public class TeamStats {
     public void setLinesObtained(int linesObtained) {
         this.linesObtained = linesObtained;
         BingoLockdown bingoLockdown = plugin.getSettingsUI().getSettings().getTimeline().getBingoLockdown();
+
+        if (bingoLockdown.isEventOngoing() && !isBingoLockdown() && bingoLockdown.getTeam().equals(team)) {
+            bingoLockdown.failed();
+        }
         if (bingoLockdown.canStartEvent(team)) {
             bingoLockdown.start(team);
         }

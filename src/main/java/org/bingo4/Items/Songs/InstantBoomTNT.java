@@ -8,11 +8,13 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.WindCharge;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -52,7 +54,7 @@ public class InstantBoomTNT extends Active {
     @Override
     protected void uponUse(PlayerData playerData, ItemStack item) {
         Player player = playerData.getPlayer();
-        player.setCooldown(item, 15 * 20);
+        player.setCooldown(item, 7 * 20);
     }
 
     private void spawnExplosive(PlayerInteractEvent e, Location loc) {
@@ -63,8 +65,16 @@ public class InstantBoomTNT extends Active {
         // Effect 1: a real (small) explosion, credited to the player who used the item
         world.createExplosion(loc, EXPLOSION_POWER, SET_FIRE, BREAK_BLOCKS, source);
 
-        // Effect 2: fake "5 TNTs" knockback on every player nearby
-        for (Player target : world.getNearbyPlayers(loc, LAUNCH_RADIUS)) {
+        Collection<Player> targets = world.getNearbyPlayers(loc, LAUNCH_RADIUS);
+
+        // Effect 2: wind charge burst on each player for the fall protection
+        for (Player target : targets) {
+            WindCharge charge = world.spawn(target.getLocation(), WindCharge.class);
+            charge.explode();
+        }
+
+        // Effect 3: fake "5 TNTs" knockback, applied last so it replaces the wind knockback
+        for (Player target : targets) {
             Location targetCenter = target.getBoundingBox().getCenter().toLocation(world);
             Vector direction = targetCenter.toVector().subtract(loc.toVector());
             double distance = direction.length();

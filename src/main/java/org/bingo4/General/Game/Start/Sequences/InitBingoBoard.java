@@ -27,21 +27,19 @@ public class InitBingoBoard extends GameSequences {
     @Override
     public void run(GameLauncher game) {
         BingoItemManager bingoItemManager = plugin.getManager();
-        List<BingoItem> common = bingoItemManager.getItems("Common", 10 + 10);
-        List<BingoItem> uncommon = bingoItemManager.getItems("Uncommon", 15 + 15);
-        List<BingoItem> rare = bingoItemManager.getItems("Rare", 35 + 0);
-        List<BingoItem> veryRare = bingoItemManager.getItems("Very Rare", 10 + 0);
-        List<BingoItem> legendary = bingoItemManager.getItems("Legendary", 2 + 0);
+        List<BingoItem> common = bingoItemManager.getItems("Common", 10);
+        List<BingoItem> uncommon = bingoItemManager.getItems("Uncommon", 15);
+        List<BingoItem> rare = bingoItemManager.getItems("Rare", 25);
+        List<BingoItem> veryRare = bingoItemManager.getItems("Very Rare", 10);
+        List<BingoItem> legendary = bingoItemManager.getItems("Legendary", 2);
 
         List<BingoItem> counters = new ArrayList<>();
-        counters.addAll(common.subList(0, 10));
-        counters.addAll(uncommon.subList(0, 15));
         counters.addAll(rare);
         counters.addAll(veryRare);
         counters.addAll(legendary);
         List<BingoItem> initial = new ArrayList<>();
-        initial.addAll(common.subList(10, common.size()));
-        initial.addAll(uncommon.subList(15, uncommon.size()));
+        initial.addAll(common);
+        initial.addAll(uncommon);
 
         BingoData bingoData = plugin.getBingoData();
         bingoData.setItemList(initial, counters);

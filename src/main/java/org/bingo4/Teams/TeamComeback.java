@@ -46,14 +46,12 @@ public class TeamComeback {
     }
 
     public int calculateBingoLockdownGameScoreAmount() {
-        int gameScore = team.getTeamStats().getGameScore();
-        double scoreAmount;
-        if (comebackStrength < 0) {
-            scoreAmount = (gameScore + (gameScore * Math.clamp(comebackStrength - 0.1, -1, 0)));
-        } else {
-            scoreAmount = Math.max(gameScore, Math.max(team.getTeamStats().getGameScoreDifferential() - 10, gameScore + (gameScore * comebackStrength)));
+        int claimedSlots = plugin.getBingoData().getClaimedSlotsNum(team);
+        double scoreAmount = 2 * claimedSlots ;
+        if (Math.abs(comebackStrength) > 0.3) {
+            scoreAmount *= (1 + (comebackStrength / 2));
         }
-        TextUtil.debugText(String.format("[Team %s's Comeback] From this bingo lockdown earns %s points", team.getLeader().getName(), scoreAmount));
+        TextUtil.debugText(String.format("[Team %s's Comeback] From this bingo lockdown earns %s points", team.getName(), scoreAmount));
         return (int) scoreAmount;
     }
 

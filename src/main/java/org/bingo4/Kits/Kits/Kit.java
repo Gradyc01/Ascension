@@ -2,6 +2,7 @@ package org.bingo4.Kits.Kits;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.kyori.adventure.text.Component;
 import org.bingo4.Items.ItemList;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Kits.AbilityItem;
@@ -27,6 +28,10 @@ import java.util.Map;
 import java.util.Set;
 
 import static java.util.logging.Level.WARNING;
+import static org.bingo4.Utility.TextUtil.AQUA;
+import static org.bingo4.Utility.TextUtil.RED;
+import static org.bingo4.Utility.TextUtil.YELLOW;
+import static org.bingo4.Utility.TextUtil.parseLore;
 import static org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES;
 
 public abstract class Kit implements JsonSection {
@@ -241,6 +246,7 @@ public abstract class Kit implements JsonSection {
         ItemMeta meta = item.getItemMeta();
         meta.customName(TextUtil.makeText(getDisplayName(), TextUtil.YELLOW));
         meta.addItemFlags(HIDE_ATTRIBUTES);
+        meta.lore(getStatLore());
         item.setItemMeta(meta);
         return item;
     }
@@ -255,5 +261,10 @@ public abstract class Kit implements JsonSection {
 
     public String getKey() {
         return key;
+    }
+
+    public List<Component> getStatLore() {
+        return parseLore("%cHealth: %c" + getMaxHealth() + "%c♡",
+                AQUA, YELLOW, RED);
     }
 }

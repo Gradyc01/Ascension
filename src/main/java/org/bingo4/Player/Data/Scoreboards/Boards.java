@@ -52,7 +52,7 @@ public abstract class Boards {
     }
 
     protected void displayTeamMembers(Objective board, int startingLine) {
-        Team team = playerData.getPlayerTeam().getTeam();
+        Team team = playerData.getPlayerTeam().getTeamOrNull();
         int teamSize = Bingo4.getInstance().getSettingsUI().getSettings().getTeamSize();
         if (team == null) {
             for (int i = startingLine; i > Math.max(startingLine - teamSize + 1, startingLine - 2); i--) {

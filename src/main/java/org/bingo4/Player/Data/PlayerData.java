@@ -2,6 +2,7 @@ package org.bingo4.Player.Data;
 
 import net.kyori.adventure.audience.Audience;
 import org.bingo4.Bingo4;
+import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Items.Uncraftable.MainMenu;
 import org.bingo4.MainMenuUI.Map.MapTransmitRange;
 import org.bingo4.Player.Cooldowns.Death.PlayerDeath;
@@ -153,6 +154,9 @@ public class PlayerData {
         playerKits.giveKit();
         configurePlayerUponJoiningServer(player);
         player.setHealth(player.getAttribute(MAX_HEALTH).getValue());
+        for (Ability ability : getPlayerAbilities().getRegisteredAbilities()) {
+            plugin.getTimeline().getPlayerCooldowns().refreshCooldown(this, ability, ability.getCooldownTicks(this) / 10);
+        }
         playerLobbyState = 1;
     }
 

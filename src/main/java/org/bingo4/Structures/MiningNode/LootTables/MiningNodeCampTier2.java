@@ -18,9 +18,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import static org.bingo4.Items.ItemList.*;
-import static org.bingo4.Items.ItemList.COPPER_BOOTS;
-import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_1;
+import static org.bingo4.Items.ItemList.CHAINMAIL_LEGGINGS;
+import static org.bingo4.Items.ItemList.GOLD_CHESTPLATE;
+import static org.bingo4.Items.ItemList.IRON_BOOTS;
+import static org.bingo4.Items.ItemList.IRON_HELMET;
 import static org.bingo4.MainMenuUI.Map.MapItem.MINING_CAMP_2;
 
 public class MiningNodeCampTier2 extends MiningNodeCampLoot {
@@ -45,10 +46,10 @@ public class MiningNodeCampTier2 extends MiningNodeCampLoot {
     protected CustomChestLootPool getArmorPool(Random random) {
         CustomChestLootPool pool = new CustomChestLootPool();
         pool.addLootPoolItem(
-                new LootPoolItem(GOLD_HELMET.item().getResult(), 5),
+                new LootPoolItem(IRON_HELMET.item().getResult(), 5),
                 new LootPoolItem(GOLD_CHESTPLATE.item().getResult(), 6),
-                new LootPoolItem(GOLD_LEGGINGS.item().getResult(), 6),
-                new LootPoolItem(GOLD_BOOTS.item().getResult(), 5));
+                new LootPoolItem(CHAINMAIL_LEGGINGS.item().getResult(), 6),
+                new LootPoolItem(IRON_BOOTS.item().getResult(), 5));
         return pool;
     }
 

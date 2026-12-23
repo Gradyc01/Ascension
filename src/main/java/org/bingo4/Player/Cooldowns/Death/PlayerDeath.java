@@ -107,7 +107,7 @@ public class PlayerDeath {
         Location deathLoc = p.getLastDeathLocation();
 //        double euclidean = Math.pow(Math.pow(loc.getBlockX() - deathLoc.getBlockX(), 2) +
 //                Math.pow(loc.getY() - deathLoc.getY(), 2) + Math.pow(loc.getBlockZ() - deathLoc.getBlockZ(), 2), 0.5);
-        if (loc.distance(deathLoc) > 30) {
+        if (!loc.getWorld().equals(deathLoc.getWorld())|| loc.distance(deathLoc) > 30) {
             p.teleport(p.getLastDeathLocation());
         }
     }

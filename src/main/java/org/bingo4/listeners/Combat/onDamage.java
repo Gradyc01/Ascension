@@ -20,6 +20,8 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
+import static org.bingo4.Interfaces.AttackType.ABILITY;
+import static org.bingo4.Interfaces.AttackType.ABILITY_DAMAGE;
 import static org.bingo4.Interfaces.AttackType.EXPLOSION;
 import static org.bingo4.Interfaces.AttackType.MELEE;
 import static org.bingo4.Interfaces.AttackType.PROJECTILE;
@@ -81,6 +83,10 @@ public class onDamage extends PlayerCombat {
     private AttackType dealWithDifferentAttackTypes(EntityDamageByEntityEvent event) {
         AttackType attackType = UNKNOWN;
 
+        if (isAbilityAttack(event)) {
+            return ABILITY;
+        }
+
         if (isMeleeAttack(event)) {
             dealWithMeleeAttacks(event);
             attackType = MELEE;
@@ -116,7 +122,10 @@ public class onDamage extends PlayerCombat {
     }
 
     private boolean isAbilityAttack(EntityDamageByEntityEvent event) {
-        return event.getDamager() instanceof LivingEntity && !event.getCause().equals(EntityDamageEvent.DamageCause.CUSTOM);
+        return event.getDamageSource()
+                .getDamageContext()
+                .get(AttackType.ABILITY_DAMAGE)
+                .orElse(false);
     }
 
     private boolean isProjectileAttack(EntityDamageByEntityEvent event) {

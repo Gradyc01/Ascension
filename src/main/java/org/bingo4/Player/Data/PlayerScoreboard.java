@@ -100,7 +100,7 @@ public class PlayerScoreboard implements PlayerDataObservers {
         List<PlayerData> allPlayers = PlayerUtil.getAllPlayingPlayers();
         teammates.addPlayer(player);
         allPlayers.remove(playerData);
-        if (playerData.getPlayerTeam().getTeam() != null) {
+        if (playerData.getPlayerTeam().getTeamOrNull() != null) {
             for (Player p : playerData.getPlayerTeam().getTeam().getTeamMembers()) {
                 teammates.addPlayer(p);
                 allPlayers.remove(PlayerUtil.getPlayerData(p));

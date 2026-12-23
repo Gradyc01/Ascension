@@ -112,7 +112,6 @@ public class Robinhood extends Active implements ShootsProjectiles {
     public boolean applyKey(EntityShootBowEvent event, ItemStack weapon) {
         if (timeFrame.containsKey(event.getEntity().getUniqueId())) {
             RobinhoodTimeline robinhoodTimeline = timeFrame.get(event.getEntity().getUniqueId());
-            TextUtil.debugText("A");
             AbstractArrow e = (AbstractArrow) event.getProjectile();
 
             if (robinhoodTimeline.isCanFireShot(e)) {

@@ -26,7 +26,7 @@ public class NetherManager {
     private final Set<PlayerData> playerDataSet;
     private BukkitTask netherLoop;
     private int timePassed;
-    private static final int TOTAL_SECONDS = 30;
+    private static final int TOTAL_SECONDS = 300;
 
     public NetherManager() {
         this.netherInstances = new ArrayList<>();

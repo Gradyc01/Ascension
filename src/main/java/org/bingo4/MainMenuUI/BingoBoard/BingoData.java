@@ -8,6 +8,7 @@ import org.bingo4.Items.ItemLists.BingoItem;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerUtil;
 import org.bingo4.Teams.Team;
+import org.bingo4.Teams.TeamUtil;
 import org.bingo4.Utility.ItemComparison;
 import org.bingo4.Utility.SoundUtil;
 import org.bingo4.Utility.TextUtil;
@@ -15,18 +16,24 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
 
 public class BingoData {
 
     private final Bingo4 plugin;
-    private List<BingoItem> itemList;
+    private Map<Team, List<BingoItem>> itemLists;
+//    private List<BingoItem> itemList;
     private final List<BingoSlot> bingoSlots;
     private final Map<PlayerData, List<BingoSlot>> playerSlotMap;
 
     public BingoData(Bingo4 ab) {
         this.plugin = ab;
-        itemList = new ArrayList<>();
+        itemLists = new HashMap<>();
+//        itemList = new ArrayList<>();
         bingoSlots = new ArrayList<>();
         playerSlotMap = new HashMap<>();
         resetPlayers();
@@ -47,7 +54,6 @@ public class BingoData {
             }
         }
     }
-
 
     public void claimItem(PlayerData pD) {
         List<BingoSlot> slots = getBingoSlots();
@@ -104,12 +110,14 @@ public class BingoData {
     public void completeClaimItem(PlayerData pD, BingoSlot bingoSlot, boolean forceLockSlot) {
         pD.getPlayerTeam().getTeam().getTeamStats().addGameScore(3, pD);
         pD.getPlayerTeam().getTeam().getTeamStats().addItemObtained();
-        if (bingoSlot.getClaimer() != null) bingoSlot.getClaimer().getPlayerTeam().getTeam().getTeamStats().addGameScore(-2, pD);
+        if (bingoSlot.getClaimer() != null) {
+            bingoSlot.getClaimer().getPlayerTeam().getTeam().getTeamStats().addGameScore(-2, pD);
+        }
         pD.getPlayerStats().addItemsObtained();
         sendItemObtainedMessage(pD, bingoSlot);
 
         changeBoardItemAfterClaim(pD, bingoSlot, forceLockSlot);
-        checkForLineCompletion(pD); //Also adds an item obtained (idk where else to put it)
+        checkForLineCompletion(pD);
         updateScoreboard();
     }
 
@@ -128,6 +136,16 @@ public class BingoData {
 
     public boolean itemOnBoard(ItemStack item) {
         return getBingoSlotByItem(item) != null;
+    }
+
+    public int getClaimedSlotsNum(Team team) {
+        int num = 0;
+        for (BingoSlot slot : bingoSlots) {
+            if (teamHasSlot(slot, team)) {
+                num++;
+            }
+        }
+        return num;
     }
 
     private void sendItemObtainedMessage(PlayerData pD, BingoSlot slot) {
@@ -160,6 +178,7 @@ public class BingoData {
 
         int newLines = calculateTotalLines(hasItems);
         Team team = playerData.getPlayerTeam().getTeam();
+
         team.getTeamStats().setLinesObtained(newLines);
     }
 
@@ -194,82 +213,6 @@ public class BingoData {
         return 0;
     }
 
-
-
-//    private void giveRewards(Player p) {
-//        PotionEffect rewardEffect = new PotionEffect(PotionEffectType.REGENERATION, 16 * 20, 0);
-//        PlayerData pD = PlayerUtil.getPlayerData(p);
-//        //Individual Rewards
-//        soloRewards(rewardEffect, p, pD);
-//        //Other Teammates rewards
-//        teamRewards(rewardEffect, pD);
-//    }
-//
-//    private void giveExp(PlayerData pD) {
-////        pD.getPlayerSkills().getBoardEfficiency().addExp(2);
-//        List<Player> otherTeamMembers = pD.getPlayerTeam().getTeam().getOtherTeamMembers(pD.getPlayer());
-//        for (Player p : otherTeamMembers) {
-////            PlayerUtil.getPlayerData(p).getPlayerSkills().getBoardEfficiency().addExp(1);
-//        }
-//    }
-//
-//    private void soloRewards(PotionEffect effect, Player p, PlayerData pD) {
-//        p.giveExp(7);
-////        pD.getPlayerUnlocks().addUnlockTokens(PlayerUnlocks.AMOUNT_RARE, true);
-//        giveXPTome(pD);
-//        p.addPotionEffect(effect);
-//    }
-//
-//    private void teamRewards(PotionEffect effect, PlayerData pD) {
-//        List<Player> otherTeamMembers = pD.getPlayerTeam().getTeam().getOtherTeamMembers(pD.getPlayer());
-//        for (Player p : otherTeamMembers) {
-////            PlayerUtil.getPlayerData(p).getPlayerUnlocks().addUnlockTokens(PlayerUnlocks.AMOUNT_UNCOMMON, true);
-//            giveXPTome(PlayerUtil.getPlayerData(p));
-//            p.addPotionEffect(effect);
-//        }
-//    }
-//
-//    private void giveLineRewards(Team team) {
-//        team.getTeamStats().addGameScore(5);
-//        Component text = TextUtil.topBorder(TextUtil.YELLOW)
-//                .append(TextUtil.makeText("\nYour team has completed a line!\n", TextUtil.BLUE))
-//                .append(TextUtil.bottomBorder(TextUtil.YELLOW));
-//        Title title = TextUtil.makeTitle(TextUtil.makeText("LINE COMPLETED!", TextUtil.GOLD),
-//                1, 2,0.5);
-//        for (Player teamMember : team.getTeamMembers()) {
-//            teamMember.sendMessage(text);
-//            teamMember.showTitle(title);
-//            teamMember.playSound(teamMember.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 0.0f);
-//            PlayerUtil.giveItem(teamMember,
-//                    MakeshiftSkull.getInstance().getResult(),
-//                    NetherStar.getInstance().getResult(2));
-//            PlayerData pD = PlayerUtil.getPlayerData(teamMember);
-////            pD.getPlayerUnlocks().addUnlockTokens(PlayerUnlocks.AMOUNT_LEGENDARY * 2);
-//        }
-//    }
-
-//    private void giveXPTome(PlayerData pD) {
-//        Player p = pD.getPlayer();
-//        if (pD.getPlayerStats().getSetting(PlayerStats.autoTome)) {
-//            int exp = Integer.MAX_VALUE;
-////            Skills lowestSkill = null;
-////            for (Skills skill : List.of(skills.getCombat(), skills.getForaging(), skills.getMining())) {
-////                if (skill.getExp() < exp) {
-////                    exp = skill.getExp();
-////                    lowestSkill = skill;
-////                }
-////            }
-////            if (lowestSkill == null) return;
-////            lowestSkill.addExp(70);
-////            p.sendMessage(TextUtil.makeText("[Auto Tome] ", TextUtil.BLUE)
-////                    .append(TextUtil.makeText("XP Tome from the Board has been auto claimed into ", TextUtil.DARK_GREEN))
-////                    .append(TextUtil.makeText(lowestSkill.getSkillName(), TextUtil.GOLD)));
-//        } else {
-//            PlayerUtil.giveItem(p, XPTome.getInstance().getResult());
-//        }
-//    }
-
-
     private void changeBoardItemAfterClaim(PlayerData pD, BingoSlot slot) {
         changeBoardItemAfterClaim(pD, slot, false);
     }
@@ -277,10 +220,34 @@ public class BingoData {
     private void changeBoardItemAfterClaim(PlayerData pD, BingoSlot slot, boolean forceLockSlot) {
         PlayerData oldClaimer = slot.getClaimer();
         slot.setClaimer(pD);
-        if (itemList.isEmpty() || forceLockSlot) {
+
+        Team team = pD.getPlayerTeam().getTeam();
+        List<BingoItem> teamBingoItems = itemLists.getOrDefault(team, List.of());
+        if (teamBingoItems.isEmpty() || forceLockSlot) {
             slot.setLocked();
         } else {
-            slot.setItem(itemList.removeFirst());
+//            slot.setItem(itemList.removeFirst());
+            boolean itemChanged = false;
+            for (int i = 0; i < teamBingoItems.size(); i++) {
+                BingoItem bingoItem = teamBingoItems.get(i);
+                if (getBingoSlotByItem(bingoItem.getItem()) == null) {
+                    TextUtil.debugText(String.format("[BingoData Team: %s] Changing Bingo Slot item: %s --> %s",
+                            team.getName(),
+                            TextUtil.getItemNameString(slot.getItem()),
+                            TextUtil.getItemNameString(bingoItem.getItem())));
+                    slot.setItem(bingoItem);
+                    teamBingoItems.remove(i);
+                    itemChanged =true;
+                    break;
+                }
+            }
+            if (!itemChanged) {
+                TextUtil.debugText(String.format("Failed to find bingoItem after going " +
+                                "through the entire list of bingoItems for team %s",
+                                team.getName()),
+                        Level.WARNING);
+                slot.setLocked();
+            }
         }
         checkForLineCompletion(oldClaimer);
     }
@@ -290,6 +257,12 @@ public class BingoData {
         if (team == null) {
             return false;
         }
+        return teamHasSlot(slot, team);
+//        List<PlayerData> playerData = team.getTeamMembersData();
+//        return slot.getClaimer() != null && playerData.contains(slot.getClaimer());
+    }
+
+    private boolean teamHasSlot(BingoSlot slot, Team team) {
         List<PlayerData> playerData = team.getTeamMembersData();
         return slot.getClaimer() != null && playerData.contains(slot.getClaimer());
     }
@@ -309,8 +282,12 @@ public class BingoData {
      * @param counterClaimItems - starting counter-claim item list
      */
     public void setItemList(List<BingoItem> initialItems, List<BingoItem> counterClaimItems) {
-        this.itemList = counterClaimItems;
-        Collections.shuffle(itemList);
+//        Collections.shuffle(itemList);
+        this.itemLists = new HashMap<>();
+        for (Team team : TeamUtil.getEveryTeam()) {
+            this.itemLists.put(team, new ArrayList<>(counterClaimItems));
+        }
+
         setInitialItems(initialItems);
     }
 

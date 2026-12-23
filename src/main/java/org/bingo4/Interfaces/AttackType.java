@@ -1,5 +1,9 @@
 package org.bingo4.Interfaces;
 
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.pointer.Pointer;
+import net.kyori.adventure.pointer.Pointers;
+import org.bingo4.Bingo4;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
@@ -11,6 +15,9 @@ public enum AttackType {
     EXPLOSION("explosion"),
     UNKNOWN("unknown"),
     ABILITY("ability");
+
+    public static final Pointer<Boolean> ABILITY_DAMAGE =
+            Pointer.pointer(Boolean.class, Key.key(Bingo4.getInstance().getName(), "ability_damage"));
 
     private final String type;
 //    private final AbilityDamageHandler handler;
@@ -30,17 +37,23 @@ public enum AttackType {
 
     public void createAbilityDamageEvent(LivingEntity attacker, LivingEntity victim, AbilityDamageHandler handler) {
         if (!isAbilityDamage()) {
-            throw new RuntimeException("AttackType is not an ability");
+            throw new IllegalStateException("AttackType is not an ability");
         }
 
-        DamageSource damageSource = DamageSource.builder(DamageType.GENERIC)
+        DamageType type = attacker instanceof Player
+                ? DamageType.PLAYER_ATTACK
+                : DamageType.MOB_ATTACK;
+
+        DamageSource damageSource = DamageSource.builder(type)
                 .withCausingEntity(attacker)
-                .withDamageLocation(victim.getLocation())
                 .withDirectEntity(attacker)
+                .withDamageContext(context -> context.withStatic(ABILITY_DAMAGE, true))
                 .build();
 
-        victim.damage(handler.setAbilityDamage(attacker, victim,
-                victim instanceof Player, attacker instanceof Player), damageSource);
+        double damage = handler.setAbilityDamage(attacker, victim,
+                victim instanceof Player, attacker instanceof Player);
+
+        victim.damage(damage, damageSource);
     }
 
 //    public void createAbilityDamageEvent(LivingEntity attacker, LivingEntity victim) {

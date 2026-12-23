@@ -56,6 +56,9 @@ public class PlayerTeam implements PlayerDataObservers {
         }
         if (hasInviteFrom(sender)) {
             try {
+                if (team != null) {
+                    team.removePlayer(playerData);
+                }
                 if (!sender.getPlayerTeam().getTeam().addPlayer(playerData)) {
                     errorMessage("Unable to accept the invite, Party may be full");
                 }
@@ -63,6 +66,9 @@ public class PlayerTeam implements PlayerDataObservers {
             } catch (NullPointerException e) {
                 errorMessage("Party no longer exists");
                 removeInviteFromWho(sender);
+                if (team != null) {
+                    team.addPlayer(playerData);
+                }
             }
         }
     }
@@ -98,6 +104,10 @@ public class PlayerTeam implements PlayerDataObservers {
 
     public Team getTeam() {
         if (team == null) setTeam(createOrGetTeam());
+        return team;
+    }
+
+    public Team getTeamOrNull() {
         return team;
     }
 

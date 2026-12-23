@@ -6,6 +6,7 @@ import org.bingo4.Utility.TextUtil;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -66,6 +67,29 @@ public class FloodBlocks {
         }
     }
 
+    public Material chooseNextMaterial(Location location, Random r) {
+        int nextMaterial = r.nextInt(0, totalWeight);
+        int indexWeight = 0;
+
+        for (Map.Entry<Material, Integer> flood : floodable.getUnFloodables().entrySet()) {
+            indexWeight += flood.getValue();
+            if (indexWeight > nextMaterial) {
+                Material material = flood.getKey();
+                if (material == Material.WATER || material == Material.LAVA) {
+                    Block block = location.getBlock();
+                    if (block.getRelative(BlockFace.NORTH).isEmpty()
+                            || block.getRelative(BlockFace.SOUTH).isEmpty()
+                            || block.getRelative(BlockFace.EAST).isEmpty()
+                            || block.getRelative(BlockFace.WEST).isEmpty()
+                            || block.getRelative(BlockFace.DOWN).isEmpty()) {
+                        continue;
+                    }
+                }
+                return material;
+            }
+        }
+        return floodable.getUnFloodables().entrySet().iterator().next().getKey();
+    }
     public Material chooseNextMaterial(Random r) {
         int nextMaterial = r.nextInt(0, totalWeight);
         int indexWeight = 0;

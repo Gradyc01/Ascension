@@ -378,17 +378,18 @@ public class PlayerArmor implements PlayerDataObservers {
         if (n.startsWith("LEATHER")) tier = 0;
         else if (n.startsWith("COPPER")) tier = 1;
         else if (n.startsWith("GOLD")) tier = 2;
-        else if (n.startsWith("IRON")) tier = 3;
-        else if (n.startsWith("DIAMOND")) tier = 4;
-        else if (n.startsWith("NETHERITE")) tier = 5;
+        else if (n.startsWith("CHAINMAIL")) tier = 3;
+        else if (n.startsWith("IRON")) tier = 4;
+        else if (n.startsWith("DIAMOND")) tier = 5;
+        else if (n.startsWith("NETHERITE")) tier = 6;
         else return 0;
 
         int[][] table = {
-                //   leather copper gold iron diamond netherite (Leather is 0 so that it's always last)
-                {0, 2, 2, 2, 3, 3}, // HEAD
-                {0, 4, 5, 6, 8, 8}, // CHEST
-                {0, 3, 3, 5, 6, 6}, // LEGS
-                {0, 1, 1, 2, 3, 3}, // FEET
+                //   leather copper gold chain iron diamond netherite (Leather is 0 so that it's always last)
+                {0, 2, 2, 2, 2, 3, 3}, // HEAD
+                {0, 4, 5, 5, 6, 8, 8}, // CHEST
+                {0, 3, 3, 4, 5, 6, 6}, // LEGS
+                {0, 1, 1, 1, 2, 3, 3}, // FEET
         };
         int row = switch (slot) {
             case HEAD -> 0;

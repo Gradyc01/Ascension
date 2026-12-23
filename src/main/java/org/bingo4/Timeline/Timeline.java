@@ -272,7 +272,7 @@ public abstract class Timeline {
 
     public Pair<String, Integer> getNextBigEvent() {
         if (nextBigEvent.isEmpty()) {
-            return new MutablePair<>("Final Bingo4", STARTING_MINUTES);
+            return new MutablePair<>("Game Ends In", STARTING_MINUTES);
         }
         return nextBigEvent.getFirst();
     }
@@ -290,6 +290,15 @@ public abstract class Timeline {
     public int getTimePassed() {
         return STARTING_MINUTES - MINUTES;
     }
+
+    /**
+     * Gets the time remaining as a percentage from 0.0 - 1.0
+     * @return double that represents time as percentage
+     */
+    public double getTimeRemainingAsPercentage() {
+        return Math.clamp((double) MINUTES / STARTING_MINUTES, 0.0, 1.0);
+    }
+
     public int getTimeTillNextBigEvent() {
         return MINUTES - (STARTING_MINUTES - getNextBigEvent().getRight());
     }
