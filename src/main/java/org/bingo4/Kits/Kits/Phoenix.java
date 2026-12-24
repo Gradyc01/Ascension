@@ -16,6 +16,7 @@ import static org.bingo4.Items.ItemList.ARTEMIS_SPEAR;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
 import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
+import static org.bingo4.Items.ItemList.DEFAULT_TOOL_2;
 import static org.bingo4.Items.ItemList.EXPLOSIVE_SHOT;
 import static org.bingo4.Items.ItemList.LEATHER_BOOTS;
 import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
@@ -59,8 +60,7 @@ public class Phoenix extends Kit {
                 new WeaponItem(PHOENIX_AXE, 0, MELEE, playerData),
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
-                new KitItem(DEFAULT_TOOL.item().getKey(), DEFAULT_TOOL.item().getResult(), 3, playerData),
-                new KitItem(VOIDBOX, 4, playerData),
+                new KitItem(DEFAULT_TOOL_2, 3, playerData),
                 new KitItem(MINIMAP, 8, playerData),
                 new KitItem("default_arrow", new ItemStack(Material.ARROW), 9, playerData)
         ));

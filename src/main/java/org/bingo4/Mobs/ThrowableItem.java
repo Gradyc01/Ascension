@@ -5,6 +5,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.bukkit.Location;
@@ -13,27 +14,34 @@ import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.inventory.CraftItemStack;
 import org.bukkit.event.entity.EntityRemoveEvent;
 
-public class ThrowableItem extends ItemEntity {
-    private static final int GROUND_LIFETIME_TICKS = 5 * 60 * 20; // default ground lifetime (pick your value)
-    private static final int AFTER_HIT_TICKS = 30 * 20;           // remaining ground time after a hit
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
-    private int groundTicks = 0;
-    private int groundLimit = GROUND_LIFETIME_TICKS;
+public class ThrowableItem extends ItemEntity {
+
+    private static final int GROUND_LIFETIME_TICKS = 30 * 20; // default ground lifetime (pick your value)
+    private static final int AFTER_HIT_TICKS = 30 * 20;           // remaining ground time after a surviving hit
+    private static final double HIT_MARGIN = 0.3;                 // extra reach around targets
 
     private final float damage;
     private final boolean discardOnHit;
 
+    private int groundTicks = 0;
+    private int groundLimit = GROUND_LIFETIME_TICKS;
+
     public ThrowableItem(Location loc, org.bukkit.inventory.ItemStack bukkitStack,
-                         float damage, boolean discardOnHit) {
+                  float damage, boolean discardOnHit) {
         super(((CraftWorld) loc.getWorld()).getHandle(),
                 loc.getX(), loc.getY(), loc.getZ(),
                 CraftItemStack.asNMSCopy(bukkitStack));
         this.damage = damage;
         this.discardOnHit = discardOnHit;
 
-        // Never pickable, and (as a side effect) never merges with other items,
-        // since isMergable() is false while pickupDelay == 32767.
+        // Never pickable, and never merges with other items
+        // (isMergable() is false while pickupDelay == 32767).
         this.setNeverPickUp();
+        this.canMobPickup = false;
     }
 
     /** Throw it: set velocity, owner, then spawn. */
@@ -45,6 +53,17 @@ public class ThrowableItem extends ItemEntity {
         this.level().addFreshEntity(this);
     }
 
+    // Optional: flatter, more projectile-like flight for fast throws.
+    // @Override
+    // public double getDefaultGravity() {
+    //     return 0.01;
+    // }
+
+    @Override
+    public void playerTouch(Player player) {
+        // Intentionally empty: hits are handled in tickHit(), and this blocks any pickup path.
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -52,31 +71,44 @@ public class ThrowableItem extends ItemEntity {
         tickGroundDespawn();
     }
 
-//    @Override
-//    public void playerTouch(Player player) {
-//        if (!(this.level() instanceof ServerLevel serverLevel)) return;
-//        if (!player.isAlive() || player.isSpectator()) return;
-//
-//        Entity owner = this.getOwner();
-//        if (owner != null && owner.getUUID().equals(player.getUUID())) return; // don't hit the thrower
-//
-//        DamageSource source = serverLevel.damageSources().thrown(this, owner);
-//        if (player.hurtServer(serverLevel, source, this.damage) && this.discardOnHit) {
-//            this.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.HIT);
-//        }
-//    }
+    @Override
+    public void inactiveTick() {
+        super.inactiveTick();
+        tickGroundDespawn();
+    }
 
     private void tickHit() {
         if (this.isRemoved()) return;
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
 
         Entity owner = this.getOwner();
-        AABB box = this.getBoundingBox().inflate(0.1);
 
-        for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class, box)) {
+        // xo/yo/zo hold this tick's starting position, position() is where it ended up.
+        Vec3 start = new Vec3(this.xo, this.yo, this.zo);
+        Vec3 end = this.position();
+
+        // Broad phase: everything near the swept path.
+        AABB sweep = this.getBoundingBox()
+                .minmax(new AABB(start, start).inflate(0.125))
+                .inflate(HIT_MARGIN);
+
+        List<LivingEntity> hits = new ArrayList<>();
+        for (LivingEntity target : serverLevel.getEntitiesOfClass(LivingEntity.class, sweep)) {
             if (!target.isAlive() || target.isSpectator() || !target.isAttackable()) continue;
             if (owner != null && target.getUUID().equals(owner.getUUID())) continue;
 
+            // Narrow phase: does the item's path pass through the target's (inflated) box?
+            AABB targetBox = target.getBoundingBox().inflate(HIT_MARGIN + 0.125);
+            if (targetBox.contains(start) || targetBox.clip(start, end).isPresent()) {
+                hits.add(target);
+            }
+        }
+        if (hits.isEmpty()) return;
+
+        // Closest to where the item started this tick gets hit first.
+        hits.sort(Comparator.comparingDouble(t -> t.distanceToSqr(start)));
+
+        for (LivingEntity target : hits) {
             DamageSource source = serverLevel.damageSources().thrown(this, owner);
             if (target.hurtServer(serverLevel, source, this.damage)) {
                 if (this.discardOnHit) {
@@ -96,5 +128,4 @@ public class ThrowableItem extends ItemEntity {
             this.discard(EntityRemoveEvent.Cause.DESPAWN);
         }
     }
-
 }

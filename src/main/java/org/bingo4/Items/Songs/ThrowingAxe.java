@@ -26,7 +26,7 @@ public class ThrowingAxe extends Active {
         Player player = playerData.getPlayer();
         ThrowableItem throwableItem = new ThrowableItem(player.getEyeLocation(), item, 6, true);
         Vector vec = player.getLocation().getDirection();
-        throwableItem.launch(new Vec3(vec.getX(), vec.getY(), vec.getZ()).scale(.8), player);
+        throwableItem.launch(new Vec3(vec.getX(), vec.getY(), vec.getZ()).scale(2.0), player);
     }
 
     @Override

@@ -20,7 +20,16 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import static org.bingo4.Utility.TextUtil.AQUA;
+import static org.bingo4.Utility.TextUtil.DARK_PURPLE;
+import static org.bingo4.Utility.TextUtil.GREEN;
+import static org.bingo4.Utility.TextUtil.WHITE;
+import static org.bingo4.Utility.TextUtil.parseLore;
 
 public class DefaultTool2 extends CustomItem implements ItemClick {
     private static final long CLICK_WINDOW = 500;
@@ -35,7 +44,7 @@ public class DefaultTool2 extends CustomItem implements ItemClick {
     private final Map<UUID, Long> lastRightClick = new HashMap<>();
 
     public DefaultTool2() {
-        super("Default Tool", "default_tool");
+        super("Default Tool", "default_tool_2");
         registerItem();
     }
 
@@ -131,7 +140,19 @@ public class DefaultTool2 extends CustomItem implements ItemClick {
         meta.addEnchant(Enchantment.EFFICIENCY, 3, true);
         meta.addEnchant(Enchantment.UNBREAKING, 1, true);
         meta.customName(TextUtil.makeText(getDisplayName(), TextUtil.WHITE));
-        meta.lore(List.of(TextUtil.makeText("Sneak + Double Right-Click to cycle between tools", TextUtil.DARK_PURPLE)));
+//        meta.lore(List.of(TextUtil.makeText("Sneak + Double Right-Click to cycle between tools", TextUtil.DARK_PURPLE)));
+        meta.lore(parseLore("""
+                %cThe Global Tools available to everyone
+                
+                %cSneak + Double Right-Click to cycle between tools
+                
+                %cAvailable Tools
+                %c-Hatchet
+                -Pickaxe
+                -Shovel
+                -Hoe
+                -Voidbox""",
+                AQUA, DARK_PURPLE, WHITE, GREEN));
     }
 
     private void applyBoxMeta(ItemMeta meta) {

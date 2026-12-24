@@ -53,7 +53,6 @@ public class Default extends Kit {
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL_2, 3, playerData),
-                new KitItem(VOIDBOX, 4, playerData),
                 new KitItem(MINIMAP, 8, playerData),
                 new KitItem("default_arrow", new ItemStack(Material.ARROW), 9, playerData)
         ));
