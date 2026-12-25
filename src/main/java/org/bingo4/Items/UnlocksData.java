@@ -233,7 +233,6 @@ public class UnlocksData {
 //        IronAxe.getInstance();
 //        DiamondAxe.getInstance();
 //        NetheriteAxe.getInstance();
-        Shield.getInstance();
 //        Mace.getInstance();
     }
 

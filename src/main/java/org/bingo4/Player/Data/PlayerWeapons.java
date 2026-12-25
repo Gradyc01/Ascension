@@ -128,6 +128,11 @@ public class PlayerWeapons implements PlayerDataObservers{
         return null;
     }
 
+    public void clearRegisteredWeapons() {
+        meleeWeapons.clear();
+        projectileWeapons.clear();
+    }
+
     @Override
     public void updatePlayer() {
 

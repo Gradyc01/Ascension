@@ -3,6 +3,7 @@ package org.bingo4.Items;
 import org.bingo4.Interfaces.AbilityDamageHandler;
 import org.bingo4.Items.Armor.*;
 import org.bingo4.Items.Craftable.Craft;
+import org.bingo4.Items.Craftable.Vanilla.Shield;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Items.Songs.Cornucopia;
 import org.bingo4.Items.Songs.CounterFlash;
@@ -79,6 +80,7 @@ public enum ItemList {
     MINIMAP(new Minimap()),
     VOIDBOX(new VoidBox()),
     HADES_BOOK(new HadesBook()),
+    DEFAULT_SHIELD(new Shield()),
 
     CORNUCOPIA(new Cornucopia()),
     EVE_TEMPTATION(new EveTemptation()),

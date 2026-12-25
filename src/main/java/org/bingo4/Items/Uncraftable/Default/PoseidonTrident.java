@@ -26,9 +26,17 @@ public class PoseidonTrident extends CustomItem implements ComebackEnchants {
         meta.customName(TextUtil.makeText(getDisplayName(), TextUtil.PINK));
         meta.setUnbreakable(true);
         meta.addEnchant(LOYALTY, 1, true);
+        meta.setMaxStackSize(2);
         item.setItemMeta(meta);
         generateUniqueModelNumber(item);
         CustomItemTags.apply(item, LOCKED_INVENTORY);
+        return item;
+    }
+
+    @Override
+    public ItemStack getResult() {
+        ItemStack item = super.getResult();
+        item.setAmount(2);
         return item;
     }
 

@@ -75,6 +75,7 @@ public abstract class Kit implements JsonSection {
     private void giveKitItems() {
         Set<Integer> itemSlots = new HashSet<>();
         PlayerInventory inv = playerData.getPlayer().getInventory();
+        playerData.getPlayerItems().clearRegisteredWeapons();
         for (KitItem kitItem : kitItems) {
             ItemStack item = kitItem.getItem();
 

@@ -89,8 +89,6 @@ public class GiveBrawlItems extends GameSequences {
                 items.add(new ItemStack(Material.ANVIL, 1));
                 items.add(new ItemStack(Material.ARROW, 64));
                 items.add(new ItemStack(Material.GOLDEN_APPLE, 24));
-                items.add(Shield.getInstance().getResult());
-                items.add(Shield.getInstance().getResult());
                 PlayerUtil.giveItem(p, items);
                 players.removeFirst();
             }
@@ -208,7 +206,6 @@ public class GiveBrawlItems extends GameSequences {
                 new ImmutablePair<>(new ItemStack(Material.SPECTRAL_ARROW, 12), 11),
                 new ImmutablePair<>(new ItemStack(Material.SPECTRAL_ARROW, 8), 9),
                 new ImmutablePair<>(new ItemStack(Material.ARROW, 32), 7),
-                new ImmutablePair<>(Shield.getInstance().getResult(), 2),
                 new ImmutablePair<>(new ItemStack(Material.OAK_PLANKS, 64), 0)
         ));
     }

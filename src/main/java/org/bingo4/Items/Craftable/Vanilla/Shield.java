@@ -13,18 +13,11 @@ import org.bukkit.inventory.meta.Damageable;
 
 
 public class Shield extends Craft implements Vanilla {
-    private static Shield instance;
-    private Shield() {
+    public Shield() {
         super("Shield", "shield");
         result = initResult();
         recipe = initRecipe();
     }
-
-    public static Shield getInstance() {
-        if (instance == null) instance = new Shield();
-        return instance;
-    }
-
 
     @Override
     protected Recipe initRecipe() {

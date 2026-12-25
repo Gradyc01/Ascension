@@ -56,7 +56,6 @@ public class Poseidon extends Kit {
     private static List<KitItem> initKitItems(PlayerData playerData) {
         return new ArrayList<>(List.of(
                 new WeaponItem(POSEIDON_TRIDENT, 0, PROJECTILE, playerData),
-                new WeaponItem(POSEIDON_TRIDENT, 1, PROJECTILE, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL_2, 3, playerData),
                 new KitItem(MINIMAP, 8, playerData)

@@ -17,6 +17,7 @@ import java.util.List;
 import static org.bingo4.Items.ItemList.COUNTER_FLASH;
 import static org.bingo4.Items.ItemList.DARK_NIGHT;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
+import static org.bingo4.Items.ItemList.DEFAULT_SHIELD;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
 import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
 import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
@@ -62,6 +63,7 @@ public class Apollo extends Kit {
         return new ArrayList<>(List.of(
                 new WeaponItem(DEFAULT_SWORD, 0, MELEE, playerData),
                 new WeaponItem(DEFAULT_BOW, 1, PROJECTILE, playerData),
+                new KitItem(DEFAULT_SHIELD, 40, playerData),
                 new KitItem(DEFAULT_STEAK.item().getKey(), DEFAULT_STEAK.item().getResult(64), 2, playerData),
                 new KitItem(DEFAULT_TOOL_2, 3, playerData),
                 new KitItem(MINIMAP, 8, playerData),

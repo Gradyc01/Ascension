@@ -44,7 +44,7 @@ public class ForceOfNature extends Passive {
     public void uponDamagingEntity(EntityDamageByEntityEvent event, PlayerData attacker, LivingEntity victim, AttackType attackType, boolean isPlayerVictim) {
         if (attackType.equals(PROJECTILE) && attacker.getPlayerAbilities().tryUse(this)) {
             Player player = attacker.getPlayer();
-            PotionEffect potionEffect = getRandomEffect(isPlayerVictim ? 2 : 1, random);
+            PotionEffect potionEffect = getRandomEffect(isPlayerVictim ? 1 : 0, random);
             player.addPotionEffect(potionEffect);
             player.sendMessage(makeText("You have been blessed with ", GREEN)
                     .append(makeText(potionEffect.getType().getKey().getKey(), PINK))

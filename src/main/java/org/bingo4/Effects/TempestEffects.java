@@ -167,8 +167,8 @@ public class TempestEffects implements AbilityDamageHandler {
     @Override
     public double setAbilityDamage(LivingEntity attacker, LivingEntity victim, boolean isPlayerVictim, boolean isPlayerAttacker) {
         if (isPlayerVictim) {
-            return 8;
+            return 10;
         }
-        return 12;
+        return 16;
     }
 }

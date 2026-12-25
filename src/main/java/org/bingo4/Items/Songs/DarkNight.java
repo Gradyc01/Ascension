@@ -45,8 +45,8 @@ public class DarkNight extends Active {
 
     @Override
     protected void uponUse(PlayerData playerData, ItemStack item) {
-        PotionEffect darkness = new PotionEffect(DARKNESS, 60 * 20, 0, true);
-        PotionEffect nearBlind = new PotionEffect(BLINDNESS, 20 * 20, 0, true);
+        PotionEffect darkness = new PotionEffect(DARKNESS, 20 * 20, 0, true);
+        PotionEffect nearBlind = new PotionEffect(BLINDNESS, 10 * 20, 0, true);
         PotionEffect glow = new PotionEffect(GLOWING, 30 * 20, 0, true);
         PotionEffect farBlind = new PotionEffect(BLINDNESS, 5 * 20, 0, true);
         for (PlayerData pD : PlayerUtil.getAllPlayingPlayers()) {
