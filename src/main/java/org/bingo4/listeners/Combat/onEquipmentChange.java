@@ -54,7 +54,6 @@ public class onEquipmentChange implements Listener {
     /*Armor slots are managed by PlayerArmor, players can't change them by hand*/
     @EventHandler(ignoreCancelled = true)
     public void onArmorSlotClick(InventoryClickEvent event) {
-        if (!plugin.getGameState().inGame()) return;
         if (event.getSlotType() == InventoryType.SlotType.ARMOR) {
             event.setCancelled(true);
         }

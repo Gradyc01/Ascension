@@ -8,6 +8,7 @@ import org.bingo4.Kits.Kits.Barbarian;
 import org.bingo4.Kits.Kits.Default;
 import org.bingo4.Kits.Kits.Kit;
 import org.bingo4.Kits.Kits.Phoenix;
+import org.bingo4.Kits.Kits.Poseidon;
 import org.bingo4.Persistence.JsonSection;
 import org.bingo4.Utility.TextUtil;
 
@@ -48,7 +49,7 @@ public class PlayerKits implements JsonSection {
     private static List<Kit> getKitsForPlayer(PlayerData playerData) {
         return new ArrayList<>(List.of(
                 new Default(playerData), new Artemis(playerData), new Barbarian(playerData), new Anarchist(playerData)
-                , new Apollo(playerData), new Phoenix(playerData)
+                , new Apollo(playerData), new Phoenix(playerData), new Poseidon(playerData)
         ));
     }
 

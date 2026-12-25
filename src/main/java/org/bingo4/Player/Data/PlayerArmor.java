@@ -371,7 +371,7 @@ public class PlayerArmor implements PlayerDataObservers {
     /** Vanilla armor points per material/slot (item attribute defaults aren't exposed on old APIs). */
     private static double baseDefense(Material m, EquipmentSlot slot) {
         String n = m.name();
-        if (n.equals("ELYTRA")) return 1.0; // any real chestplate beats it
+        if (n.equals("ELYTRA")) return 10.0; // any real chestplate is beaten
         if (n.equals("TURTLE_HELMET")) return 2;
 
         int tier;

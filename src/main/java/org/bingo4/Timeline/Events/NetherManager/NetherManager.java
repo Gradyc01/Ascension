@@ -119,13 +119,13 @@ public class NetherManager {
 
         for (PlayerData pD : playerDataSet) {
             Player player = pD.getPlayer();
-//            = PlayerUtil.getPlayerData(player);
-//            if (pD == null) continue;
+            if (player.getWorld().equals(plugin.getNether())) {
+                Location newLocation = player.getLocation();
+                newLocation.setWorld(plugin.getWorld());
+                newLocation.setY(plugin.getWorld().getHighestBlockYAt(newLocation.getBlockX(), newLocation.getBlockZ()));
+                player.teleport(newLocation);
+            }
             pD.getPlayerScoreboard().makeGameBoard();
-            Location newLocation = player.getLocation();
-            newLocation.setWorld(plugin.getWorld());
-            newLocation.setY(plugin.getWorld().getHighestBlockYAt(newLocation.getBlockX(), newLocation.getBlockZ()));
-            player.teleport(newLocation);
         }
         playerDataSet.clear();
     }

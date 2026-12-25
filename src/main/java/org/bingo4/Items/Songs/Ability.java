@@ -115,8 +115,13 @@ public abstract class Ability extends CustomItem implements CooldownAble {
     protected void refreshCooldown(PlayerData playerData, int ticks) {
         if (!playerData.getPlayer().hasCooldown(getResult())) {
             PlayerAbilities playerAbilities = playerData.getPlayerAbilities();
-            if (playerAbilities.getTicksRemaining(this) < ticks) {
+            if (playerAbilities.getCharges(this) > 0) {
+                playerAbilities.setCharges(this, 0);
                 plugin.getTimeline().getPlayerCooldowns().refreshCooldown(playerData, this, ticks);
+            } else {
+                if (playerAbilities.getTicksRemaining(this) < ticks) {
+                    plugin.getTimeline().getPlayerCooldowns().refreshCooldown(playerData, this, ticks);
+                }
             }
         }
     }
@@ -151,6 +156,10 @@ public abstract class Ability extends CustomItem implements CooldownAble {
             colors.add(AQUA);
         }
         return parseLore(text.toString(), colors);
+    }
+
+    protected static List<Component> generateChargeLore(int seconds) {
+        return generateChargeLore(seconds, Map.of());
     }
 
     protected static List<Component> generateUsageLore(ItemKeyWord keyWord, String remainingText, TextColor... remainingColors) {

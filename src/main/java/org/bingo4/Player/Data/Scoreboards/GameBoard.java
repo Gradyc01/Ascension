@@ -40,13 +40,13 @@ public class GameBoard extends Boards {
     @Override
     public void makeBoard() {
         blankBoard(board, 0, 14);
+        bossBar.make();
 
         editLine(board, 10, TextUtil.makeText("  Bingo Board:  ", TextUtil.GOLD));
         editLine(board, 0, TextUtil.makeText("discord.gg/zAhJTXbFeB", TextUtil.YELLOW));
         update();
         updateTime();
         updateCooldowns();
-        bossBar.make();
     }
 
     @Override

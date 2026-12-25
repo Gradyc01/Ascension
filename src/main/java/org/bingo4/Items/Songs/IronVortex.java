@@ -62,8 +62,8 @@ public class IronVortex extends Active implements AbilityDamageHandler {
 
     @Override
     public List<Component> getUsageLore() {
-        return generateUsageLore(RIGHT_CLICK, "Pulled everyone to you giving them%c blindness%c and%c weakness%c for %c21 seconds%c.",
-                WHITE, DARK_PURPLE, WHITE, DARK_PURPLE, AQUA, DARK_PURPLE);
+        return generateUsageLore(RIGHT_CLICK, "Pulled everyone to you giving them%c blindness%c and%c weakness",
+                WHITE, DARK_PURPLE, WHITE);
     }
 
     @Override

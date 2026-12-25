@@ -69,6 +69,10 @@ public class BingoLockdown {
             TeamBingoLockdown teamBL = team.getTeamBingoLockdown();
             @Override
             public void run() {
+                if (teamBL == null) {
+                    cancel();
+                    return;
+                }
                 if (!eventOngoing || !team.getTeamStats().isBingoLockdown() || !plugin.getGameState().inGame()) {
                     failed();
                     cancel();

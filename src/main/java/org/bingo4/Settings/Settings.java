@@ -6,6 +6,7 @@ import org.bingo4.Items.CustomItemTags;
 import org.bingo4.Items.Uncraftable.ShardOfTheFallen;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Timeline.Timeline;
+import org.bingo4.Utility.TextUtil;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -147,7 +148,7 @@ public abstract class Settings {
             int amount = item.getAmount();
 
             // A lone item is only dropped if it's stackable
-            if (amount == 1 /*&& item.getMaxStackSize() == 1*/) continue;
+            if (amount <= 1 /*&& item.getMaxStackSize() == 1*/) continue;
 
             int dropAmount = Math.floorDiv(amount, 10);
 

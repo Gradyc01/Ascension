@@ -10,6 +10,7 @@ import org.bingo4.Items.Songs.DarkNight;
 import org.bingo4.Items.Songs.DeusExMachina;
 import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Songs.ExplosiveShot;
+import org.bingo4.Items.Songs.ForceOfNature;
 import org.bingo4.Items.Songs.Glare;
 import org.bingo4.Items.Songs.GroundPound;
 import org.bingo4.Items.Songs.InstantBoomTNT;
@@ -19,7 +20,9 @@ import org.bingo4.Items.Songs.PhoenixAura;
 import org.bingo4.Items.Songs.PhoenixTotem;
 import org.bingo4.Items.Songs.Repulsor;
 import org.bingo4.Items.Songs.Robinhood;
+import org.bingo4.Items.Songs.Tempest;
 import org.bingo4.Items.Songs.ThrowingAxe;
+import org.bingo4.Items.Songs.TridentStun;
 import org.bingo4.Items.Songs.UnreleasedOrdnance;
 import org.bingo4.Items.Songs.Valkyrie;
 import org.bingo4.Items.Uncraftable.Default.AnarchistPickaxe;
@@ -32,6 +35,7 @@ import org.bingo4.Items.Uncraftable.Default.DefaultTool;
 import org.bingo4.Items.Uncraftable.Default.AnarchistMace;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool2;
 import org.bingo4.Items.Uncraftable.Default.PhoenixAxe;
+import org.bingo4.Items.Uncraftable.Default.PoseidonTrident;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
 import org.bingo4.Items.Uncraftable.Minimap;
 import org.bingo4.Items.Uncraftable.VoidBox;
@@ -68,6 +72,7 @@ public enum ItemList {
     ARCANIST_MACE(new AnarchistMace()),
     PHOENIX_AXE(new PhoenixAxe()),
     DEFAULT_BOW(new DefaultBow()),
+    POSEIDON_TRIDENT(new PoseidonTrident()),
     DEFAULT_TOOL(new DefaultTool()),
     DEFAULT_TOOL_2(new DefaultTool2()),
     DEFAULT_STEAK(new DefaultSteak()),
@@ -92,7 +97,10 @@ public enum ItemList {
     THROWING_AXE(new ThrowingAxe()),
     PHOENIX_AURA(new PhoenixAura()),
     VALKYRIE(new Valkyrie()),
-    PHOENIX_TOTEM(new PhoenixTotem());
+    PHOENIX_TOTEM(new PhoenixTotem()),
+    FORCE_OF_NATURE(new ForceOfNature()),
+    TEMPEST(new Tempest()),
+    TRIDENT_STUN(new TridentStun());
 
     private final CustomItem customItem;
     private final String key;
