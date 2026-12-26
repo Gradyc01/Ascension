@@ -19,6 +19,8 @@ import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
 import static org.bingo4.Items.ItemList.DEFAULT_TOOL;
 import static org.bingo4.Items.ItemList.DEFAULT_TOOL_2;
 import static org.bingo4.Items.ItemList.EVE_TEMPTATION;
+import static org.bingo4.Items.ItemList.GRAPPLING_HOOK;
+import static org.bingo4.Items.ItemList.GRAPPLING_LAUNCHER;
 import static org.bingo4.Items.ItemList.LEATHER_BOOTS;
 import static org.bingo4.Items.ItemList.LEATHER_CHESTPLATE;
 import static org.bingo4.Items.ItemList.LEATHER_HELMET;
@@ -37,7 +39,7 @@ public class Default extends Kit {
 
     private static List<List<Ability>> initAbilities() {
         return List.of(
-                List.of(CORNUCOPIA.ability(), EVE_TEMPTATION.ability(), THROWING_AXE.ability())
+                List.of(CORNUCOPIA.ability(), EVE_TEMPTATION.ability(), THROWING_AXE.ability(), GRAPPLING_HOOK.ability(), GRAPPLING_LAUNCHER.ability())
         );
     }
 

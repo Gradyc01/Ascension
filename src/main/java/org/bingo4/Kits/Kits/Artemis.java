@@ -14,6 +14,7 @@ import java.util.List;
 
 import static org.bingo4.Items.ItemList.ARTEMIS_SPEAR;
 import static org.bingo4.Items.ItemList.CORNUCOPIA;
+import static org.bingo4.Items.ItemList.DAREDEVIL;
 import static org.bingo4.Items.ItemList.DEFAULT_BOW;
 import static org.bingo4.Items.ItemList.DEFAULT_STEAK;
 import static org.bingo4.Items.ItemList.DEFAULT_SWORD;
@@ -42,7 +43,7 @@ public class Artemis extends Kit {
         return List.of(
                 List.of(EXPLOSIVE_SHOT.ability()),
                 List.of(REPULSOR.ability()),
-                List.of(ROBINHOOD.ability())
+                List.of(ROBINHOOD.ability(), DAREDEVIL.ability())
         );
     }
 

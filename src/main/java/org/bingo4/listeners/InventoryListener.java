@@ -4,7 +4,7 @@ package org.bingo4.listeners;
 import org.bingo4.Bingo4;
 import org.bingo4.Interfaces.AscensionGUI;
 import org.bingo4.Interfaces.AscensionMenuGUI;
-import org.bingo4.Interfaces.ItemDrop;
+import org.bingo4.Interfaces.ItemApply;
 import org.bingo4.Items.UnlockRecommender;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Player.Data.PlayerInventoryTracker;
@@ -41,9 +41,9 @@ public class InventoryListener implements Listener {
         Inventory inventory = e.getInventory();
         Pair<Inventory, AscensionGUI> playerGUI = Bingo4.getInstance().findInventory(player);
         if (playerGUI == null) {
-            ItemDrop itemDrop = ItemDrop.findDropItem(e.getCursor());
-            if (itemDrop != null && e.getCurrentItem() !=null && e.getCurrentItem().getType() != Material.AIR) {
-                itemDrop.uponApply(e, e.getCurrentItem(), e.getCursor(), PlayerUtil.getPlayerData(player));
+            ItemApply itemApply = ItemApply.findDropItem(e.getCursor());
+            if (itemApply != null && e.getCurrentItem() !=null && e.getCurrentItem().getType() != Material.AIR) {
+                itemApply.uponApply(e, e.getCurrentItem(), e.getCursor(), PlayerUtil.getPlayerData(player));
             }
         }
         if (playerGUI == null && e.getCurrentItem() != null

@@ -1,6 +1,6 @@
 package org.bingo4.Items.Uncraftable;
 
-import org.bingo4.Interfaces.ItemDrop;
+import org.bingo4.Interfaces.ItemApply;
 import org.bingo4.Items.CustomItem;
 import org.bingo4.Player.Data.PlayerData;
 import org.bingo4.Utility.TextUtil;
@@ -13,7 +13,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
 
-public class RepairKit extends CustomItem implements ItemDrop {
+public class RepairKit extends CustomItem implements ItemApply {
     private static RepairKit instance;
     private RepairKit() {
         super("Repair Kit", "repair_kit");

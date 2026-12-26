@@ -7,13 +7,17 @@ import org.bingo4.Items.Craftable.Vanilla.Shield;
 import org.bingo4.Items.Songs.Ability;
 import org.bingo4.Items.Songs.Cornucopia;
 import org.bingo4.Items.Songs.CounterFlash;
+import org.bingo4.Items.Songs.Daredevil;
 import org.bingo4.Items.Songs.DarkNight;
 import org.bingo4.Items.Songs.DeusExMachina;
 import org.bingo4.Items.Songs.EveTemptation;
 import org.bingo4.Items.Songs.ExplosiveShot;
 import org.bingo4.Items.Songs.ForceOfNature;
 import org.bingo4.Items.Songs.Glare;
+import org.bingo4.Items.Songs.GrappleLauncher;
+import org.bingo4.Items.Songs.GrapplingHook;
 import org.bingo4.Items.Songs.GroundPound;
+import org.bingo4.Items.Songs.Blink;
 import org.bingo4.Items.Songs.InstantBoomTNT;
 import org.bingo4.Items.Songs.IronVortex;
 import org.bingo4.Items.Songs.MinerBlessing;
@@ -35,6 +39,7 @@ import org.bingo4.Items.Uncraftable.Default.DefaultSword;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool;
 import org.bingo4.Items.Uncraftable.Default.AnarchistMace;
 import org.bingo4.Items.Uncraftable.Default.DefaultTool2;
+import org.bingo4.Items.Uncraftable.Default.ExecutionerAxe;
 import org.bingo4.Items.Uncraftable.Default.PhoenixAxe;
 import org.bingo4.Items.Uncraftable.Default.PoseidonTrident;
 import org.bingo4.Items.Uncraftable.HadesBook.HadesBook;
@@ -72,6 +77,7 @@ public enum ItemList {
     BARBARIAN_SWORD(new BarbarianSword()),
     ARCANIST_MACE(new AnarchistMace()),
     PHOENIX_AXE(new PhoenixAxe()),
+    HYPERION_AXE(new ExecutionerAxe()),
     DEFAULT_BOW(new DefaultBow()),
     POSEIDON_TRIDENT(new PoseidonTrident()),
     DEFAULT_TOOL(new DefaultTool()),
@@ -102,7 +108,11 @@ public enum ItemList {
     PHOENIX_TOTEM(new PhoenixTotem()),
     FORCE_OF_NATURE(new ForceOfNature()),
     TEMPEST(new Tempest()),
-    TRIDENT_STUN(new TridentStun());
+    TRIDENT_STUN(new TridentStun()),
+    DAREDEVIL(new Daredevil()),
+    GRAPPLING_HOOK(new GrapplingHook()),
+    GRAPPLING_LAUNCHER(new GrappleLauncher()),
+    BLINK(new Blink());
 
     private final CustomItem customItem;
     private final String key;

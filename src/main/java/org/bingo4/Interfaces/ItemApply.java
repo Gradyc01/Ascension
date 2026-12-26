@@ -8,8 +8,8 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
 
-public interface ItemDrop {
-    HashMap<String, ItemDrop> items = new HashMap<>();
+public interface ItemApply {
+    HashMap<String, ItemApply> items = new HashMap<>();
     /* What happens when ItemStack applying is applied on to ItemStack appliedOn
     Returns True if successful
     False Otherwise*/
@@ -17,11 +17,11 @@ public interface ItemDrop {
     /* Registers item into Items*/
     void registerItem();
 
-    default void addItem(ItemStack item, ItemDrop itemClick) {
+    default void addItem(ItemStack item, ItemApply itemClick) {
         items.put(ItemComparison.itemParser(item), itemClick);
     }
 
-    static ItemDrop findDropItem(ItemStack item) {
+    static ItemApply findDropItem(ItemStack item) {
         if (item == null) return null;
         return items.get(ItemComparison.itemParser(item));
     }

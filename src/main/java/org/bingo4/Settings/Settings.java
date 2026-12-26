@@ -152,6 +152,8 @@ public abstract class Settings {
 
             int dropAmount = Math.floorDiv(amount, 10);
 
+            if (dropAmount <= 0) continue;
+
             ItemStack drop = item.clone();
             drop.setAmount(dropAmount);
             drops.add(drop);

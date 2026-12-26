@@ -138,7 +138,7 @@ public final class Bingo4 extends JavaPlugin {
     private void registerListeners() {
         Server server = getServer();
         PluginManager manager = server.getPluginManager();
-//        manager.registerEvents(new onInventoryChange(), this);
+        manager.registerEvents(new onRides(), this);
         manager.registerEvents(new PlayerConsumeItem(), this);
         manager.registerEvents(new ProjectileAttacks(), this);
         manager.registerEvents(new PlayerJoinLeave(), this);

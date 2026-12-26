@@ -94,6 +94,7 @@ public class EditKitGUI extends AscensionGUI {
                 item.setData(DataComponentTypes.CUSTOM_NAME, TextUtil.makeText(TextUtil.getItemNameString(item), TextUtil.GRAY)
                         .append(TextUtil.makeText(" " + abilityItem.getAbilityName(), TextUtil.AQUA)));
                 if (abilityItem.getAbility() instanceof Active active) {
+                    TextUtil.debugText(String.format("Ability %s tagged with hotbar restriction", TextUtil.getItemNameString(active.getItem())));
                     kitItem.setSlotRestriction(HOTBAR);
                 }
             }
